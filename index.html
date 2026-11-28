@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e">
+<title>Pool 61 — Club Manager</title>
+<style>
+:root{--bg:#07231b;--card:#10392d;--card2:#164a3a;--line:#1f6350;--gold:#e8c45a;--txt:#f3f1e7;--mut:#9fc4b6;--red:#ef6f6c;--grn:#5fd38d;--blue:#4fc3f7;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Malgun Gothic",sans-serif;background:radial-gradient(1200px 700px at 15% -10%,var(--glow1) 0,transparent 60%),radial-gradient(900px 600px at 100% 110%,var(--glow2) 0,transparent 55%),var(--bg);color:var(--txt);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select{font:inherit;color:var(--txt);background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0;max-width:100%}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+select option{background:var(--inp)}
+small{color:var(--mut)}
+h2{font-size:1.25rem}h3{font-size:1.05rem;margin-bottom:10px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;background:var(--top);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:40px;height:40px;border-radius:10px;object-fit:cover}
+.b8{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#555,#000);display:grid;place-items:center;font-weight:900;color:#fff;box-shadow:0 3px 8px #0009}
+.brand b{display:block;line-height:1.1}.brand small{letter-spacing:.2em;font-size:.65rem}
+nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.tab{background:transparent;border:1px solid transparent;border-radius:999px;padding:8px 14px;color:var(--mut);transition:.2s}
+.tab:hover{color:var(--txt);background:#ffffff12}
+.tab.on{background:var(--gold);color:#241b00;font-weight:700}
+.tools{display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#7a8;display:inline-block;margin-right:6px}.dot.ok{background:var(--grn);box-shadow:0 0 8px var(--grn)}.dot.bad{background:var(--red)}
+main{padding:18px;max-width:1400px;margin:0 auto;animation:fadein .35s}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;transition:.15s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{filter:brightness(1.2);transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(180deg,#f3d77b,#d9a935);color:#241b00;font-weight:700;border-color:#f3d77b}
+.btn.ghost{background:transparent}.btn.danger{background:#5a2323;border-color:#8a3a3a}.btn.sm{padding:6px 10px;font-size:.85rem;border-radius:9px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.card{background:linear-gradient(180deg,var(--card),var(--card3));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.g3{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.kpi{background:var(--inp);border:1px solid var(--line);border-radius:14px;padding:14px}.kpi small{display:block}.kpi b{font-size:1.5rem;color:var(--gold)}
+.pill{font-size:.72rem;padding:3px 10px;border-radius:999px;background:#ffffff18;white-space:nowrap}
+.pill.free{background:#1f6350}.pill.inplay{background:#d9a935;color:#241b00;font-weight:700;animation:pulse 2s infinite}.pill.paused{background:#4fc3f7;color:#00212e}.pill.disabled{background:#444}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #e8c45a30}}
+.tcard{background:linear-gradient(160deg,var(--felt1),var(--felt2));border:2px solid var(--pca1);border-radius:18px;padding:14px;cursor:pointer;transition:.2s;position:relative;overflow:hidden;min-height:150px}
+.tcard:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 12px 28px #0007}
+.tcard.s-run{border-color:var(--gold)}.tcard .th{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tcard .clk{font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}.tcard .sc{display:flex;justify-content:space-between;font-size:.9rem;padding:2px 0}
+.tcard .sc i{font-style:normal;width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;background:var(--pc)}
+.tbl{width:100%;border-collapse:collapse}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid #1f635066;text-align:left;vertical-align:middle}.tbl th{color:var(--mut);font-size:.8rem;font-weight:600}
+.scroll{overflow-x:auto}.tbl input{width:100%;min-width:70px}
+.sw{position:relative;width:44px;height:24px;display:inline-block}.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;background:#355;border-radius:99px;transition:.2s;cursor:pointer}.sw span:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+span{background:var(--grn)}.sw input:checked+span:before{transform:translateX(20px)}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--mut)}label.f input,label.f select{color:var(--txt)}
+.ov{position:fixed;inset:0;background:#000b;z-index:50;display:grid;place-items:center;padding:14px;animation:fadein .2s;overflow:auto}
+.modal{background:linear-gradient(180deg,var(--modal1),var(--modal2));border:1px solid var(--gold);border-radius:20px;padding:20px;width:min(720px,100%);max-height:94vh;overflow:auto;animation:zoom .25s}
+@keyframes zoom{from{transform:scale(.92);opacity:0}}
+.modal h2{margin-bottom:12px}.mf{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.prow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #1f635066}.pf{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}.pf input{width:100%}.pbt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pbt select{padding:6px;max-width:150px}
+.av{--s:64px;width:var(--s);height:var(--s);border-radius:50%;border:3px solid var(--pc,var(--gold));position:relative;background:#0007;display:grid;place-items:center;font-weight:800;font-size:calc(var(--s)*.42);flex:none}
+.av>img:not(.bdg){width:100%;height:100%;object-fit:cover;border-radius:50%}
+.bdg{position:absolute;right:-6px;bottom:-6px;width:calc(var(--s)*.44);height:calc(var(--s)*.44);border-radius:50%;object-fit:cover;background:#fff;font-style:normal;font-size:calc(var(--s)*.3);display:grid;place-items:center;border:2px solid var(--bg)}
+/* game */
+.game{max-width:1300px;margin:0 auto;padding:14px;animation:fadein .3s}
+.gtop{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--topb);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:14px}
+.gl{display:flex;gap:12px;align-items:center;flex:1;min-width:200px}.gc{text-align:center}.clock{font-size:2.2rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold);line-height:1}.gcost{font-size:1.1rem;color:var(--grn);font-weight:700}
+.gr{display:flex;gap:8px;flex-wrap:wrap}
+.players{display:grid;gap:12px;margin-bottom:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pc{background:linear-gradient(180deg,var(--pc1),var(--pc2));border:3px solid transparent;border-radius:20px;padding:14px;text-align:center;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.pc:hover{transform:translateY(-3px)}.pc.act{border-color:var(--pc);box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 25%,transparent),0 10px 30px #0008;background:linear-gradient(180deg,var(--pca1),var(--pca2))}
+.pc.act:after{content:"▶";position:absolute;top:8px;left:10px;color:var(--pc);font-size:.8rem;animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
+.pn{font-weight:700;font-size:1.05rem;word-break:break-word}.pts{font-size:4rem;font-weight:900;line-height:1;color:var(--pc);font-variant-numeric:tabular-nums;text-shadow:0 4px 18px #0008}
+.bump{animation:bump .55s}@keyframes bump{30%{transform:scale(1.4) rotate(-3deg)}60%{transform:scale(.95)}}
+.bar{width:100%;height:8px;background:#0006;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--pc);transition:width .5s;border-radius:9px}
+.sets{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:center}.sets i{width:14px;height:14px;border-radius:50%;border:2px solid var(--pc);display:inline-block}.sets i.on{background:var(--pc)}
+.mini{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:22px}.chip{width:22px;height:22px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:.62rem;font-weight:800;color:#fff;box-shadow:inset -2px -3px 5px #0005;animation:chipin .4s}
+.chip.stripe{background:linear-gradient(180deg,#eee 0 22%,var(--c) 22% 78%,#eee 78%)}@keyframes chipin{from{transform:scale(0)}}
+.rackwrap{background:radial-gradient(circle at 50% 30%,var(--felt1),var(--felt2));border:10px solid #5a3a1e;border-radius:26px;padding:22px 14px;box-shadow:inset 0 0 40px #0008,0 10px 30px #0008;margin-bottom:14px}
+.rack{display:flex;flex-wrap:wrap;gap:clamp(8px,1.6vw,18px);justify-content:center}
+.ball{--c:#f5d020;width:clamp(56px,10vw,92px);aspect-ratio:1;border-radius:50%;border:0;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fffa 0,#fff0 35%),var(--c);box-shadow:0 8px 16px #0009,inset -7px -9px 16px #0007;transition:.2s}
+.ball.stripe{background:radial-gradient(circle at 35% 28%,#fffa 0,#fff0 32%),linear-gradient(180deg,#f6f6f6 0 24%,var(--c) 24% 76%,#f6f6f6 76% 100%)}
+.ball i{font-style:normal;width:46%;aspect-ratio:1;background:#fff;color:#111;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:clamp(12px,2.2vw,20px);box-shadow:inset 0 -2px 4px #0004}
+.ball:hover{transform:translateY(-6px) scale(1.07)}.ball:active{transform:scale(.9)}
+.ball.out{opacity:.3;filter:grayscale(.7);transform:scale(.86);box-shadow:0 0 0 4px var(--oc)}
+.ball.pop{animation:pop .65s}@keyframes pop{0%{transform:scale(1);opacity:1}35%{transform:scale(1.4) translateY(-30px)}100%{transform:scale(.86);opacity:.3}}
+.gctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}.gctl .info{color:var(--mut)}
+.win{position:fixed;inset:0;z-index:40;background:#000c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;animation:fadein .3s}
+.win h1{font-size:clamp(2rem,6vw,4rem);color:var(--gold)}.trophy{font-size:5rem;animation:bounce 1s infinite}@keyframes bounce{50%{transform:translateY(-18px) scale(1.1)}}
+.wb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}.win p{font-size:1.4rem}
+.free-splash{text-align:center;padding:60px 20px}.free-splash h1{font-size:2.5rem;margin:10px 0}
+.bill-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}.pbtn{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left}.pbtn b{display:block}.pbtn small{display:block}
+.line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #1f6350aa}.line.tot{font-size:1.4rem;font-weight:800;color:var(--gold);border:0}
+.qty{display:flex;gap:6px;align-items:center}.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--inp)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.tst{background:var(--gold);color:#241b00;padding:10px 18px;border-radius:12px;font-weight:700;animation:fadein .25s;box-shadow:0 8px 20px #0008}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:80;width:100%;height:100%}
+.rcpt{background:#fff;color:#000;padding:16px;border-radius:10px;font-family:ui-monospace,monospace;font-size:.9rem}.rcpt .line{border-color:#999}.rcpt .line.tot{color:#000}
+.bars text{fill:var(--mut);font-size:11px}
+.lan code{background:var(--inp);padding:3px 8px;border-radius:8px;color:var(--gold);display:inline-block;margin:3px 0}
+@media(max-width:640px){main{padding:10px}.top{padding:10px}.pts{font-size:3rem}.prow{flex-direction:column;align-items:flex-start}}
+@media print{#app,#toast,#fx,.noprint{display:none!important}.ov{position:static;background:none;display:block}.modal{background:#fff;border:0;box-shadow:none;width:100%}}
+[hidden]{display:none!important}
+.recdot{color:var(--red);animation:blink 1s infinite}
+.swt{width:46px;height:46px;border-radius:12px;border:3px solid transparent;background:hsl(var(--h),var(--s),30%);position:relative;padding:0}
+.swt span{position:absolute;inset:11px;border-radius:50%;background:hsl(var(--h),var(--s),12%)}
+.swt.on{border-color:#fff;transform:scale(1.1)}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.75rem;font-weight:800;animation:chipin .3s}
+.pbtn{position:relative}
+.shop .pbtn{padding:12px}
+#camw{position:fixed;right:14px;bottom:14px;z-index:30;width:min(360px,92vw);background:var(--card);border:1px solid var(--gold);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px #000a}
+#camw.off{left:-9999px;right:auto;bottom:auto;top:0;opacity:.01;pointer-events:none}
+#camw .ch{display:flex;gap:8px;align-items:center;padding:6px 10px}
+#camw .cv{aspect-ratio:16/9;background:#000}
+#camw .cv video,#camw .cv img{width:100%;height:100%;object-fit:contain;display:block}
+#camw .cb{display:flex;gap:6px;padding:8px;flex-wrap:wrap;align-items:center}
+#pl{position:fixed;inset:0;z-index:70;background:#000e;display:grid;place-items:center;padding:10px;overflow:auto}
+.plw{width:min(1100px,100%);display:flex;flex-direction:column;gap:10px}
+.plh{display:flex;gap:10px;align-items:center}
+.plv{overflow:hidden;background:#000;border-radius:14px;aspect-ratio:16/9;touch-action:none;position:relative}
+.plv video{width:100%;height:100%;object-fit:contain;transform-origin:center;user-select:none;display:block}
+.plc{background:var(--card);border-radius:14px;padding:12px}.plc input[type=range]{width:100%}
+#mini{position:fixed;left:14px;bottom:14px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--gold);border-radius:99px;padding:8px 14px;box-shadow:0 8px 24px #000a;max-width:calc(100vw - 28px)}
+.rad{display:flex;align-items:center;gap:10px;background:var(--inp);border:1px solid var(--line);border-radius:14px;padding:12px;transition:.2s}
+.rad.on{border-color:var(--gold)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:26px;width:28px}
+.eq i{flex:1;background:var(--gold);border-radius:2px;height:20%}
+.eq.run i{animation:eq .8s infinite ease-in-out}.eq.run i:nth-child(2){animation-delay:.2s}.eq.run i:nth-child(3){animation-delay:.4s}.eq.run i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:20%}50%{height:100%}}
+.tvbig{aspect-ratio:16/9;width:100%;max-height:75vh}
+.tvbig iframe,.tvc iframe{width:100%;height:100%;border:0;border-radius:12px;background:#000}
+.tvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tvc iframe{height:222px}
+
+#bgc{position:fixed;left:0;top:0;z-index:-1;pointer-events:none}
+#pnl{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.95);overflow:auto;padding:12px;display:flex;justify-content:center;align-items:flex-start}
+#pnl .plw{width:min(1100px,100%)}#pnl .plh{margin-bottom:10px}
+#big{position:fixed;inset:0;z-index:65;display:flex;flex-direction:column;gap:2vmin;padding:2.5vmin;overflow:hidden;background:radial-gradient(1200px 700px at 15% -10%,var(--glow1) 0,transparent 60%),var(--bg)}
+#big .bgh{display:flex;align-items:center;gap:2vmin;font-size:3vmin;flex-wrap:wrap}
+#big .bgh b{font-size:4vmin}
+#big .bclock{font-size:6vmin;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+#big .bwin{text-align:center;font-size:5vmin;font-weight:800;color:var(--gold);animation:bounce 1.2s infinite}
+.bgp{flex:1;display:grid;gap:2vmin;min-height:0}
+.bgp.n2{grid-template-columns:1fr 1fr}.bgp.n3{grid-template-columns:repeat(3,1fr)}.bgp.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.bgp.n5,.bgp.n6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+@media(orientation:portrait){.bgp.n2,.bgp.n3{grid-template-columns:1fr}.bgp.n5,.bgp.n6{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}}
+.bpc{border:.8vmin solid transparent;border-radius:3vmin;background:linear-gradient(180deg,var(--pc1),var(--pc2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vmin;text-align:center;min-height:0;padding:1vmin;overflow:hidden}
+.bpc.act{border-color:var(--pc);box-shadow:0 0 0 .6vmin color-mix(in srgb,var(--pc) 30%,transparent)}
+.bpn{font-size:4.2vmin;font-weight:700;word-break:break-word}
+.bpts{font-weight:900;color:var(--pc);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 .5vmin 2vmin #0008}
+.n2 .bpts{font-size:28vmin}.n3 .bpts,.n4 .bpts{font-size:20vmin}.n5 .bpts,.n6 .bpts{font-size:14vmin}
+#big .chip{width:3.4vmin;height:3.4vmin;font-size:1.6vmin}
+#big .sets i{width:2.4vmin;height:2.4vmin}
+
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.hb{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;padding:4px 0}
+.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
+.hbt{height:10px;background:#0006;border-radius:99px;overflow:hidden}.hbt i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.vb{display:flex;gap:3px;align-items:flex-end;height:120px}
+.vbc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;min-width:0}
+.vbc i{width:100%;background:var(--gold);border-radius:4px 4px 0 0;display:block;min-height:0}
+.vbc small{font-size:.62rem;height:12px}
+.rcpt .tbl td,.rcpt .tbl th{border-color:#bbb;color:#000}.rcpt .tbl th{background:#eee}
+@media print{#bgc,#camw,#mini,#pnl,#big,#pl{display:none!important}}
+.hb{grid-template-columns:minmax(110px,36%) 1fr auto}.hb span{white-space:normal;overflow:visible;text-overflow:clip}
+.kpi b{white-space:nowrap;font-size:clamp(1.05rem,2vw,1.5rem)}.tbl td b{white-space:nowrap}
+.pos{color:var(--grn)}.neg{color:var(--red)}.rcpt .pos{color:#0a7a3a}.rcpt .neg{color:#b00020}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="modal"></div><div id="toast"></div><canvas id="fx"></canvas>
+<div id="camw" hidden><div class="ch"></div><div class="cv" id="camv"></div><div class="cb"></div></div><div id="pl" hidden></div><div id="mini" hidden></div><audio id="aud" preload="none"></audio><canvas id="bgc"></canvas><div id="pnl" hidden></div><div id="big" hidden></div>
+<script>
+"use strict";
+/* ============ i18n: es, en, de, fr, it, pt, vi, ko ============ */
+const LANGS=['es','en','de','fr','it','pt','vi','ko'];
+const LANGNAMES={es:'Español',en:'English',de:'Deutsch',fr:'Français',it:'Italiano',pt:'Português',vi:'Tiếng Việt',ko:'한국어'};
+const LOC={es:'es-ES',en:'en-US',de:'de-DE',fr:'fr-FR',it:'it-IT',pt:'pt-BR',vi:'vi-VN',ko:'ko-KR'};
+const T={
+dash:['Panel','Dashboard','Übersicht','Tableau de bord','Panoramica','Painel','Tổng quan','대시보드'],
+bar:["Bar", "Bar", "Bar", "Bar", "Bar", "Bar", "Quầy bar", "바"],
+br_table:["Mesa bar", "Bar table", "Bartisch", "Table bar", "Tavolo bar", "Mesa bar", "Bàn bar", "바 테이블"],
+br_seats:["Puestos", "Seats", "Plätze", "Places", "Posti", "Lugares", "Chỗ ngồi", "좌석"],
+br_occ:["Ocupada", "Occupied", "Besetzt", "Occupée", "Occupato", "Ocupada", "Có khách", "사용 중"],
+br_occupy:["Ocupar", "Occupy", "Besetzen", "Occuper", "Occupa", "Ocupar", "Nhận bàn", "자리 배정"],
+br_release:["Liberar", "Release", "Freigeben", "Libérer", "Libera", "Liberar", "Trả bàn", "비우기"],
+br_order:["Pedido / cuenta", "Order / tab", "Bestellung / Rechnung", "Commande / addition", "Ordine / conto", "Pedido / conta", "Gọi món / hóa đơn", "주문 / 계산서"],
+br_chargeRel:["Cobrar y liberar mesa", "Charge & release table", "Kassieren & Tisch freigeben", "Encaisser et libérer", "Incassa e libera tavolo", "Cobrar e liberar mesa", "Thanh toán & trả bàn", "결제 후 비우기"],
+br_empty:["Sin consumo todavía", "No order yet", "Noch keine Bestellung", "Pas encore de commande", "Nessun ordine", "Sem consumo ainda", "Chưa gọi món", "주문 없음"],
+br_hint:["Mesas para quienes ven jugar: abre una cuenta, agrega productos y cobra. El stock se descuenta al cobrar.", "Tables for people watching the games: open a tab, add products and charge. Stock is deducted on payment.", "Tische für Zuschauer: Rechnung öffnen, Produkte hinzufügen und kassieren. Der Bestand wird beim Bezahlen abgezogen.", "Tables pour les spectateurs : ouvrez une addition, ajoutez des produits et encaissez. Le stock est déduit à l’encaissement.", "Tavoli per chi guarda le partite: apri un conto, aggiungi prodotti e incassa. Lo stock scala al pagamento.", "Mesas para quem assiste aos jogos: abra uma conta, adicione produtos e cobre. O estoque baixa ao cobrar.", "Bàn cho người xem thi đấu: mở hóa đơn, thêm sản phẩm và thanh toán. Tồn kho được trừ khi thanh toán.", "경기를 관람하는 손님용 테이블: 계산서를 열고 상품을 추가한 뒤 결제하세요. 재고는 결제 시 차감됩니다."],
+br_open:["Cuentas abiertas", "Open tabs", "Offene Rechnungen", "Additions ouvertes", "Conti aperti", "Contas abertas", "Hóa đơn đang mở", "열린 계산서"],
+br_cfg:["Mesas de bar (espectadores)", "Bar tables (spectators)", "Barttische (Zuschauer)", "Tables du bar (spectateurs)", "Tavoli bar (spettatori)", "Mesas do bar (espectadores)", "Bàn quầy bar (khán giả)", "바 테이블 (관중)"],
+tables:['Mesas','Tables','Tische','Tables','Tavoli','Mesas','Bàn','테이블'],
+table:['Mesa','Table','Tisch','Table','Tavolo','Mesa','Bàn','테이블'],
+products:['Productos','Products','Produkte','Produits','Prodotti','Produtos','Sản phẩm','상품'],
+acct:['Contabilidad','Accounting','Buchhaltung','Comptabilité','Contabilità','Contabilidade','Kế toán','회계'],
+settings:['Configuración','Settings','Einstellungen','Paramètres','Impostazioni','Configurações','Cài đặt','설정'],
+free:['Libre','Free','Frei','Libre','Libero','Livre','Trống','비어 있음'],
+inplay:['En juego','In play','Im Spiel','En jeu','In gioco','Em jogo','Đang chơi','게임 중'],
+paused:['Pausada','Paused','Pausiert','En pause','In pausa','Pausada','Tạm dừng','일시정지'],
+disabled:['Deshabilitada','Disabled','Deaktiviert','Désactivée','Disabilitato','Desativada','Đã tắt','비활성'],
+tapStart:['Toca para iniciar','Tap to start','Zum Starten tippen','Touchez pour démarrer','Tocca per iniziare','Toque para iniciar','Chạm để bắt đầu','눌러서 시작'],
+start:['Iniciar partida','Start game','Spiel starten','Démarrer la partie','Inizia la partita','Iniciar partida','Bắt đầu ván','게임 시작'],
+players:['Jugadores','Players','Spieler','Joueurs','Giocatori','Jogadores','Người chơi','선수'],
+player:['Jugador','Player','Spieler','Joueur','Giocatore','Jogador','Người chơi','선수'],
+nPlayers:['Número de jugadores','Number of players','Anzahl der Spieler','Nombre de joueurs','Numero di giocatori','Número de jogadores','Số người chơi','선수 수'],
+name:['Nombre','Name','Name','Nom','Nome','Nome','Tên','이름'],
+photo:['Foto','Photo','Foto','Photo','Foto','Foto','Ảnh','사진'],
+flag:['País','Country','Land','Pays','Paese','País','Quốc gia','국가'],
+logo:['Logo club','Club logo','Vereinslogo','Logo du club','Logo club','Logo do clube','Logo CLB','클럽 로고'],
+setsToWin:['Sets para ganar','Sets to win','Gewinnsätze','Sets à gagner','Set da vincere','Sets para vencer','Số set để thắng','승리 세트 수'],
+target:['Puntos objetivo','Target points','Zielpunkte','Points cibles','Punti obiettivo','Pontos objetivo','Điểm mục tiêu','목표 점수'],
+rate:['Precio por hora','Price per hour','Preis pro Stunde','Prix par heure','Prezzo orario','Preço por hora','Giá mỗi giờ','시간당 요금'],
+enabled:['Habilitada','Enabled','Aktiv','Activée','Abilitato','Habilitada','Bật','활성'],
+save:['Guardar','Save','Speichern','Enregistrer','Salva','Salvar','Lưu','저장'],
+done:['Listo','Done','Fertig','Terminé','Fatto','Pronto','Xong','완료'],
+cancel:['Cancelar','Cancel','Abbrechen','Annuler','Annulla','Cancelar','Hủy','취소'],
+close:['Cerrar','Close','Schließen','Fermer','Chiudi','Fechar','Đóng','닫기'],
+del:['Eliminar','Delete','Löschen','Supprimer','Elimina','Excluir','Xóa','삭제'],
+edit:['Editar','Edit','Bearbeiten','Modifier','Modifica','Editar','Sửa','편집'],
+add:['Agregar','Add','Hinzufügen','Ajouter','Aggiungi','Adicionar','Thêm','추가'],
+back:['Volver','Back','Zurück','Retour','Indietro','Voltar','Quay lại','뒤로'],
+undo:['Deshacer','Undo','Rückgängig','Annuler','Annulla','Desfazer','Hoàn tác','되돌리기'],
+nextPlayer:['Siguiente turno','Next turn','Nächster Spieler','Joueur suivant','Prossimo turno','Próximo turno','Lượt kế','다음 차례'],
+newRack:['Nuevo rack','New rack','Neues Rack','Nouveau rack','Nuovo rack','Novo rack','Rack mới','새 랙'],
+set:['Set','Set','Satz','Set','Set','Set','Set','세트'],
+winsSet:['gana el set','wins the set','gewinnt den Satz','gagne le set','vince il set','vence o set','thắng set này','세트 승리'],
+winsMatch:['¡gana la partida!','wins the match!','gewinnt das Spiel!','remporte la partie !','vince la partita!','vence a partida!','thắng trận đấu!','경기 승리!'],
+tie:['Empate: se juega de nuevo el rack','Tie: replay the rack','Unentschieden: Rack wird wiederholt','Égalité : on rejoue le rack','Pareggio: si rigioca il rack','Empate: jogar o rack novamente','Hòa: chơi lại rack','무승부: 랙을 다시 진행'],
+nextSet:['Siguiente set','Next set','Nächster Satz','Set suivant','Prossimo set','Próximo set','Set tiếp theo','다음 세트'],
+replay:['Repetir rack','Replay rack','Rack wiederholen','Rejouer le rack','Rigioca rack','Repetir rack','Chơi lại rack','랙 다시'],
+rematch:['Revancha','Rematch','Revanche','Revanche','Rivincita','Revanche','Đấu lại','재대결'],
+remaining:['Puntos en mesa','Points on table','Punkte auf dem Tisch','Points sur la table','Punti sul tavolo','Pontos na mesa','Điểm còn trên bàn','테이블 남은 점수'],
+pause:['Pausar','Pause','Pause','Pause','Pausa','Pausar','Tạm dừng','일시정지'],
+resume:['Reanudar','Resume','Fortsetzen','Reprendre','Riprendi','Retomar','Tiếp tục','재개'],
+bill:['Cuenta / Consumo','Bill / Items','Rechnung / Verzehr','Addition / Conso','Conto / Consumi','Conta / Consumo','Hóa đơn / Đồ uống','계산서 / 주문'],
+time:['Tiempo','Time','Zeit','Temps','Tempo','Tempo','Thời gian','시간'],
+timeCharge:['Tiempo de mesa','Table time','Tischzeit','Temps de table','Tempo tavolo','Tempo de mesa','Tiền giờ bàn','테이블 시간 요금'],
+subtotalP:['Consumo','Items','Verzehr','Consommation','Consumi','Consumo','Đồ ăn uống','주문 합계'],
+total:['Total','Total','Gesamt','Total','Totale','Total','Tổng cộng','합계'],
+payMethod:['Método de pago','Payment method','Zahlungsart','Moyen de paiement','Metodo di pagamento','Forma de pagamento','Hình thức thanh toán','결제 방법'],
+cash:['Efectivo','Cash','Bar','Espèces','Contanti','Dinheiro','Tiền mặt','현금'],
+card:['Tarjeta','Card','Karte','Carte','Carta','Cartão','Thẻ','카드'],
+transfer:['Transferencia','Transfer','Überweisung','Virement','Bonifico','Transferência','Chuyển khoản','계좌이체'],
+other:['Otro','Other','Andere','Autre','Altro','Outro','Khác','기타'],
+charge:['Cobrar y cerrar mesa','Charge & close table','Kassieren & Tisch schließen','Encaisser et fermer','Incassa e chiudi tavolo','Cobrar e fechar mesa','Thanh toán & đóng bàn','결제 후 테이블 종료'],
+receipt:['Recibo','Receipt','Beleg','Reçu','Ricevuta','Recibo','Biên lai','영수증'],
+print:['Imprimir','Print','Drucken','Imprimer','Stampa','Imprimir','In','인쇄'],
+price:['Precio','Price','Preis','Prix','Prezzo','Preço','Giá','가격'],
+cost:['Costo','Cost','Kosten','Coût','Costo','Custo','Giá vốn','원가'],
+stock:['Existencias','Stock','Bestand','Stock','Scorte','Estoque','Tồn kho','재고'],
+stockHint:['Vacío = sin control','Empty = not tracked','Leer = nicht erfasst','Vide = sans suivi','Vuoto = non gestito','Vazio = sem controle','Trống = không theo dõi','비우면 관리 안 함'],
+category:['Categoría','Category','Kategorie','Catégorie','Categoria','Categoria','Danh mục','카테고리'],
+productName:['Producto','Product','Produkt','Produit','Prodotto','Produto','Sản phẩm','상품'],
+water:['Agua','Water','Wasser','Eau','Acqua','Água','Nước suối','물'],
+soda:['Gaseosa','Soda','Limonade','Soda','Bibita','Refrigerante','Nước ngọt','탄산음료'],
+beer:['Cerveza','Beer','Bier','Bière','Birra','Cerveja','Bia','맥주'],
+snack:['Snack','Snack','Snack','Snack','Snack','Salgadinho','Đồ ăn vặt','간식'],
+chalk:['Tiza','Chalk','Kreide','Craie','Gessetto','Giz','Phấn','초크'],
+drinks:['Bebidas','Drinks','Getränke','Boissons','Bevande','Bebidas','Đồ uống','음료'],
+food:['Comida','Food','Essen','Nourriture','Cibo','Comida','Đồ ăn','음식'],
+accessories:['Accesorios','Accessories','Zubehör','Accessoires','Accessori','Acessórios','Phụ kiện','액세서리'],
+income:['Ingresos','Income','Einnahmen','Recettes','Entrate','Receitas','Doanh thu','수입'],
+expense:['Gastos','Expenses','Ausgaben','Dépenses','Spese','Despesas','Chi phí','지출'],
+cogs:['Costo de productos','Cost of goods','Warenkosten','Coût des produits','Costo prodotti','Custo dos produtos','Giá vốn hàng','상품 원가'],
+net:['Utilidad neta','Net profit','Nettogewinn','Bénéfice net','Utile netto','Lucro líquido','Lợi nhuận ròng','순이익'],
+hoursPlayed:['Horas jugadas','Hours played','Spielstunden','Heures jouées','Ore giocate','Horas jogadas','Giờ chơi','플레이 시간'],
+period:['Período','Period','Zeitraum','Période','Periodo','Período','Giai đoạn','기간'],
+today:['Hoy','Today','Heute','Aujourd’hui','Oggi','Hoje','Hôm nay','오늘'],
+days7:['Últimos 7 días','Last 7 days','Letzte 7 Tage','7 derniers jours','Ultimi 7 giorni','Últimos 7 dias','7 ngày qua','최근 7일'],
+days30:['Últimos 30 días','Last 30 days','Letzte 30 Tage','30 derniers jours','Ultimi 30 giorni','Últimos 30 dias','30 ngày qua','최근 30일'],
+all:['Todo','All','Alle','Tout','Tutto','Tudo','Tất cả','전체'],
+ledger:['Movimientos','Transactions','Buchungen','Mouvements','Movimenti','Movimentos','Giao dịch','거래 내역'],
+date:['Fecha','Date','Datum','Date','Data','Data','Ngày','날짜'],
+concept:['Concepto','Description','Beschreibung','Description','Descrizione','Descrição','Nội dung','내용'],
+amount:['Monto','Amount','Betrag','Montant','Importo','Valor','Số tiền','금액'],
+type:['Tipo','Type','Typ','Type','Tipo','Tipo','Loại','유형'],
+newEntry:['Nuevo movimiento','New entry','Neue Buchung','Nouveau mouvement','Nuovo movimento','Novo lançamento','Giao dịch mới','새 거래'],
+byTable:['Por mesa','By table','Pro Tisch','Par table','Per tavolo','Por mesa','Theo bàn','테이블별'],
+topProducts:['Productos más vendidos','Top products','Meistverkaufte Produkte','Produits les plus vendus','Prodotti più venduti','Produtos mais vendidos','Sản phẩm bán chạy','인기 상품'],
+exportCsv:['Exportar CSV','Export CSV','CSV exportieren','Exporter CSV','Esporta CSV','Exportar CSV','Xuất CSV','CSV 내보내기'],
+last7:['Ingresos vs gastos (7 días)','Income vs expenses (7 days)','Einnahmen vs. Ausgaben (7 Tage)','Recettes vs dépenses (7 jours)','Entrate vs spese (7 giorni)','Receitas vs despesas (7 dias)','Thu và chi (7 ngày)','수입 vs 지출 (7일)'],
+noData:['Sin datos','No data','Keine Daten','Aucune donnée','Nessun dato','Sem dados','Không có dữ liệu','데이터 없음'],
+inUseNow:['Mesas en uso','Tables in use','Tische belegt','Tables en jeu','Tavoli in uso','Mesas em uso','Bàn đang chơi','사용 중 테이블'],
+salesToday:['Ventas de hoy','Today’s sales','Umsatz heute','Ventes du jour','Vendite di oggi','Vendas de hoje','Doanh thu hôm nay','오늘 매출'],
+noTables:['No hay mesas habilitadas. Ve a "Mesas" para habilitarlas.','No tables enabled. Go to "Tables" to enable them.','Keine Tische aktiv. Unter „Tische“ aktivieren.','Aucune table activée. Allez dans « Tables ».','Nessun tavolo abilitato. Vai su «Tavoli».','Nenhuma mesa habilitada. Vá em "Mesas".','Chưa bật bàn nào. Vào mục "Bàn" để bật.','활성화된 테이블이 없습니다. "테이블"에서 활성화하세요.'],
+activeTables:['Mesas activas (de 30)','Active tables (of 30)','Aktive Tische (von 30)','Tables actives (sur 30)','Tavoli attivi (su 30)','Mesas ativas (de 30)','Số bàn hoạt động (/30)','활성 테이블 (30개 중)'],
+applyRate:['Aplicar tarifa a todas','Apply rate to all','Preis für alle übernehmen','Appliquer le prix à toutes','Applica tariffa a tutti','Aplicar preço a todas','Áp dụng giá cho tất cả','모든 테이블에 요금 적용'],
+language:['Idioma','Language','Sprache','Langue','Lingua','Idioma','Ngôn ngữ','언어'],
+currency:['Moneda','Currency','Währung','Devise','Valuta','Moeda','Tiền tệ','통화'],
+symbol:['Símbolo','Symbol','Symbol','Symbole','Simbolo','Símbolo','Ký hiệu','기호'],
+decimals:['Decimales','Decimals','Dezimalstellen','Décimales','Decimali','Decimais','Số thập phân','소수점'],
+position:['Posición del símbolo','Symbol position','Symbolposition','Position du symbole','Posizione simbolo','Posição do símbolo','Vị trí ký hiệu','기호 위치'],
+before:['Antes','Before','Davor','Avant','Prima','Antes','Trước','앞'],
+after:['Después','After','Danach','Après','Dopo','Depois','Sau','뒤'],
+clubName:['Nombre del negocio','Business name','Name des Betriebs','Nom de l’établissement','Nome dell’attività','Nome do negócio','Tên cơ sở','업장 이름'],
+clubLogo:['Logo del negocio','Business logo','Logo des Betriebs','Logo de l’établissement','Logo dell’attività','Logo do negócio','Logo cơ sở','업장 로고'],
+rounding:['Redondeo del tiempo','Time rounding','Zeitrundung','Arrondi du temps','Arrotondamento tempo','Arredondamento do tempo','Làm tròn thời gian','시간 올림'],
+exact:['Exacto (por minuto)','Exact (per minute)','Exakt (pro Minute)','Exact (à la minute)','Esatto (al minuto)','Exato (por minuto)','Chính xác (theo phút)','정확히 (분 단위)'],
+minutesUp:['min (hacia arriba)','min (round up)','Min. (aufrunden)','min (arrondi sup.)','min (per eccesso)','min (para cima)','phút (làm tròn lên)','분 (올림)'],
+sound:['Sonidos','Sounds','Töne','Sons','Suoni','Sons','Âm thanh','소리'],
+voice:['Anunciar ganador con voz','Announce winner by voice','Gewinner per Stimme ansagen','Annoncer le gagnant à voix haute','Annuncia il vincitore a voce','Anunciar vencedor por voz','Đọc tên người thắng','음성으로 승자 안내'],
+volume:['Volumen','Volume','Lautstärke','Volume','Volume','Volume','Âm lượng','볼륨'],
+pin:['PIN de administrador','Admin PIN','Admin-PIN','PIN administrateur','PIN amministratore','PIN de administrador','Mã PIN quản trị','관리자 PIN'],
+pinHint:["Vacío = sin PIN. Protege todo el panel de Administración.", "Empty = no PIN. Protects the whole Administration panel.", "Leer = kein PIN. Schützt den gesamten Verwaltungsbereich.", "Vide = pas de PIN. Protège tout le panneau d’administration.", "Vuoto = nessun PIN. Protegge l’intero pannello di amministrazione.", "Vazio = sem PIN. Protege todo o painel de administração.", "Để trống = không PIN. Bảo vệ toàn bộ khu vực Quản trị.", "비우면 PIN 없음. 관리 패널 전체를 보호합니다."],
+enterPin:['Ingresa el PIN','Enter PIN','PIN eingeben','Saisissez le PIN','Inserisci il PIN','Digite o PIN','Nhập mã PIN','PIN 입력'],
+wrongPin:['PIN incorrecto','Wrong PIN','Falscher PIN','PIN incorrect','PIN errato','PIN incorreto','Sai mã PIN','PIN이 틀렸습니다'],
+lan:['Red interna (LAN)','Local network (LAN)','Lokales Netzwerk (LAN)','Réseau local (LAN)','Rete locale (LAN)','Rede interna (LAN)','Mạng nội bộ (LAN)','내부 네트워크 (LAN)'],
+lanOn:['Conectado al servidor de la red interna. Todos los dispositivos comparten los datos.','Connected to the local network server. All devices share the data.','Mit dem Server im lokalen Netz verbunden. Alle Geräte teilen die Daten.','Connecté au serveur du réseau local. Tous les appareils partagent les données.','Connesso al server della rete locale. Tutti i dispositivi condividono i dati.','Conectado ao servidor da rede interna. Todos os dispositivos compartilham os dados.','Đã kết nối máy chủ mạng nội bộ. Mọi thiết bị dùng chung dữ liệu.','내부 네트워크 서버에 연결됨. 모든 기기가 데이터를 공유합니다.'],
+lanOff:['Modo local: los datos solo están en este dispositivo. Para conectar varios dispositivos (mismo WiFi/router) ejecuta "node server.js" en un PC del local y abre en los demás la dirección que mostrará el servidor.','Local mode: data stays on this device. To connect several devices (same WiFi/router) run "node server.js" on a PC at the venue and open the address it prints on the other devices.','Lokaler Modus: Daten nur auf diesem Gerät. Zum Verbinden mehrerer Geräte (gleiches WLAN/Router) „node server.js“ auf einem PC ausführen und die angezeigte Adresse auf den anderen Geräten öffnen.','Mode local : les données restent sur cet appareil. Pour connecter plusieurs appareils (même WiFi/routeur), lancez « node server.js » sur un PC et ouvrez l’adresse affichée sur les autres appareils.','Modalità locale: i dati restano su questo dispositivo. Per collegare più dispositivi (stesso WiFi/router) esegui «node server.js» su un PC e apri sugli altri l’indirizzo mostrato.','Modo local: os dados ficam só neste dispositivo. Para conectar vários dispositivos (mesmo WiFi/roteador) execute "node server.js" em um PC do local e abra nos outros o endereço exibido.','Chế độ cục bộ: dữ liệu chỉ nằm trên thiết bị này. Để kết nối nhiều thiết bị (cùng WiFi/router), chạy "node server.js" trên một máy tính và mở địa chỉ hiển thị trên các thiết bị khác.','로컬 모드: 데이터가 이 기기에만 저장됩니다. 여러 기기를 연결하려면(같은 WiFi/공유기) PC에서 "node server.js"를 실행하고 다른 기기에서 표시된 주소를 여세요.'],
+lanKiosk:['Tablet por mesa: abre esta dirección en el dispositivo de cada mesa (N = número de mesa)','Tablet per table: open this address on each table’s device (N = table number)','Tablet pro Tisch: diese Adresse am Gerät jedes Tisches öffnen (N = Tischnummer)','Tablette par table : ouvrez cette adresse sur chaque table (N = numéro)','Tablet per tavolo: apri questo indirizzo sul dispositivo di ogni tavolo (N = numero)','Tablet por mesa: abra este endereço no dispositivo de cada mesa (N = número)','Máy tính bảng mỗi bàn: mở địa chỉ này trên thiết bị từng bàn (N = số bàn)','테이블별 태블릿: 각 테이블 기기에서 이 주소를 여세요 (N = 테이블 번호)'],
+backup:['Copia de seguridad','Backup','Datensicherung','Sauvegarde','Backup','Backup','Sao lưu','백업'],
+exportJson:['Exportar datos','Export data','Daten exportieren','Exporter les données','Esporta dati','Exportar dados','Xuất dữ liệu','데이터 내보내기'],
+importJson:['Importar datos','Import data','Daten importieren','Importer les données','Importa dati','Importar dados','Nhập dữ liệu','데이터 가져오기'],
+reset:['Borrar todo y reiniciar','Erase all & reset','Alles löschen & zurücksetzen','Tout effacer et réinitialiser','Cancella tutto e reimposta','Apagar tudo e reiniciar','Xóa tất cả & đặt lại','모두 삭제 후 초기화'],
+sure:['¿Seguro?','Are you sure?','Sicher?','Êtes-vous sûr ?','Sei sicuro?','Tem certeza?','Bạn chắc chứ?','확실합니까?'],
+upload:['Subir','Upload','Hochladen','Téléverser','Carica','Enviar','Tải lên','업로드'],
+tableConfig:['Configurar mesa','Configure table','Tisch konfigurieren','Configurer la table','Configura tavolo','Configurar mesa','Cấu hình bàn','테이블 설정'],
+players2:['Jugadores y marcador','Players & scoring','Spieler & Wertung','Joueurs et score','Giocatori e punteggio','Jogadores e placar','Người chơi & điểm','선수 및 점수'],
+pool61rules:['Gana quien llegue a 61 puntos o quien más tenga al acabar las bolas.','First to 61 points wins, or the highest score when all balls are potted.','Wer zuerst 61 Punkte hat gewinnt, sonst die höchste Punktzahl nach der letzten Kugel.','Le premier à 61 points gagne, sinon le plus haut score quand toutes les boules sont empochées.','Vince chi arriva a 61 punti o chi ha più punti a bilie finite.','Vence quem chegar a 61 pontos ou quem tiver mais quando acabarem as bolas.','Ai đạt 61 điểm trước hoặc nhiều điểm nhất khi hết bi sẽ thắng.','61점에 먼저 도달하거나 공이 모두 들어간 뒤 최고 점수인 사람이 승리합니다.'],
+tapBall:['Toca la bola que emboca el jugador activo','Tap the ball potted by the active player','Tippe die Kugel, die der aktive Spieler versenkt','Touchez la boule empochée par le joueur actif','Tocca la biglia imbucata dal giocatore attivo','Toque a bola encaçapada pelo jogador ativo','Chạm vào bi mà người chơi hiện tại đã bỏ túi','현재 선수가 넣은 공을 누르세요'],
+tableDisabled:['Esta mesa está deshabilitada','This table is disabled','Dieser Tisch ist deaktiviert','Cette table est désactivée','Questo tavolo è disabilitato','Esta mesa está desativada','Bàn này đã bị tắt','이 테이블은 비활성화되었습니다'],
+saved:['Guardado','Saved','Gespeichert','Enregistré','Salvato','Salvo','Đã lưu','저장됨'],
+pausedWarn:['La mesa está en pausa','Table is paused','Tisch ist pausiert','La table est en pause','Il tavolo è in pausa','A mesa está em pausa','Bàn đang tạm dừng','테이블이 일시정지 상태입니다'],
+quota:['Almacenamiento lleno: usa fotos más pequeñas','Storage full: use smaller photos','Speicher voll: kleinere Fotos verwenden','Stockage plein : utilisez des photos plus petites','Memoria piena: usa foto più piccole','Armazenamento cheio: use fotos menores','Bộ nhớ đầy: dùng ảnh nhỏ hơn','저장 공간 부족: 더 작은 사진 사용'],
+fromLast:['Se aplicó a todas','Applied to all','Auf alle angewendet','Appliqué à toutes','Applicato a tutti','Aplicado a todas','Đã áp dụng cho tất cả','모두 적용됨'],
+shop:["Tienda", "Shop", "Shop", "Boutique", "Negozio", "Loja", "Cửa hàng", "매점"],
+theme:["Tema del tablero", "Table theme", "Tischdesign", "Thème du tapis", "Tema del tavolo", "Tema da mesa", "Giao diện bàn", "테이블 테마"],
+cam:["Cámara", "Camera", "Kamera", "Caméra", "Telecamera", "Câmera", "Camera", "카메라"],
+camType:["Tipo de cámara", "Camera type", "Kameratyp", "Type de caméra", "Tipo di telecamera", "Tipo de câmera", "Loại camera", "카메라 유형"],
+camNone:["Sin cámara", "No camera", "Keine Kamera", "Aucune caméra", "Nessuna telecamera", "Sem câmera", "Không có camera", "카메라 없음"],
+camDevice:["Cámara del dispositivo / USB", "Device / USB camera", "Geräte-/USB-Kamera", "Caméra de l’appareil / USB", "Fotocamera del dispositivo / USB", "Câmera do dispositivo / USB", "Camera thiết bị / USB", "기기 / USB 카메라"],
+camUrl:["Cámara WiFi (URL)", "WiFi camera (URL)", "WLAN-Kamera (URL)", "Caméra WiFi (URL)", "Telecamera WiFi (URL)", "Câmera WiFi (URL)", "Camera WiFi (URL)", "WiFi 카메라 (URL)"],
+camUrlHint:["Debe ser un flujo MJPEG por HTTP (ej. app \"IP Webcam\": http://IP:8080/video). RTSP no funciona en navegadores.", "Must be an HTTP MJPEG stream (e.g. \"IP Webcam\" app: http://IP:8080/video). RTSP does not work in browsers.", "Muss ein HTTP-MJPEG-Stream sein (z. B. App „IP Webcam“: http://IP:8080/video). RTSP funktioniert nicht im Browser.", "Doit être un flux MJPEG HTTP (ex. appli « IP Webcam » : http://IP:8080/video). Le RTSP ne fonctionne pas dans les navigateurs.", "Deve essere uno stream MJPEG HTTP (es. app «IP Webcam»: http://IP:8080/video). L’RTSP non funziona nei browser.", "Deve ser um stream MJPEG por HTTP (ex. app \"IP Webcam\": http://IP:8080/video). RTSP não funciona em navegadores.", "Phải là luồng MJPEG qua HTTP (vd. ứng dụng \"IP Webcam\": http://IP:8080/video). Trình duyệt không hỗ trợ RTSP.", "HTTP MJPEG 스트림이어야 합니다 (예: \"IP Webcam\" 앱: http://IP:8080/video). RTSP는 브라우저에서 동작하지 않습니다."],
+camAuto:["Grabar automáticamente al iniciar la partida", "Record automatically when the game starts", "Automatisch aufnehmen, wenn das Spiel startet", "Enregistrer automatiquement au début de la partie", "Registra automaticamente all’inizio della partita", "Gravar automaticamente ao iniciar a partida", "Tự động ghi khi bắt đầu ván", "게임 시작 시 자동 녹화"],
+camProxy:["Pasar por el servidor (necesario para grabar cámaras WiFi)", "Route via server (required to record WiFi cameras)", "Über den Server leiten (zum Aufnehmen von WLAN-Kameras nötig)", "Passer par le serveur (requis pour enregistrer les caméras WiFi)", "Passa dal server (necessario per registrare le telecamere WiFi)", "Passar pelo servidor (necessário para gravar câmeras WiFi)", "Đi qua máy chủ (cần để ghi camera WiFi)", "서버 경유 (WiFi 카메라 녹화에 필요)"],
+camTaint:["No se puede grabar esta cámara: activa \"Pasar por el servidor\" y usa node server.js", "Cannot record this camera: enable \"Route via server\" and run node server.js", "Diese Kamera kann nicht aufgenommen werden: „Über den Server leiten“ aktivieren und node server.js starten", "Impossible d’enregistrer cette caméra : activez « Passer par le serveur » et lancez node server.js", "Impossibile registrare questa telecamera: attiva «Passa dal server» e avvia node server.js", "Não é possível gravar esta câmera: ative \"Passar pelo servidor\" e execute node server.js", "Không thể ghi camera này: bật \"Đi qua máy chủ\" và chạy node server.js", "이 카메라는 녹화할 수 없습니다: \"서버 경유\"를 켜고 node server.js를 실행하세요"],
+camErr:["No se pudo abrir la cámara (permiso, HTTPS o URL)", "Could not open the camera (permission, HTTPS or URL)", "Kamera konnte nicht geöffnet werden (Berechtigung, HTTPS oder URL)", "Impossible d’ouvrir la caméra (autorisation, HTTPS ou URL)", "Impossibile aprire la telecamera (permesso, HTTPS o URL)", "Não foi possível abrir a câmera (permissão, HTTPS ou URL)", "Không mở được camera (quyền, HTTPS hoặc URL)", "카메라를 열 수 없습니다 (권한, HTTPS 또는 URL)"],
+rec:["Grabar", "Record", "Aufnehmen", "Enregistrer", "Registra", "Gravar", "Ghi hình", "녹화"],
+stopRec:["Detener", "Stop", "Stopp", "Arrêter", "Ferma", "Parar", "Dừng", "중지"],
+camReplay:["Repetición", "Replay", "Wiederholung", "Replay", "Replay", "Replay", "Xem lại", "리플레이"],
+last:["Últimos", "Last", "Letzte", "Derniers", "Ultimi", "Últimos", "Cuối", "최근"],
+secs:["s", "s", "s", "s", "s", "s", "s", "초"],
+noClips:["Aún no hay video grabado", "No video recorded yet", "Noch kein Video aufgenommen", "Aucune vidéo enregistrée", "Nessun video registrato", "Ainda não há vídeo gravado", "Chưa có video nào được ghi", "아직 녹화된 영상이 없습니다"],
+clips:["Videos grabados", "Recorded videos", "Aufgenommene Videos", "Vidéos enregistrées", "Video registrati", "Vídeos gravados", "Video đã ghi", "녹화 영상"],
+frame:["Cuadro", "Frame", "Bild", "Image", "Fotogramma", "Quadro", "Khung", "프레임"],
+speed:["Velocidad", "Speed", "Tempo", "Vitesse", "Velocità", "Velocidade", "Tốc độ", "속도"],
+zoom:["Zoom", "Zoom", "Zoom", "Zoom", "Zoom", "Zoom", "Thu phóng", "확대"],
+loop:["Repetir en bucle", "Loop", "Schleife", "Boucle", "Ripeti", "Repetir em loop", "Lặp lại", "반복"],
+download:["Descargar", "Download", "Herunterladen", "Télécharger", "Scarica", "Baixar", "Tải xuống", "다운로드"],
+mode:["Modalidad", "Game mode", "Spielart", "Mode de jeu", "Modalità", "Modalidade", "Thể loại", "게임 종류"],
+m8:["Bola 8", "8-Ball", "8-Ball", "Billard 8", "Palla 8", "Bola 8", "Bi-a 8 bi", "8볼"],
+m9:["Bola 9", "9-Ball", "9-Ball", "Billard 9", "Palla 9", "Bola 9", "Bi-a 9 bi", "9볼"],
+m10:["Bola 10", "10-Ball", "10-Ball", "Billard 10", "Palla 10", "Bola 10", "Bi-a 10 bi", "10볼"],
+raceTo:["Carrera a", "Race to", "Rennen bis", "Course à", "Gara a", "Corrida a", "Đua tới", "선승"],
+rack:["Rack", "Rack", "Rack", "Rack", "Rack", "Rack", "Rack", "랙"],
+winRack:["Dar rack al jugador", "Award rack", "Rack vergeben", "Attribuer le rack", "Assegna rack", "Dar rack ao jogador", "Trao rack", "랙 승리 처리"],
+solids:["Lisas", "Solids", "Volle", "Pleines", "Piene", "Lisas", "Bi tròn", "솔리드"],
+stripes:["Rayadas", "Stripes", "Halbe", "Rayées", "Rigate", "Listradas", "Bi sọc", "스트라이프"],
+bad8:["Bola 8 antes de tiempo: pierde el rack", "8-ball too early: rack lost", "8 zu früh: Rack verloren", "8 trop tôt : rack perdu", "8 troppo presto: rack perso", "Bola 8 antes da hora: perde o rack", "Bi 8 quá sớm: thua rack", "8번 공 조기 입수: 랙 패배"],
+radio:["Radio", "Radio", "Radio", "Radio", "Radio", "Rádio", "Radio", "라디오"],
+tv:["TV", "TV", "TV", "TV", "TV", "TV", "TV", "TV"],
+nowPlaying:["Reproduciendo", "Now playing", "Läuft", "En lecture", "In riproduzione", "Tocando", "Đang phát", "재생 중"],
+radioErr:["No se pudo reproducir la emisora", "Could not play the station", "Sender konnte nicht abgespielt werden", "Impossible de lire la station", "Impossibile riprodurre la stazione", "Não foi possível tocar a emissora", "Không phát được đài", "방송을 재생할 수 없습니다"],
+addStation:["Agregar emisora", "Add station", "Sender hinzufügen", "Ajouter une station", "Aggiungi stazione", "Adicionar emissora", "Thêm đài", "방송 추가"],
+addChannel:["Agregar canal", "Add channel", "Kanal hinzufügen", "Ajouter une chaîne", "Aggiungi canale", "Adicionar canal", "Thêm kênh", "채널 추가"],
+channel:["Canal", "Channel", "Kanal", "Chaîne", "Canale", "Canal", "Kênh", "채널"],
+grid:["Mosaico", "Grid", "Raster", "Mosaïque", "Griglia", "Mosaico", "Lưới", "격자"],
+tvHint:["Los canales dependen de su proveedor y necesitan internet.", "Channels depend on their provider and need internet.", "Kanäle hängen vom Anbieter ab und benötigen Internet.", "Les chaînes dépendent de leur fournisseur et nécessitent Internet.", "I canali dipendono dal fornitore e richiedono internet.", "Os canais dependem do provedor e precisam de internet.", "Kênh phụ thuộc nhà cung cấp và cần internet.", "채널은 제공업체에 따라 다르며 인터넷이 필요합니다."],
+detectCams:["Detectar cámaras", "Detect cameras", "Kameras erkennen", "Détecter les caméras", "Rileva telecamere", "Detectar câmeras", "Dò camera", "카메라 검색"],
+clipDays:["Guardar videos (días)", "Keep videos (days)", "Videos behalten (Tage)", "Conserver les vidéos (jours)", "Conserva video (giorni)", "Manter vídeos (dias)", "Lưu video (ngày)", "영상 보관 (일)"],
+camHelp:["La cámara del dispositivo exige HTTPS o localhost (ver server.js para activar HTTPS). Los videos se guardan en este dispositivo.", "The device camera requires HTTPS or localhost (see server.js to enable HTTPS). Videos are stored on this device.", "Die Gerätekamera erfordert HTTPS oder localhost (HTTPS in server.js aktivieren). Videos werden auf diesem Gerät gespeichert.", "La caméra de l’appareil exige HTTPS ou localhost (voir server.js pour activer HTTPS). Les vidéos sont stockées sur cet appareil.", "La fotocamera del dispositivo richiede HTTPS o localhost (vedi server.js per attivare HTTPS). I video sono salvati su questo dispositivo.", "A câmera do dispositivo exige HTTPS ou localhost (veja server.js para ativar HTTPS). Os vídeos ficam salvos neste dispositivo.", "Camera thiết bị yêu cầu HTTPS hoặc localhost (xem server.js để bật HTTPS). Video được lưu trên thiết bị này.", "기기 카메라는 HTTPS 또는 localhost가 필요합니다 (server.js에서 HTTPS 활성화). 영상은 이 기기에 저장됩니다."],
+endGame:["Terminar partida", "End game", "Spiel beenden", "Terminer la partie", "Termina partita", "Terminar partida", "Kết thúc ván", "게임 종료"],
+endAsk:["¿Terminar la partida?", "End the game?", "Spiel beenden?", "Terminer la partie ?", "Terminare la partita?", "Terminar a partida?", "Kết thúc ván này?", "게임을 종료할까요?"],
+goBill:["Ir a cobrar", "Go to payment", "Zur Kasse", "Passer à l’encaissement", "Vai all’incasso", "Ir para o pagamento", "Đi thanh toán", "결제하기"],
+discard:["Descartar sin cobrar", "Discard without charging", "Verwerfen ohne Kassieren", "Abandonner sans encaisser", "Scarta senza incassare", "Descartar sem cobrar", "Hủy không thu tiền", "결제 없이 폐기"],
+fullscreen:["Pantalla completa", "Full screen", "Vollbild", "Plein écran", "Schermo intero", "Tela cheia", "Toàn màn hình", "전체 화면"],
+pinNew:["Nuevo PIN (4-8 dígitos)", "New PIN (4-8 digits)", "Neuer PIN (4–8 Ziffern)", "Nouveau PIN (4-8 chiffres)", "Nuovo PIN (4-8 cifre)", "Novo PIN (4-8 dígitos)", "PIN mới (4-8 chữ số)", "새 PIN (4-8자리)"],
+pinBad:["El PIN debe tener de 4 a 8 dígitos (o vacío para quitarlo)", "PIN must be 4 to 8 digits (or empty to remove it)", "PIN muss 4–8 Ziffern haben (oder leer zum Entfernen)", "Le PIN doit comporter 4 à 8 chiffres (ou vide pour le retirer)", "Il PIN deve avere 4-8 cifre (o vuoto per rimuoverlo)", "O PIN deve ter 4 a 8 dígitos (ou vazio para remover)", "PIN phải có 4-8 chữ số (hoặc để trống để bỏ)", "PIN은 4~8자리여야 합니다 (비우면 해제)"],
+lock:["Bloquear ahora", "Lock now", "Jetzt sperren", "Verrouiller", "Blocca ora", "Bloquear agora", "Khóa ngay", "지금 잠금"],
+bgAnim:["Fondo animado con bolas de pool", "Animated pool-ball background", "Animierter Billardkugel-Hintergrund", "Fond animé avec boules de billard", "Sfondo animato con palle da biliardo", "Fundo animado com bolas de bilhar", "Nền động với bi-a", "당구공 애니메이션 배경"],
+admin:["Administración", "Administration", "Verwaltung", "Administration", "Amministrazione", "Administração", "Quản trị", "관리"],
+a_summary:["Resumen", "Summary", "Übersicht", "Résumé", "Riepilogo", "Resumo", "Tóm tắt", "요약"],
+a_inventory:["Inventario", "Inventory", "Inventar", "Inventaire", "Inventario", "Inventário", "Kho hàng", "재고"],
+a_cash:["Caja", "Cash register", "Kasse", "Caisse", "Cassa", "Caixa", "Quỹ tiền mặt", "금전 출납"],
+a_credit:["Por cobrar", "Receivables", "Forderungen", "Créances", "Crediti", "A receber", "Công nợ", "외상 매출"],
+a_reports:["Reportes", "Reports", "Berichte", "Rapports", "Report", "Relatórios", "Báo cáo", "보고서"],
+rev:["Ingresos netos", "Net revenue", "Nettoumsatz", "Chiffre d’affaires net", "Ricavi netti", "Receita líquida", "Doanh thu thuần", "순매출"],
+grossProfit:["Utilidad bruta", "Gross profit", "Rohertrag", "Marge brute", "Utile lordo", "Lucro bruto", "Lợi nhuận gộp", "매출총이익"],
+opex:["Gastos operativos", "Operating expenses", "Betriebskosten", "Charges d’exploitation", "Spese operative", "Despesas operacionais", "Chi phí vận hành", "운영비"],
+shrink:["Mermas y ajustes", "Shrinkage & adjustments", "Schwund & Korrekturen", "Casse et ajustements", "Cali e rettifiche", "Perdas e ajustes", "Hao hụt & điều chỉnh", "손실 및 조정"],
+taxCol:["Impuesto recaudado", "Tax collected", "Eingenommene Steuer", "Taxe collectée", "Imposta riscossa", "Imposto arrecadado", "Thuế đã thu", "징수 세금"],
+avgTicket:["Ticket promedio", "Average ticket", "Ø Bon", "Ticket moyen", "Scontrino medio", "Ticket médio", "Hóa đơn trung bình", "평균 결제액"],
+sessions:["Sesiones de mesa", "Table sessions", "Tischsitzungen", "Sessions de table", "Sessioni tavolo", "Sessões de mesa", "Lượt chơi", "테이블 이용 횟수"],
+receivable:["Cuentas por cobrar", "Accounts receivable", "Offene Posten", "Comptes clients", "Crediti da incassare", "Contas a receber", "Khoản phải thu", "미수금"],
+cashNow:["Efectivo esperado en caja", "Expected cash in drawer", "Erwartetes Bargeld in der Kasse", "Espèces attendues en caisse", "Contanti attesi in cassa", "Dinheiro esperado no caixa", "Tiền mặt dự kiến trong két", "서랍 내 예상 현금"],
+revMix:["Origen de ingresos", "Revenue sources", "Einnahmequellen", "Sources de revenus", "Fonti di ricavo", "Origem da receita", "Nguồn doanh thu", "수입원"],
+prodSales:["Venta de productos", "Product sales", "Produktverkäufe", "Ventes de produits", "Vendite prodotti", "Vendas de produtos", "Bán sản phẩm", "상품 매출"],
+payMix:["Medios de pago", "Payment methods", "Zahlungsarten", "Moyens de paiement", "Metodi di pagamento", "Formas de pagamento", "Phương thức thanh toán", "결제 수단"],
+byHour:["Ingresos por hora del día", "Revenue by hour of day", "Umsatz nach Tageszeit", "Revenus par heure", "Ricavi per ora", "Receita por hora do dia", "Doanh thu theo giờ", "시간대별 매출"],
+byWeekday:["Ingresos por día de la semana", "Revenue by weekday", "Umsatz nach Wochentag", "Revenus par jour", "Ricavi per giorno", "Receita por dia da semana", "Doanh thu theo thứ", "요일별 매출"],
+lowStock:["Stock bajo", "Low stock", "Niedriger Bestand", "Stock bas", "Scorte basse", "Estoque baixo", "Sắp hết hàng", "재고 부족"],
+min:["Mínimo", "Minimum", "Mindestbestand", "Minimum", "Minimo", "Mínimo", "Tối thiểu", "최소"],
+margin:["Margen", "Margin", "Marge", "Marge", "Margine", "Margem", "Biên lợi nhuận", "마진"],
+stockValue:["Valor del inventario (costo)", "Inventory value (cost)", "Lagerwert (Kosten)", "Valeur du stock (coût)", "Valore inventario (costo)", "Valor do estoque (custo)", "Giá trị tồn kho (giá vốn)", "재고 가치 (원가)"],
+stockValueSale:["Valor a precio de venta", "Value at sale price", "Wert zum Verkaufspreis", "Valeur au prix de vente", "Valore a prezzo di vendita", "Valor a preço de venda", "Giá trị theo giá bán", "판매가 기준 가치"],
+potProfit:["Utilidad potencial", "Potential profit", "Potenzieller Gewinn", "Bénéfice potentiel", "Utile potenziale", "Lucro potencial", "Lợi nhuận tiềm năng", "잠재 이익"],
+trackStock:["Controlar existencias", "Track stock", "Bestand verwalten", "Suivre le stock", "Gestisci scorte", "Controlar estoque", "Theo dõi tồn kho", "재고 관리"],
+initialStock:["Existencia inicial", "Initial stock", "Anfangsbestand", "Stock initial", "Scorta iniziale", "Estoque inicial", "Tồn đầu", "초기 재고"],
+stockIn:["Entrada / compra", "Stock in / purchase", "Wareneingang / Einkauf", "Entrée / achat", "Carico / acquisto", "Entrada / compra", "Nhập hàng / mua", "입고 / 구매"],
+stockOut:["Merma / pérdida", "Waste / loss", "Schwund / Verlust", "Casse / perte", "Calo / perdita", "Perda / quebra", "Hao hụt / mất", "손실 / 폐기"],
+count:["Conteo físico", "Physical count", "Inventur", "Inventaire physique", "Conteggio fisico", "Contagem física", "Kiểm kê", "재고 실사"],
+kardex:["Kardex (movimientos)", "Stock ledger", "Lagerbuch", "Fiche de stock", "Scheda di magazzino", "Kardex (movimentos)", "Thẻ kho", "재고 원장"],
+qty:["Cantidad", "Quantity", "Menge", "Quantité", "Quantità", "Quantidade", "Số lượng", "수량"],
+unitCost:["Costo unitario", "Unit cost", "Stückkosten", "Coût unitaire", "Costo unitario", "Custo unitário", "Giá vốn đơn vị", "단위 원가"],
+supplier:["Proveedor / nota", "Supplier / note", "Lieferant / Notiz", "Fournisseur / note", "Fornitore / nota", "Fornecedor / nota", "Nhà cung cấp / ghi chú", "공급업체 / 메모"],
+regExpense:["Registrar como gasto de caja", "Record as cash expense", "Als Ausgabe buchen", "Enregistrer comme dépense", "Registra come spesa", "Registrar como despesa", "Ghi nhận là chi phí", "지출로 기록"],
+system:["Sistema", "System", "System", "Système", "Sistema", "Sistema", "Hệ thống", "시스템"],
+counted:["Contado", "Counted", "Gezählt", "Compté", "Contato", "Contado", "Đã đếm", "실사 수량"],
+diff:["Diferencia", "Difference", "Differenz", "Écart", "Differenza", "Diferença", "Chênh lệch", "차이"],
+balance:["Saldo", "Balance", "Saldo", "Solde", "Saldo", "Saldo", "Số dư", "잔액"],
+mv_initial:["Inicial", "Initial", "Anfang", "Initial", "Iniziale", "Inicial", "Đầu kỳ", "기초"],
+mv_purchase:["Compra", "Purchase", "Einkauf", "Achat", "Acquisto", "Compra", "Mua hàng", "구매"],
+mv_sale:["Venta", "Sale", "Verkauf", "Vente", "Vendita", "Venda", "Bán hàng", "판매"],
+mv_adjust:["Ajuste", "Adjustment", "Korrektur", "Ajustement", "Rettifica", "Ajuste", "Điều chỉnh", "조정"],
+mv_waste:["Merma", "Waste", "Schwund", "Casse", "Calo", "Perda", "Hao hụt", "폐기"],
+openShift:["Abrir caja", "Open shift", "Kasse öffnen", "Ouvrir la caisse", "Apri cassa", "Abrir caixa", "Mở ca", "교대 시작"],
+closeShift:["Cerrar caja", "Close shift", "Kasse schließen", "Fermer la caisse", "Chiudi cassa", "Fechar caixa", "Đóng ca", "교대 마감"],
+cashier:["Cajero", "Cashier", "Kassierer", "Caissier", "Cassiere", "Operador de caixa", "Thu ngân", "계산원"],
+openCash:["Efectivo inicial", "Opening cash", "Anfangsbestand Bar", "Fonds de caisse", "Fondo cassa iniziale", "Dinheiro inicial", "Tiền mặt đầu ca", "시작 현금"],
+countedCash:["Efectivo contado", "Counted cash", "Gezähltes Bargeld", "Espèces comptées", "Contanti contati", "Dinheiro contado", "Tiền mặt đếm được", "실사 현금"],
+expectedCash:["Efectivo esperado", "Expected cash", "Erwartetes Bargeld", "Espèces attendues", "Contanti attesi", "Dinheiro esperado", "Tiền mặt dự kiến", "예상 현금"],
+shiftOpenNow:["Caja abierta", "Shift open", "Kasse geöffnet", "Caisse ouverte", "Cassa aperta", "Caixa aberto", "Ca đang mở", "교대 진행 중"],
+shiftClosedNow:["Caja cerrada", "No open shift", "Keine offene Kasse", "Aucune caisse ouverte", "Nessuna cassa aperta", "Caixa fechado", "Chưa mở ca", "교대 없음"],
+shifts:["Historial de turnos", "Shift history", "Schichtverlauf", "Historique des caisses", "Storico turni", "Histórico de turnos", "Lịch sử ca", "교대 내역"],
+since:["Desde", "Since", "Seit", "Depuis", "Da", "Desde", "Từ", "시작"],
+until:["Hasta", "Until", "Bis", "Jusqu’à", "Fino a", "Até", "Đến", "종료"],
+note:["Nota", "Note", "Notiz", "Note", "Nota", "Nota", "Ghi chú", "메모"],
+zReport:["Reporte de cierre", "Closing report", "Kassenabschluss", "Rapport de clôture", "Report di chiusura", "Relatório de fechamento", "Báo cáo kết ca", "마감 보고서"],
+cat_rent:["Arriendo", "Rent", "Miete", "Loyer", "Affitto", "Aluguel", "Tiền thuê mặt bằng", "임대료"],
+cat_payroll:["Nómina / personal", "Payroll / staff", "Löhne / Personal", "Salaires / personnel", "Stipendi / personale", "Folha / pessoal", "Lương / nhân viên", "급여 / 직원"],
+cat_utilities:["Servicios (luz, agua, internet)", "Utilities (power, water, internet)", "Nebenkosten (Strom, Wasser, Internet)", "Services (énergie, eau, internet)", "Utenze (luce, acqua, internet)", "Serviços (luz, água, internet)", "Điện, nước, internet", "공과금 (전기, 수도, 인터넷)"],
+cat_maint:["Mantenimiento (paños, tacos, bolas)", "Maintenance (cloth, cues, balls)", "Wartung (Tuch, Queues, Kugeln)", "Entretien (tapis, queues, boules)", "Manutenzione (panni, stecche, bilie)", "Manutenção (panos, tacos, bolas)", "Bảo trì (nỉ, cơ, bi)", "유지보수 (천, 큐, 공)"],
+cat_supplies:["Insumos y limpieza", "Supplies & cleaning", "Material & Reinigung", "Fournitures et nettoyage", "Materiali e pulizia", "Insumos e limpeza", "Vật tư & vệ sinh", "소모품 및 청소"],
+cat_marketing:["Publicidad", "Marketing", "Werbung", "Publicité", "Pubblicità", "Publicidade", "Quảng cáo", "광고"],
+cat_taxes:["Impuestos y licencias", "Taxes & licenses", "Steuern & Lizenzen", "Impôts et licences", "Imposte e licenze", "Impostos e licenças", "Thuế & giấy phép", "세금 및 면허"],
+cat_taxpay:["Pago del impuesto recaudado", "Remittance of collected tax", "Abführung eingenommener Steuer", "Reversement de la taxe collectée", "Versamento imposta riscossa", "Repasse do imposto arrecadado", "Nộp thuế đã thu", "징수 세금 납부"],
+cat_other:["Otros gastos", "Other expenses", "Sonstige Ausgaben", "Autres dépenses", "Altre spese", "Outras despesas", "Chi phí khác", "기타 지출"],
+cat_purchase:["Compra de inventario", "Inventory purchase", "Wareneinkauf", "Achat de stock", "Acquisto merce", "Compra de estoque", "Mua hàng nhập kho", "재고 구매"],
+cat_tournament:["Torneos / inscripciones", "Tournaments / entry fees", "Turniere / Startgelder", "Tournois / inscriptions", "Tornei / iscrizioni", "Torneios / inscrições", "Giải đấu / lệ phí", "대회 / 참가비"],
+cat_lessons:["Clases", "Lessons", "Unterricht", "Cours", "Lezioni", "Aulas", "Lớp học", "레슨"],
+cat_rental:["Alquiler de equipos", "Equipment rental", "Geräteverleih", "Location de matériel", "Noleggio attrezzature", "Aluguel de equipamentos", "Cho thuê dụng cụ", "장비 대여"],
+cat_otherinc:["Otros ingresos", "Other income", "Sonstige Einnahmen", "Autres revenus", "Altri ricavi", "Outras receitas", "Thu nhập khác", "기타 수입"],
+credit:["Fiado (a crédito)", "On credit", "Auf Rechnung", "À crédit", "A credito", "Fiado (a crédito)", "Ghi nợ", "외상"],
+customer:["Cliente", "Customer", "Kunde", "Client", "Cliente", "Cliente", "Khách hàng", "고객"],
+needCust:["Escribe el nombre del cliente", "Enter the customer name", "Kundenname eingeben", "Saisissez le nom du client", "Inserisci il nome del cliente", "Digite o nome do cliente", "Nhập tên khách hàng", "고객 이름을 입력하세요"],
+collect:["Registrar pago", "Record payment", "Zahlung erfassen", "Enregistrer le paiement", "Registra pagamento", "Registrar pagamento", "Ghi nhận thanh toán", "수금 기록"],
+collected:["Cobro de crédito", "Credit collection", "Kreditzahlung", "Encaissement de crédit", "Incasso credito", "Recebimento de fiado", "Thu nợ", "외상 수금"],
+outstanding:["Saldo pendiente", "Outstanding", "Offen", "Solde dû", "Saldo residuo", "Saldo pendente", "Còn nợ", "미수 잔액"],
+paid:["Pagado", "Paid", "Bezahlt", "Payé", "Pagato", "Pago", "Đã trả", "수금 완료"],
+discount:["Descuento", "Discount", "Rabatt", "Remise", "Sconto", "Desconto", "Giảm giá", "할인"],
+subtotal:["Subtotal", "Subtotal", "Zwischensumme", "Sous-total", "Subtotale", "Subtotal", "Tạm tính", "소계"],
+taxName:["Nombre del impuesto", "Tax name", "Steuername", "Nom de la taxe", "Nome dell’imposta", "Nome do imposto", "Tên loại thuế", "세금 이름"],
+taxRate:["Tasa (%)", "Rate (%)", "Satz (%)", "Taux (%)", "Aliquota (%)", "Taxa (%)", "Thuế suất (%)", "세율 (%)"],
+taxMode:["Los precios…", "Prices…", "Preise…", "Les prix…", "I prezzi…", "Os preços…", "Giá bán…", "가격…"],
+taxIncl:["ya incluyen el impuesto", "already include tax", "enthalten die Steuer", "incluent la taxe", "includono l’imposta", "já incluem o imposto", "đã gồm thuế", "세금 포함"],
+taxAdd:["no lo incluyen (se suma al total)", "exclude tax (added to total)", "enthalten keine Steuer (wird addiert)", "excluent la taxe (ajoutée au total)", "non includono l’imposta (si aggiunge)", "não incluem (somado ao total)", "chưa gồm thuế (cộng thêm)", "세금 별도 (합계에 추가)"],
+taxId:["NIT / RUC / ID fiscal", "Tax ID", "Steuernummer", "N° fiscal", "Partita IVA / Codice fiscale", "CNPJ / ID fiscal", "Mã số thuế", "사업자 번호"],
+address:["Dirección", "Address", "Adresse", "Adresse", "Indirizzo", "Endereço", "Địa chỉ", "주소"],
+phone:["Teléfono", "Phone", "Telefon", "Téléphone", "Telefono", "Telefone", "Điện thoại", "전화"],
+footer:["Mensaje al pie del recibo", "Receipt footer", "Beleg-Fußzeile", "Pied du reçu", "Piè di pagina ricevuta", "Rodapé do recibo", "Chân hóa đơn", "영수증 하단 문구"],
+business:["Datos del negocio", "Business details", "Betriebsdaten", "Données de l’établissement", "Dati dell’attività", "Dados do negócio", "Thông tin cơ sở", "업장 정보"],
+country:["País del negocio", "Business country", "Land des Betriebs", "Pays de l’établissement", "Paese dell’attività", "País do negócio", "Quốc gia của cơ sở", "업장 국가"],
+detectCountry:["Detectar país y moneda", "Detect country & currency", "Land & Währung erkennen", "Détecter pays et devise", "Rileva paese e valuta", "Detectar país e moeda", "Tự nhận diện quốc gia & tiền tệ", "국가 및 통화 감지"],
+curAuto:["Moneda configurada automáticamente: ", "Currency set automatically: ", "Währung automatisch gesetzt: ", "Devise configurée automatiquement : ", "Valuta impostata automaticamente: ", "Moeda configurada automaticamente: ", "Đã tự đặt tiền tệ: ", "통화가 자동 설정됨: "],
+curHint:["Elige el país donde está instalado el marcador y se aplica su moneda oficial. Puedes ajustar el símbolo y los decimales.", "Choose the country where the scoreboard is installed and its official currency is applied. You can still adjust the symbol and decimals.", "Wähle das Land, in dem der Zähler installiert ist; die offizielle Währung wird übernommen. Symbol und Dezimalstellen lassen sich anpassen.", "Choisissez le pays d’installation du marqueur : sa devise officielle est appliquée. Vous pouvez ajuster le symbole et les décimales.", "Scegli il paese in cui è installato il segnapunti: verrà applicata la valuta ufficiale. Puoi regolare simbolo e decimali.", "Escolha o país onde o placar está instalado e a moeda oficial será aplicada. Você pode ajustar símbolo e decimais.", "Chọn quốc gia lắp đặt bảng điểm để áp dụng tiền tệ chính thức. Bạn vẫn có thể chỉnh ký hiệu và số thập phân.", "점수판이 설치된 국가를 선택하면 공식 통화가 적용됩니다. 기호와 소수점은 조정할 수 있습니다."],
+otherCur:["Otra moneda (código ISO)", "Other currency (ISO code)", "Andere Währung (ISO-Code)", "Autre devise (code ISO)", "Altra valuta (codice ISO)", "Outra moeda (código ISO)", "Tiền tệ khác (mã ISO)", "기타 통화 (ISO 코드)"],
+yesterday:["Ayer", "Yesterday", "Gestern", "Hier", "Ieri", "Ontem", "Hôm qua", "어제"],
+thisMonth:["Este mes", "This month", "Dieser Monat", "Ce mois-ci", "Questo mese", "Este mês", "Tháng này", "이번 달"],
+lastMonth:["Mes anterior", "Last month", "Letzter Monat", "Mois dernier", "Mese scorso", "Mês anterior", "Tháng trước", "지난 달"],
+thisYear:["Este año", "This year", "Dieses Jahr", "Cette année", "Quest’anno", "Este ano", "Năm nay", "올해"],
+custom:["Personalizado", "Custom", "Benutzerdefiniert", "Personnalisé", "Personalizzato", "Personalizado", "Tùy chọn", "사용자 지정"],
+plTitle:["Estado de resultados", "Profit & loss statement", "Gewinn- und Verlustrechnung", "Compte de résultat", "Conto economico", "Demonstração de resultados", "Báo cáo kết quả kinh doanh", "손익계산서"],
+byProduct:["Rentabilidad por producto", "Profitability by product", "Rentabilität je Produkt", "Rentabilité par produit", "Redditività per prodotto", "Rentabilidade por produto", "Lợi nhuận theo sản phẩm", "상품별 수익성"],
+units:["Unidades", "Units", "Einheiten", "Unités", "Unità", "Unidades", "Số lượng bán", "판매 수량"],
+revenueCol:["Venta", "Revenue", "Umsatz", "Ventes", "Ricavo", "Venda", "Doanh thu", "매출"],
+profit:["Utilidad", "Profit", "Gewinn", "Bénéfice", "Utile", "Lucro", "Lợi nhuận", "이익"],
+voidAsk:["¿Anular esta venta completa? Se devuelve el inventario.", "Void the whole sale? Stock is returned.", "Ganzen Verkauf stornieren? Bestand wird zurückgebucht.", "Annuler toute la vente ? Le stock est restitué.", "Annullare l’intera vendita? Le scorte vengono ripristinate.", "Anular a venda inteira? O estoque será devolvido.", "Hủy toàn bộ giao dịch? Hàng tồn sẽ được hoàn lại.", "판매 전체를 취소할까요? 재고가 복원됩니다."],
+lockIdle:["Panel bloqueado por inactividad", "Panel locked due to inactivity", "Bereich wegen Inaktivität gesperrt", "Panneau verrouillé pour inactivité", "Pannello bloccato per inattività", "Painel bloqueado por inatividade", "Đã khóa do không hoạt động", "비활성으로 잠김"],
+exportInv:["Exportar inventario", "Export inventory", "Inventar exportieren", "Exporter l’inventaire", "Esporta inventario", "Exportar inventário", "Xuất tồn kho", "재고 내보내기"],
+printReport:["Imprimir reporte", "Print report", "Bericht drucken", "Imprimer le rapport", "Stampa report", "Imprimir relatório", "In báo cáo", "보고서 인쇄"],
+noStock:["Sin existencias suficientes", "Not enough stock", "Nicht genug Bestand", "Stock insuffisant", "Scorte insufficienti", "Estoque insuficiente", "Không đủ hàng", "재고 부족"],
+netInfo:["Los ingresos se muestran sin impuestos.", "Revenue is shown excluding tax.", "Umsatz wird ohne Steuer angezeigt.", "Les revenus sont affichés hors taxe.", "I ricavi sono mostrati al netto delle imposte.", "A receita é exibida sem impostos.", "Doanh thu hiển thị chưa gồm thuế.", "매출은 세금 제외 금액입니다."],
+cashSales:["Ventas en efectivo", "Cash sales", "Barumsätze", "Ventes en espèces", "Vendite in contanti", "Vendas em dinheiro", "Bán tiền mặt", "현금 매출"],
+cashExp:["Gastos en efectivo", "Cash expenses", "Barausgaben", "Dépenses en espèces", "Spese in contanti", "Despesas em dinheiro", "Chi tiền mặt", "현금 지출"],
+cashFlow:["Flujo de caja por medio de pago", "Cash flow by payment method", "Cashflow nach Zahlungsart", "Flux de trésorerie par moyen de paiement", "Flusso di cassa per metodo di pagamento", "Fluxo de caixa por forma de pagamento", "Dòng tiền theo phương thức", "결제 수단별 현금 흐름"],
+taxPayable:["Impuesto por pagar", "Tax payable", "Steuerverbindlichkeit", "Taxe à reverser", "Imposta da versare", "Imposto a pagar", "Thuế phải nộp", "납부할 세금"],
+purchases:["Compras de inventario", "Inventory purchases", "Wareneinkäufe", "Achats de stock", "Acquisti di merce", "Compras de estoque", "Nhập hàng", "재고 매입"],
+revIncl:["Ingresos del período", "Revenue for the period", "Umsatz im Zeitraum", "Revenus de la période", "Ricavi del periodo", "Receita do período", "Doanh thu trong kỳ", "기간 매출"],
+cashierLabel:["Responsable", "Responsible", "Verantwortlich", "Responsable", "Responsabile", "Responsável", "Phụ trách", "담당자"],
+search:["Buscar…", "Search…", "Suchen…", "Rechercher…", "Cerca…", "Buscar…", "Tìm kiếm…", "검색…"],
+allTypes:["Todos", "All", "Alle", "Tous", "Tutti", "Todos", "Tất cả", "전체"],
+unlockedMsg:["Panel desbloqueado", "Panel unlocked", "Bereich entsperrt", "Panneau déverrouillé", "Pannello sbloccato", "Painel desbloqueado", "Đã mở khóa", "잠금 해제됨"],
+};
+const DKEY='pool61_dev_v1',KEY='pool61_state_v1';
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function guessLang(){const l=(navigator.language||'es').slice(0,2);return LANGS.includes(l)?l:'es'}
+const DEV=Object.assign({lang:guessLang(),sound:true,vol:.7,voice:true,theme:0,rvol:.7,replaySec:30,clipDays:7,camDevice:'',bg:true},JSON.parse(lsGet(DKEY)||'{}'));
+let LI=Math.max(0,LANGS.indexOf(DEV.lang));
+const t=k=>{const a=T[k];return a?(a[LI]||a[1]):k};
+function saveDev(){try{localStorage.setItem(DKEY,JSON.stringify(DEV))}catch(e){}}
+
+/* ============ utils ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
+const PC=['#e8c45a','#4fc3f7','#ef6f6c','#81c784','#ba68c8','#ff9f43'];
+const BC=['','#f5d020','#1e5bd6','#e0312b','#6b2fa3','#f28c1a','#1f9a4a','#8a1f1f','#141414'];
+const ballColor=n=>BC[n>8?n-8:n];
+const COUNTRIES=['CO','MX','AR','CL','PE','EC','VE','BO','UY','PY','BR','US','CA','ES','PT','FR','DE','IT','GB','NL','BE','CH','AT','PL','SE','NO','DK','FI','IE','GR','TR','RU','UA','CN','JP','KR','VN','TH','PH','ID','IN','AU','NZ','ZA','EG','MA','CU','DO','PA','CR','GT','HN','SV','NI','PR','TW','HK','SG'];
+const CURRENCIES=[['USD','$',2],['EUR','€',2],['COP','$',0],['MXN','$',2],['ARS','$',2],['CLP','$',0],['PEN','S/',2],['BRL','R$',2],['UYU','$U',2],['BOB','Bs',2],['PYG','₲',0],['VES','Bs.S',2],['DOP','RD$',2],['GTQ','Q',2],['CRC','₡',0],['PAB','B/.',2],['CAD','$',2],['GBP','£',2],['CHF','CHF',2],['SEK','kr',2],['NOK','kr',2],['PLN','zł',2],['TRY','₺',2],['VND','₫',0],['KRW','₩',0],['JPY','¥',0],['CNY','¥',2],['THB','฿',2],['PHP','₱',2],['IDR','Rp',0],['INR','₹',2],['AUD','$',2],['ZAR','R',2],['AED','د.إ',2]];
+function flagEmoji(c){return c&&c.length===2?String.fromCodePoint(...[...c.toUpperCase()].map(ch=>127397+ch.charCodeAt(0))):''}
+function countryName(c){try{return new Intl.DisplayNames([DEV.lang],{type:'region'}).of(c)||c}catch(e){return c}}
+function fmtTime(ms){const s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return [h,m,x].map(v=>String(v).padStart(2,'0')).join(':')}
+function numLoc(){const cc=S.settings&&S.settings.country;if(cc){try{const l=DEV.lang+'-'+cc;Intl.NumberFormat.supportedLocalesOf(l);return l}catch(e){}}return LOC[DEV.lang]}
+function money(n){const c=S.settings.cur;const d=c.decimals;const s=(+n||0).toLocaleString(numLoc(),{minimumFractionDigits:d,maximumFractionDigits:d});return c.pos==='after'?s+' '+c.symbol:c.symbol+' '+s}
+const r2=n=>{const d=S.settings.cur.decimals,f=Math.pow(10,d);return Math.round((+n||0)*f)/f};
+function toast(m){const e=document.createElement('div');e.className='tst';e.textContent=m;$('#toast').appendChild(e);setTimeout(()=>e.remove(),2600)}
+function readImg(file,max,png){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);res(png?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.78))};im.src=fr.result};fr.readAsDataURL(file)})}
+
+/* ============ sound (WebAudio, no files) ============ */
+let AC;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type,v,delay,slide){if(!DEV.sound)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t0=a.currentTime+(delay||0);o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,(v||.2)*DEV.vol),t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
+function noise(d,v,delay){if(!DEV.sound)return;const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type='highpass';f.frequency.value=1800;s.buffer=b;g.gain.value=v*DEV.vol;s.connect(f);f.connect(g);g.connect(a.destination);s.start(a.currentTime+(delay||0))}
+const SND={
+click:()=>tone(660,.06,'triangle',.12),
+pot:()=>{noise(.06,.5);tone(240,.28,'sine',.4,0,-130);tone(900,.1,'triangle',.12,.05);tone(130,.4,'sine',.3,.12,-40)},
+undo:()=>tone(420,.14,'sawtooth',.1,0,-170),
+err:()=>tone(150,.25,'sawtooth',.14),
+start:()=>{tone(392,.12,'square',.08);tone(587,.22,'square',.08,.11)},
+win:()=>{[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',.22,i*.13));tone(262,.8,'sine',.2,0)},
+set:()=>{[523,659,784].forEach((f,i)=>tone(f,.25,'triangle',.2,i*.1))},
+cash:()=>{tone(1318,.1,'square',.08);tone(1760,.35,'square',.08,.09)}
+};
+function speak(txt){if(!DEV.voice||!DEV.sound||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(txt);u.lang=LOC[DEV.lang];u.volume=DEV.vol;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ============ confetti ============ */
+let confP=[],confRun=false;
+function confetti(){const cv=$('#fx'),cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<180;i++)confP.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*18,vy:-Math.random()*18-4,s:5+Math.random()*7,c:PC[i%6]||'#fff',r:Math.random()*6,vr:(Math.random()-.5)*.4,l:140+Math.random()*80});if(confRun)return;confRun=true;(function f(){cx.clearRect(0,0,cv.width,cv.height);confP=confP.filter(p=>p.l>0);confP.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/40);cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore()});if(confP.length)requestAnimationFrame(f);else{confRun=false;cx.clearRect(0,0,cv.width,cv.height)}})()}
+
+/* ============ state ============ */
+const DEF_RADIOS=()=>['qmqnw2t6v68uv','mvmkd6cprwzuv','uodjqojsnokvv','3a8nmo7jit5tv','39z9qa0k1k0uv','l07n28d3nemtv','fya90d1gd78uv'].map((c,i)=>({id:'r'+(i+1),name:'Radio '+(i+1),url:'https://stream.zeno.fm/'+c}));
+const DEF_TVS=()=>['Kozoom-TV','Billiard-TV','PokerGO','FIFA-Plus','Red-Bull-TV','Deluxe-Music','Magic-TV','Retro-Music','Company-TV','Deejay-TV','ACC-Digital-Network'].map((n,i)=>({id:'v'+(i+1),name:n.replace(/-/g,' '),url:'https://www.parsatv.com/embed.php?name='+n+'&auto=false'}));
+
+function defTable(i){return{id:i,name:'',enabled:i<=4,rate:10,setsToWin:1,target:61,nPlayers:2,mode:'p61',cam:{type:'none',url:'',proxy:true,auto:true},players:Array.from({length:6},()=>({name:'',photo:'',logo:'',flag:''})),session:null}}
+const LISTS=['products','ledger','moves','shifts','credits','bar'];
+const defBar=i=>({id:'bar'+i,n:i,name:'',enabled:i<=4,seats:4,items:{},open:null,bar:true,_v:0});
+const defProducts=sfx=>[['water',1,.3,'drinks',50],['soda',1.5,.5,'drinks',50],['beer',2.5,1,'drinks',60],['snack',2,.8,'food',30],['chalk',1,.3,'accessories',40]].map((p,i)=>({id:'dp'+(i+1)+(sfx||''),name:t(p[0]),price:p[1],cost:p[2],cat:t(p[3]),track:true,min:5,stock:p[4]}));
+function defState(){return{settings:{club:'Pool 61',logo:'',cur:{code:'USD',symbol:'$',decimals:2,pos:'before'},country:'',curSet:false,tax:{name:'IVA',rate:0,mode:'included'},biz:{taxId:'',address:'',phone:'',footer:''},round:0,pin:'6538',pinInit:true,radios:DEF_RADIOS(),tvs:DEF_TVS()},
+tables:Array.from({length:30},(_,i)=>defTable(i+1)),products:defProducts(''),ledger:[],moves:[],shifts:[],credits:[],bar:Array.from({length:12},(_,i)=>defBar(i+1))}}
+function normalize(s){const d=defState();s.settings=Object.assign({},d.settings,s.settings||{});if(!s.settings.pinInit){s.settings.pinInit=true;if(!s.settings.pin)s.settings.pin='6538'}s.settings.cur=Object.assign({},d.settings.cur,s.settings.cur||{});s.settings.tax=Object.assign({},d.settings.tax,s.settings.tax||{});s.settings.biz=Object.assign({},d.settings.biz,s.settings.biz||{});
+s.tables=s.tables||[];for(let i=0;i<30;i++){const dt=defTable(i+1);const x=s.tables[i];if(!x)s.tables[i]=dt;else{x.id=i+1;for(const k in dt)if(x[k]===undefined)x[k]=dt[k];while(x.players.length<6)x.players.push({name:'',photo:'',logo:'',flag:''})}}
+LISTS.forEach(k=>{s[k]=s[k]||[]});for(let i=1;i<=12;i++)if(!s.bar.some(x=>x.id==='bar'+i))s.bar.push(defBar(i));s.bar.sort((a,b)=>a.n-b.n);
+s.products.forEach(p=>{const n=p.stock,has=n!==null&&n!==undefined&&n!==''&&isFinite(n);if(p.track===undefined)p.track=has;if(p.track&&has&&!s.moves.some(m=>m.id==='init-'+p.id))s.moves.push({id:'init-'+p.id,ts:Date.now(),pid:p.id,pname:p.name,qty:+n,type:'initial',cost:p.cost||0,note:''});if(p.min===undefined)p.min=null;delete p.stock});return s}
+function zeroV(s){s.settings._v=0;s.tables.forEach(x=>x._v=0);LISTS.forEach(k=>s[k].forEach(x=>x._v=0))}
+function load(){let j=null;try{j=lsGet(KEY)}catch(e){}
+if(j){try{const raw=JSON.parse(j),had=raw.settings&&raw.settings.curSet!==undefined;const s=normalize(raw);if(!had)s.settings.curSet=true;return s}catch(e){}}
+const s=normalize(defState());zeroV(s);return s}
+let S=load();
+
+/* merge (shared with server.js) */
+function mergeState(a,b){if(!a)return b;if(!b)return a;const v=o=>(o&&o._v)||0;const out={settings:v(b.settings)>v(a.settings)?b.settings:a.settings,tables:[]};const n=Math.max((a.tables||[]).length,(b.tables||[]).length);for(let i=0;i<n;i++){const x=(a.tables||[])[i],y=(b.tables||[])[i];out.tables.push(!x?y:!y?x:(v(y)>v(x)?y:x))}const ml=(l1,l2)=>{const m=new Map();[...(l1||[]),...(l2||[])].forEach(o=>{const c=m.get(o.id);if(!c||v(o)>v(c))m.set(o.id,o)});return[...m.values()]};LISTS.forEach(k=>{out[k]=ml(a[k],b[k])});out.ledger.sort((p,q)=>p.ts-q.ts);out.moves.sort((p,q)=>p.ts-q.ts);return out}
+let snap={};
+const sig=o=>JSON.stringify(o,(k,v)=>k==='_v'?undefined:v);
+function stamp(rebase){const now=Date.now();const chk=(key,o)=>{const s=sig(o);if(snap[key]!==s){if(!rebase&&(snap[key]!==undefined||o._v===undefined))o._v=Math.max(now,(o._v||0)+1);snap[key]=s}};chk('s',S.settings);S.tables.forEach(x=>chk('t'+x.id,x));LISTS.forEach(k=>S[k].forEach(x=>chk(k+x.id,x)))}
+function persistLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast(t('quota'))}}
+let saveT=null;
+function save(){stamp();persistLocal();if(net.on)queuePush()}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(save,250)}
+
+/* ============ LAN sync ============ */
+const net={on:false,ok:false,id:uid(),t:null,info:null};
+function queuePush(){clearTimeout(net.t);net.t=setTimeout(async()=>{try{await fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({by:net.id,state:S})});net.ok=true}catch(e){net.ok=false}badge()},100)}
+function receive(rs){const before=sig(S);S=normalize(mergeState(S,rs));stamp(true);persistLocal();if(sig(S)!==before)softRender()}
+async function netInit(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j||j.ok!==true)throw 0;net.on=true;net.ok=true;if(j.state)receive(j.state);stamp();queuePush();try{net.info=await(await fetch('/api/info')).json()}catch(e){}const es=new EventSource('/api/events');es.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.state)receive(m.state)}catch(e){}};es.onopen=()=>{net.ok=true;badge()};es.onerror=()=>{net.ok=false;badge()};render()}catch(e){net.on=false}}
+function badge(){const b=$('#netb');if(b)b.innerHTML=`<span class="dot ${net.on?(net.ok?'ok':'bad'):''}"></span>${net.on?'LAN':'Local'}`}
+let pendingRender=false;
+function softRender(){if(view==='tv')return;const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)){pendingRender=true;return}render()}
+document.addEventListener('focusout',()=>{if(pendingRender){pendingRender=false;setTimeout(render,60)}});
+
+/* ============ helpers ============ */
+let view='dash',curT=null,kiosk=null,M=null,period='month',unlocked=false,fx=null;
+const TB=id=>S.tables[id-1];
+const BR=id=>S.bar.find(x=>x.id===id);const brname=b=>b.name||`${t('br_table')} ${b.n}`;const brTotal=b=>billCalc(b,b,null).total;const brOn=b=>b.enabled;
+const tname=tb=>tb.name||`${t('table')} ${tb.id}`;
+const pname=(tb,i)=>tb.players[i].name||`${t('player')} ${i+1}`;
+const elapsed=ss=>ss.acc+(ss.run?Date.now()-ss.run:0);
+function timeCharge(tb,ss){let m=elapsed(ss)/60000;const r=S.settings.round;if(r>0&&m>0)m=Math.ceil(m/r)*r;return tb.rate*m/60}
+const L=()=>S.ledger.filter(e=>!e.del);
+const P=()=>S.products.filter(p=>!p.del);
+function avatar(tb,i,sz){const p=tb.players[i];const inner=p.photo?`<img src="${p.photo}" alt="">`:`<span>${esc((pname(tb,i)[0]||'?').toUpperCase())}</span>`;const bd=p.logo?`<img class="bdg" src="${p.logo}" alt="">`:(p.flag?`<em class="bdg">${flagEmoji(p.flag)}</em>`:'');return`<div class="av" style="--s:${sz}px;--pc:${PC[i]}">${inner}${bd}</div>`}
+function ballHTML(n,cls,extra){return`<button class="ball ${n>8?'stripe':''} ${cls||''}" style="--c:${ballColor(n)};${extra||''}" data-a="pot" data-n="${n}"><i>${n}</i></button>`}
+function chip(n){return`<span class="chip ${n>8?'stripe':''}" style="--c:${ballColor(n)}">${n}</span>`}
+function setStatus(tb){if(!tb.enabled)return'disabled';if(!tb.session)return'free';return tb.session.run?'inplay':'paused'}
+
+/* ============ game logic ============ */
+function startSession(tb){tb.session={id:uid(),start:Date.now(),acc:0,run:Date.now(),cur:0,setNo:1,pl:Array.from({length:tb.nPlayers},()=>({pts:0,sets:0})),potted:{},hist:[],items:{},setWinner:null,matchWinner:null,tie:false,sets:[]};SND.start();save()}
+function resetRack(ss,next){ss.potted={};ss.hist=[];ss.pl.forEach(x=>x.pts=0);ss.setWinner=null;ss.tie=false;if(next){ss.setNo++;ss.cur=(ss.setNo-1)%ss.pl.length}}
+const MODES={p61:{n:15,min:2,max:6},b8:{n:15,min:2,max:2},b9:{n:9,min:2,max:6},b10:{n:10,min:2,max:6}};
+const modeOf=tb=>MODES[tb.mode]?tb.mode:'p61';
+const ballsN=tb=>MODES[modeOf(tb)].n;
+function declareSet(tb,ss,w){ss.setWinner=w;ss.pl[w].sets++;ss.sets.push({w,pts:ss.pl.map(x=>x.pts)});const mw=ss.pl[w].sets>=tb.setsToWin;if(mw)ss.matchWinner=w;fx=Object.assign(fx||{},{win:true});setTimeout(mw?SND.win:SND.set,350);speak(pname(tb,w)+' '+(mw?t('winsMatch'):t('winsSet')))}
+function groups(tb,ss){const g=[null,null];const h=ss.hist.find(x=>x.n!==8);if(h&&ss.pl.length===2){g[h.p]=h.n<8?'S':'T';g[1-h.p]=h.n<8?'T':'S'}return g}
+function grpCount(ss,gr){return Object.keys(ss.potted).filter(k=>+k!==8&&((+k<8)===(gr==='S'))).length}
+function recalc(tb,ss){const m=modeOf(tb);if(m==='b8'){const g=groups(tb,ss);ss.pl.forEach((p,i)=>{p.pts=g[i]?grpCount(ss,g[i]):0})}else if(m!=='p61'){ss.pl.forEach(p=>{p.pts=0});ss.hist.forEach(h=>{ss.pl[h.p].pts++})}}
+function checkSet(tb,ss,n){const m=modeOf(tb);
+if(m==='b8'){if(n===8){const g=groups(tb,ss)[ss.cur];if(g&&grpCount(ss,g)===7)declareSet(tb,ss,ss.cur);else{toast(t('bad8'));declareSet(tb,ss,1-ss.cur)}}return}
+if(m!=='p61'){if(n===ballsN(tb))declareSet(tb,ss,ss.cur);return}
+let w=ss.pl.findIndex(x=>x.pts>=tb.target);
+if(w<0&&Object.keys(ss.potted).length>=15){const mx=Math.max(...ss.pl.map(x=>x.pts));const ws=ss.pl.map((x,i)=>x.pts===mx?i:-1).filter(i=>i>=0);if(ws.length===1)w=ws[0];else{ss.tie=true;setTimeout(SND.err,300);speak(t('tie'));return}}
+if(w>=0)declareSet(tb,ss,w)}
+function pot(n){const tb=TB(curT),ss=tb&&tb.session;if(!ss||ss.setWinner!=null||ss.tie)return;if(!ss.run){SND.err();toast(t('pausedWarn'));return}
+const m=modeOf(tb);
+if(ss.potted[n]!==undefined){const p=ss.potted[n];if(m==='p61')ss.pl[p].pts-=n;delete ss.potted[n];ss.hist=ss.hist.filter(h=>h.n!==n);recalc(tb,ss);SND.undo()}
+else{const p=ss.cur;ss.potted[n]=p;if(m==='p61')ss.pl[p].pts+=n;ss.hist.push({n,p});fx={n,p};SND.pot();recalc(tb,ss);checkSet(tb,ss,n)}
+save();render()}
+function undo(){const tb=TB(curT),ss=tb&&tb.session;if(!ss)return;if(ss.setWinner!=null){const w=ss.setWinner;ss.pl[w].sets--;ss.setWinner=null;ss.matchWinner=null;ss.sets.pop()}ss.tie=false;const h=ss.hist.pop();if(h){if(modeOf(tb)==='p61')ss.pl[h.p].pts-=h.n;delete ss.potted[h.n];ss.cur=h.p;recalc(tb,ss)}SND.undo();save();render()}
+function togglePause(tb){const ss=tb.session;if(ss.run){ss.acc+=Date.now()-ss.run;ss.run=null}else ss.run=Date.now();SND.click();save()}
+
+/* ============ views ============ */
+function shell(body){const tabs=[['dash','dash'],['bar','bar'],['radio','radio'],['tv','tv'],['admin','admin']];const icons={bar:'🍺',dash:'◉',radio:'📻',tv:'📺',admin:unlocked||!S.settings.pin?'🔓':'🔒'};
+return`<header class="top"><div class="brand">${S.settings.logo?`<img src="${S.settings.logo}" alt="">`:'<span class="b8">8</span>'}<div><b>${esc(S.settings.club||'Pool 61')}</b><small>POOL 61</small></div></div>
+<nav>${tabs.map(x=>`<button class="tab ${view===x[0]?'on':''}" data-a="nav" data-v="${x[0]}">${icons[x[0]]} ${t(x[1])}</button>`).join('')}</nav>
+<div class="tools"><small id="netb"></small><button class="btn sm ghost" data-a="snd" title="${t('sound')}">${DEV.sound?'🔊':'🔇'}</button>
+<select data-c="lang">${LANGS.map(l=>`<option value="${l}" ${l===DEV.lang?'selected':''}>${LANGNAMES[l]}</option>`).join('')}</select></div></header><main>${body}</main>`}
+
+function barView(){const en=S.bar.filter(brOn),occ=en.filter(b=>b.open||Object.keys(b.items).length),tot=occ.reduce((a,b)=>a+brTotal(b),0);
+return`<p><small>${t('br_hint')}</small></p><div class="grid g3" style="margin:12px 0 16px"><div class="kpi"><small>${t('br_occ')}</small><b>${occ.length} / ${en.length}</b></div><div class="kpi"><small>${t('br_open')}</small><b>${money(tot)}</b></div><div class="kpi"><small>${t('salesToday')}</small><b>${money(L().filter(e=>e.type==='income'&&e.bar&&e.ts>=new Date().setHours(0,0,0,0)).reduce((a,e)=>a+gross(e),0))}</b></div></div>
+${en.length?`<div class="grid g2">${en.map(b=>{const n=Object.keys(b.items).length,o=!!(b.open||n),bd=billCalc(b,b,null);return`<div class="tcard ${o?'s-run':''}"><div class="th"><b>🍺 ${esc(brname(b))}</b><span class="pill ${o?'inplay':'free'}">${o?t('br_occ'):t('free')}</span></div><small>${t('br_seats')}: ${b.seats}</small>
+${n?`<div style="margin:8px 0">${bd.items.map(x=>`<div class="sc"><span>${esc(x.p.name)} ×${x.q}</span><b>${money(x.g0)}</b></div>`).join('')}</div><div class="clk" style="font-size:1.4rem">${money(bd.total)}</div>`:`<div style="padding:14px 0;text-align:center"><small>${t('br_empty')}</small></div>`}
+<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm gold" data-a="brOpen" data-b="${b.id}">🛒 ${t('br_order')}</button>${n?`<button class="btn sm" data-a="brBill" data-b="${b.id}">💵 ${t('bill')}</button>`:`<button class="btn sm ghost" data-a="brToggle" data-b="${b.id}">${b.open?t('br_release'):t('br_occupy')}</button>`}</div></div>`}).join('')}</div>`:`<div class="card">${t('noTables')}</div>`}`}
+function dashView(){const en=S.tables.filter(x=>x.enabled);const run=en.filter(x=>x.session).length;const now=new Date();now.setHours(0,0,0,0);const inc=L().filter(e=>e.type==='income'&&e.cat!=='collect'&&e.ts>=+now).reduce((a,e)=>a+gross(e),0);
+return`<div class="grid g3" style="margin-bottom:16px"><div class="kpi"><small>${t('inUseNow')}</small><b>${run} / ${en.length}</b></div><div class="kpi"><small>${t('salesToday')}</small><b>${money(inc)}</b></div><div class="kpi"><small>${t('rate')}</small><b>${money(en[0]?en[0].rate:0)}</b></div></div>
+${en.length?`<div class="grid g2">${en.map(tb=>{const ss=tb.session,st=setStatus(tb);return`<div class="tcard ${ss&&ss.run?'s-run':''}" data-a="openT" data-t="${tb.id}"><div class="th"><b>${esc(tname(tb))}</b><span class="pill ${st}">${t(st==='inplay'?'inplay':st)}</span></div>
+${ss?`<div class="clk" data-timer="${tb.id}">${fmtTime(elapsed(ss))}</div><small data-cost="${tb.id}">${money(timeCharge(tb,ss))}</small><div style="margin-top:8px">${ss.pl.map((p,i)=>`<div class="sc"><span><i style="--pc:${PC[i]}"></i>${esc(pname(tb,i))}</span><b>${p.pts}${tb.setsToWin>1?` · ${p.sets}`:''}</b></div>`).join('')}</div>`:`<div style="padding:20px 0;text-align:center"><div style="font-size:2rem">🎱</div><small>${t('tapStart')}</small><br><small>${money(tb.rate)} / h</small></div>`}</div>`}).join('')}</div>`:`<div class="card">${t('noTables')}</div>`}`}
+
+function tablesView(){const en=S.tables.filter(x=>x.enabled).length;
+return`<div class="card"><div class="row"><label class="f">${t('activeTables')}<input type="number" min="0" max="30" value="${en}" data-c="activeN" style="width:110px"></label>
+<label class="f">${t('applyRate')}<span class="row"><input type="number" min="0" step="any" id="allRate" style="width:120px" value="${S.tables[0].rate}"><button class="btn sm gold" data-a="applyRate">${t('add')}</button></span></label></div></div>
+<div class="card scroll"><table class="tbl"><tr><th>#</th><th>${t('enabled')}</th><th>${t('name')}</th><th>${t('rate')}</th><th>${t('setsToWin')}</th><th>${t('nPlayers')}</th><th></th></tr>
+${S.tables.map(tb=>`<tr><td>${tb.id}</td><td><label class="sw"><input type="checkbox" ${tb.enabled?'checked':''} data-c="ten" data-t="${tb.id}"><span></span></label></td>
+<td><input value="${esc(tb.name)}" placeholder="${t('table')} ${tb.id}" data-i="tname" data-t="${tb.id}"></td>
+<td><input type="number" min="0" step="any" value="${tb.rate}" data-i="trate" data-t="${tb.id}"></td>
+<td><input type="number" min="1" max="15" value="${tb.setsToWin}" data-i="tsets" data-t="${tb.id}" style="width:70px"></td>
+<td>${tb.nPlayers}</td><td><button class="btn sm" data-a="cfg" data-t="${tb.id}">⚙ ${t('players')}</button></td></tr>`).join('')}</table></div>
+<div class="card scroll"><h3>🍺 ${t('br_cfg')}</h3><table class="tbl"><tr><th>#</th><th>${t('enabled')}</th><th>${t('name')}</th><th>${t('br_seats')}</th></tr>${S.bar.map(b=>`<tr><td>${b.n}</td><td><label class="sw"><input type="checkbox" ${b.enabled?'checked':''} data-c="barEn" data-b="${b.id}"><span></span></label></td><td><input value="${esc(b.name)}" placeholder="${t('br_table')} ${b.n}" data-i="barName" data-b="${b.id}"></td><td><input type="number" min="1" max="50" value="${b.seats}" data-i="barSeats" data-b="${b.id}" style="width:80px"></td></tr>`).join('')}</table></div>`}
+
+/* ============ ADMIN / ACCOUNTING PACKAGE ============ */
+let adm='summary',pFrom='',pTo='',ledF='all',invQ='',lastAct=Date.now();
+const ZERO_DEC=new Set(['COP','CLP','PYG','VND','KRW','JPY','IDR','CRC','ISK','UGX','XAF','XOF','KMF','GNF','RWF','VUV','XPF','DJF','BIF']);
+const CC=Object.fromEntries('AR:ARS,BO:BOB,BR:BRL,CL:CLP,CO:COP,CR:CRC,CU:CUP,DO:DOP,EC:USD,SV:USD,GT:GTQ,HN:HNL,MX:MXN,NI:NIO,PA:PAB,PY:PYG,PE:PEN,PR:USD,UY:UYU,VE:VES,US:USD,CA:CAD,GB:GBP,IE:EUR,ES:EUR,PT:EUR,FR:EUR,DE:EUR,IT:EUR,NL:EUR,BE:EUR,LU:EUR,AT:EUR,FI:EUR,GR:EUR,SK:EUR,SI:EUR,EE:EUR,LV:EUR,LT:EUR,MT:EUR,CY:EUR,HR:EUR,BG:EUR,CH:CHF,LI:CHF,SE:SEK,NO:NOK,DK:DKK,IS:ISK,PL:PLN,CZ:CZK,HU:HUF,RO:RON,RS:RSD,UA:UAH,RU:RUB,TR:TRY,VN:VND,KR:KRW,JP:JPY,CN:CNY,HK:HKD,TW:TWD,SG:SGD,MY:MYR,TH:THB,PH:PHP,ID:IDR,IN:INR,PK:PKR,BD:BDT,LK:LKR,AU:AUD,NZ:NZD,ZA:ZAR,EG:EGP,MA:MAD,NG:NGN,KE:KES,AE:AED,SA:SAR,QA:QAR,IL:ILS,JO:JOD,KW:KWD,KZ:KZT,GE:GEL,AM:AMD,AZ:AZN,BY:BYN,DZ:DZD,TN:TND,GH:GHS,TZ:TZS,UG:UGX,ET:ETB,AO:AOA,MZ:MZN,CD:CDF,HT:HTG,JM:JMD,TT:TTD,BS:BSD,BZ:BZD,GY:GYD,SR:SRD,LB:LBP,IQ:IQD,IR:IRR,OM:OMR,BH:BHD,MN:MNT,KH:KHR,LA:LAK,MM:MMK,NP:NPR,UZ:UZS'.split(',').map(x=>x.split(':')));
+const TZC=Object.fromEntries('America/Bogota:CO,America/Mexico_City:MX,America/Cancun:MX,America/Monterrey:MX,America/Tijuana:MX,America/Argentina/Buenos_Aires:AR,America/Buenos_Aires:AR,America/Santiago:CL,America/Lima:PE,America/Guayaquil:EC,America/Caracas:VE,America/La_Paz:BO,America/Montevideo:UY,America/Asuncion:PY,America/Sao_Paulo:BR,America/Manaus:BR,America/Fortaleza:BR,America/Panama:PA,America/Costa_Rica:CR,America/Guatemala:GT,America/El_Salvador:SV,America/Tegucigalpa:HN,America/Managua:NI,America/Santo_Domingo:DO,America/Havana:CU,America/Puerto_Rico:PR,America/New_York:US,America/Chicago:US,America/Denver:US,America/Los_Angeles:US,America/Phoenix:US,America/Anchorage:US,Pacific/Honolulu:US,America/Toronto:CA,America/Vancouver:CA,Europe/Madrid:ES,Atlantic/Canary:ES,Europe/Lisbon:PT,Europe/Paris:FR,Europe/Berlin:DE,Europe/Rome:IT,Europe/London:GB,Europe/Dublin:IE,Europe/Amsterdam:NL,Europe/Brussels:BE,Europe/Zurich:CH,Europe/Vienna:AT,Europe/Warsaw:PL,Europe/Prague:CZ,Europe/Budapest:HU,Europe/Bucharest:RO,Europe/Sofia:BG,Europe/Athens:GR,Europe/Stockholm:SE,Europe/Oslo:NO,Europe/Copenhagen:DK,Europe/Helsinki:FI,Europe/Istanbul:TR,Europe/Kiev:UA,Europe/Kyiv:UA,Europe/Moscow:RU,Asia/Ho_Chi_Minh:VN,Asia/Saigon:VN,Asia/Seoul:KR,Asia/Tokyo:JP,Asia/Shanghai:CN,Asia/Hong_Kong:HK,Asia/Taipei:TW,Asia/Singapore:SG,Asia/Kuala_Lumpur:MY,Asia/Bangkok:TH,Asia/Manila:PH,Asia/Jakarta:ID,Asia/Kolkata:IN,Asia/Calcutta:IN,Asia/Karachi:PK,Asia/Dhaka:BD,Asia/Dubai:AE,Asia/Riyadh:SA,Asia/Qatar:QA,Asia/Jerusalem:IL,Australia/Sydney:AU,Australia/Melbourne:AU,Australia/Perth:AU,Pacific/Auckland:NZ,Africa/Johannesburg:ZA,Africa/Cairo:EG,Africa/Casablanca:MA,Africa/Lagos:NG,Africa/Nairobi:KE'.split(',').map(x=>x.split(':')));
+const ccList=()=>Object.keys(CC).sort((a,b)=>countryName(a).localeCompare(countryName(b),LOC[DEV.lang]));
+function curInfo(code,cc){let sym=code,dec=2,pos='before';
+try{const nf=new Intl.NumberFormat('en',{style:'currency',currency:code,currencyDisplay:'narrowSymbol'});sym=(nf.formatToParts(1).find(p=>p.type==='currency')||{}).value||code;dec=nf.resolvedOptions().maximumFractionDigits}catch(e){}
+if(ZERO_DEC.has(code))dec=0;
+try{const ps=new Intl.NumberFormat(DEV.lang+(cc?'-'+cc:''),{style:'currency',currency:code}).formatToParts(1);if(ps.findIndex(p=>p.type==='currency')>ps.findIndex(p=>p.type==='integer'))pos='after'}catch(e){}
+return{code,symbol:sym,decimals:dec,pos}}
+function applyCountry(cc,silent){const code=CC[cc];if(!code)return false;S.settings.country=cc;S.settings.cur=curInfo(code,cc);S.settings.curSet=true;save();if(!silent)toast(t('curAuto')+code);return true}
+function guessCC(){let cc=null;try{cc=TZC[Intl.DateTimeFormat().resolvedOptions().timeZone]||null}catch(e){}
+if(!cc){try{for(const l of (navigator.languages||[navigator.language||''])){const m=String(l).match(/[-_]([A-Za-z]{2})$/);if(m&&CC[m[1].toUpperCase()]){cc=m[1].toUpperCase();break}}}catch(e){}}return cc}
+const FX={COP:4000,MXN:18,ARS:1000,CLP:950,PEN:3.7,BRL:5.5,UYU:40,BOB:7,PYG:7500,DOP:60,GTQ:7.7,CRC:510,HNL:25,NIO:37,CUP:24,CAD:1.4,GBP:.78,EUR:.92,CHF:.88,SEK:10.5,NOK:10.5,DKK:6.9,PLN:4,CZK:23,HUF:360,RON:4.6,TRY:40,VND:25000,KRW:1400,JPY:150,CNY:7.2,HKD:7.8,TWD:32,SGD:1.35,MYR:4.5,THB:35,PHP:57,IDR:16000,INR:84,PKR:280,BDT:120,AUD:1.5,NZD:1.65,ZAR:18,EGP:50,MAD:10,NGN:1500,KES:130,AED:3.7,SAR:3.75,ILS:3.7,RUB:90,UAH:40};
+const niceN=x=>{if(x<=0)return 0;const e=Math.pow(10,Math.floor(Math.log10(x)))/2;return Math.round(x/e)*e};
+function scaleDefaults(code){const f=FX[code];if(!f)return;if(L().length||S.shifts.length)return;if(!P().every(p=>/^dp\d/.test(p.id))||!S.tables.every(x=>x.rate===10))return;P().forEach(p=>{p.price=niceN(p.price*f);p.cost=niceN(p.cost*f)});S.tables.forEach(x=>{x.rate=niceN(10*f)});save()}
+function autoCurrency(){if(S.settings.curSet)return;const cc=guessCC();if(cc){applyCountry(cc,true);scaleDefaults(S.settings.cur.code);toast(t('curAuto')+S.settings.cur.code);render()}}
+
+/* ---- helpers ---- */
+const gross=e=>(e.amount||0)+(e.tax||0);
+const isOpexE=e=>e.type==='expense'&&e.ecat!=='purchase'&&e.ecat!=='taxpay';
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const startDay=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);return+d};
+function rangeOf(){const d0=new Date();d0.setHours(0,0,0,0);const D=864e5,t0=+d0,y=d0.getFullYear(),m=d0.getMonth();
+switch(period){case'today':return[t0,t0+D];case'yest':return[t0-D,t0];case'7':return[t0-6*D,t0+D];case'30':return[t0-29*D,t0+D];
+case'month':return[+new Date(y,m,1),+new Date(y,m+1,1)];case'lmonth':return[+new Date(y,m-1,1),+new Date(y,m,1)];case'year':return[+new Date(y,0,1),+new Date(y+1,0,1)];
+case'custom':return[pFrom?+new Date(pFrom+'T00:00:00'):0,pTo?+new Date(pTo+'T00:00:00')+D:Infinity];default:return[0,Infinity]}}
+function inRange(e){const r=rangeOf();return e.ts>=r[0]&&e.ts<r[1]}
+const curShift=()=>S.shifts.filter(s=>!s.del&&!s.close).sort((a,b)=>b.open-a.open)[0]||null;
+function shiftCash(sh){let sales=0,col=0,exp=0;L().filter(e=>e.shift===sh.id&&(e.method||'cash')==='cash').forEach(e=>{if(e.type==='income'){if(e.cat==='collect')col+=gross(e);else sales+=gross(e)}else exp+=e.amount});const o=sh.openCash||0;return{open:o,sales,col,exp,expected:r2(o+sales+col-exp)}}
+function stockMap(){const m={};S.moves.forEach(x=>{if(!x.del)m[x.pid]=(m[x.pid]||0)+(+x.qty||0)});return m}
+function reserved(pid,exT){let n=0;S.tables.forEach(tb=>{if(tb.session&&tb.id!==exT)n+=tb.session.items[pid]||0});S.bar.forEach(b=>{if(b.id!==exT)n+=b.items[pid]||0});return n}
+function avail(p,exT,map){if(!p.track)return Infinity;return((map||stockMap())[p.id]||0)-reserved(p.id,exT)}
+const priceNet=p=>{const tx=S.settings.tax,r=+tx.rate||0;return(r>0&&tx.mode!=='added')?p.price/(1+r/100):p.price};
+const custNames=()=>[...new Set(S.credits.filter(c=>!c.del).map(c=>c.customer))];
+const creditPaid=c=>c.pays.reduce((a,p)=>a+p.amount,0);
+const receivable=()=>S.credits.filter(c=>!c.del).reduce((a,c)=>a+Math.max(0,c.amount-creditPaid(c)),0);
+const csvDl=(name,rows)=>dl(name,'﻿'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv');
+
+/* ---- billing ---- */
+function billCalc(tb,ss,disc){const tc=tb.bar?0:r2(timeCharge(tb,ss));
+const items=Object.keys(ss.items).map(id=>({p:S.products.find(x=>x.id===id),q:ss.items[id]})).filter(x=>x.p&&x.q>0).map(x=>({p:x.p,q:x.q,g0:r2(x.p.price*x.q)}));
+const G=r2(tc+items.reduce((a,x)=>a+x.g0,0));let D=0;if(disc&&disc.v>0){D=r2(disc.mode==='pct'?G*Math.min(100,disc.v)/100:Math.min(disc.v,G))}
+const f=G>0?(G-D)/G:1,tx=S.settings.tax,rate=+tx.rate||0;
+const mk=g0=>{const g=r2(g0*f);let tax=0,net=g;if(rate>0){if(tx.mode==='added')tax=r2(g*rate/100);else{tax=r2(g*rate/(100+rate));net=r2(g-tax)}}return{g,net,tax,disc:r2(g0-g)}};
+const tl=mk(tc),li=items.map(x=>Object.assign({},x,mk(x.g0)));
+const net=r2(tl.net+li.reduce((a,x)=>a+x.net,0)),tax=r2(tl.tax+li.reduce((a,x)=>a+x.tax,0));
+return{tc,items:li,tl,G,D,net,tax,total:r2(net+tax),rate,mode:tx.mode}}
+function billTotalsHTML(tb,ss){const bd=billCalc(tb,ss,M.disc);
+return`<div class="line"><span>${t('subtotal')}</span><b>${money(bd.G)}</b></div>${bd.D>0?`<div class="line"><span>${t('discount')}</span><b>−${money(bd.D)}</b></div>`:''}${bd.rate>0?`<div class="line"><span>${esc(S.settings.tax.name)} ${bd.rate}%${bd.mode==='included'?' ✓':''}</span><b>${money(bd.tax)}</b></div>`:''}<div class="line tot"><span>${t('total')}</span><span>${money(bd.total)}</span></div>`}
+function billTotUpd(){if(M&&M.type==='barbill'){const b=BR(M.b),el=$('#billTotals');if(el&&b)el.innerHTML=billTotalsHTML(b,b);return}if(!M||M.type!=='bill')return;const tb=TB(M.t),el=$('#billTotals');if(el&&tb.session)el.innerHTML=billTotalsHTML(tb,tb.session)}
+
+/* ---- accounting calculation for the selected period ---- */
+function calc(){const r=rangeOf(),rows=L().filter(e=>e.ts>=r[0]&&e.ts<r[1]);
+const c={rows,rev:0,revT:0,revP:0,revO:0,tax:0,disc:0,cogs:0,opex:0,exp:0,purch:0,taxpay:0,shrink:0,hours:0,sessions:0,collect:0,pay:{},flow:{},opexBy:{},byTable:{},byProd:{},byHour:Array(24).fill(0),byDow:Array(7).fill(0),sales:new Set()};
+rows.forEach(e=>{const m=e.method||'cash';
+if(e.type==='income'){
+if(e.cat==='collect'){c.collect+=e.amount}
+else{c.rev+=e.amount;c.tax+=e.tax||0;c.disc+=e.disc||0;c.pay[m]=(c.pay[m]||0)+gross(e);const d=new Date(e.ts);c.byHour[d.getHours()]+=e.amount;c.byDow[d.getDay()]+=e.amount;
+if(e.cat==='table'){c.revT+=e.amount;c.hours+=e.hours||0;c.sessions++;c.sales.add(e.sid||e.id);const o=c.byTable[e.tableId]=c.byTable[e.tableId]||{a:0,h:0,n:0};o.a+=e.amount;o.h+=e.hours||0;o.n++}
+else if(e.cat==='product'){c.revP+=e.amount;c.cogs+=e.cost||0;c.sales.add(e.sid||e.id);const k=e.pname||e.desc,o=c.byProd[k]=c.byProd[k]||{q:0,a:0,c:0};o.q+=e.qty||1;o.a+=e.amount;o.c+=e.cost||0}
+else c.revO+=e.amount}
+if(m!=='credit')c.flow[m]=(c.flow[m]||0)+gross(e)}
+else{c.exp+=e.amount;c.flow[m]=(c.flow[m]||0)-e.amount;const k=e.ecat||'other';if(k==='purchase')c.purch+=e.amount;else if(k==='taxpay')c.taxpay+=e.amount;else{c.opex+=e.amount;c.opexBy[k]=(c.opexBy[k]||0)+e.amount}}});
+S.moves.forEach(m=>{if(!m.del&&m.ts>=r[0]&&m.ts<r[1]&&(m.type==='waste'||m.type==='adjust'))c.shrink+=-(m.qty||0)*(m.cost||0)});
+c.gp=c.rev-c.cogs;c.net=c.gp-c.opex-c.shrink;c.ticket=c.sales.size?c.rev/c.sales.size:0;return c}
+
+/* ---- small UI helpers ---- */
+const kpi=(l,v,col)=>`<div class="kpi"><small>${l}</small><b ${col?`style="color:${col}"`:''}>${v}</b></div>`;
+function hbars(items,fmt){const mx=Math.max(1e-9,...items.map(i=>Math.abs(i.v)));return items.length?items.map(i=>`<div class="hb"><span>${esc(i.l)}</span><div class="hbt"><i style="width:${Math.max(2,Math.abs(i.v)/mx*100)}%;background:${i.c||'var(--gold)'}"></i></div><b>${fmt?fmt(i.v):money(i.v)}</b></div>`).join(''):`<small>${t('noData')}</small>`}
+function vbars(arr,lbl,step){const mx=Math.max(1e-9,...arr);return`<div class="vb">${arr.map((v,i)=>`<div class="vbc" title="${esc(lbl(i))}: ${money(v)}"><i style="height:${Math.max(v>0?3:0,v/mx*100)}%"></i><small>${i%(step||1)===0?lbl(i):''}</small></div>`).join('')}</div>`}
+function barsChart(c){const r=rangeOf();let a=r[0],b=Math.min(r[1],startDay(Date.now())+864e5);if(!isFinite(a)||a<=0){a=c.rows.length?Math.min(...c.rows.map(e=>e.ts)):Date.now()}a=startDay(a);
+const days=Math.max(1,Math.round((b-a)/864e5)),monthly=days>62;const bk=[];
+if(monthly){const d=new Date(a);d.setDate(1);let x=+d;while(x<b&&bk.length<60){const n=new Date(x);n.setMonth(n.getMonth()+1);bk.push({a:x,b:+n,l:new Date(x).toLocaleDateString(LOC[DEV.lang],{month:'short',year:'2-digit'})});x=+n}}
+else for(let i=0;i<days;i++){const x=a+i*864e5;bk.push({a:x,b:x+864e5,l:new Date(x).toLocaleDateString(LOC[DEV.lang],days<=7?{weekday:'short'}:{day:'numeric',month:'numeric'})})}
+bk.forEach(k=>{k.inc=0;k.exp=0});c.rows.forEach(e=>{const k=bk.find(x=>e.ts>=x.a&&e.ts<x.b);if(!k)return;if(e.type==='income'){if(e.cat!=='collect')k.inc+=e.amount}else k.exp+=e.amount});
+const mx=Math.max(1e-9,...bk.map(x=>Math.max(x.inc,x.exp))),W=700,H=210,n=bk.length,slot=(W-60)/n,bw=Math.min(26,slot*.4),st=Math.ceil(n/12);
+return`<svg class="bars" viewBox="0 0 ${W} ${H}" width="100%" role="img">${bk.map((x,i)=>{const cx=40+i*slot+(slot-2*bw-3)/2,h1=x.inc/mx*150,h2=x.exp/mx*150;return`<rect x="${cx}" y="${170-h1}" width="${bw}" height="${h1}" rx="4" fill="#5fd38d"><title>${esc(x.l)}: ${money(x.inc)}</title></rect><rect x="${cx+bw+3}" y="${170-h2}" width="${bw}" height="${h2}" rx="4" fill="#ef6f6c"><title>${esc(x.l)}: ${money(x.exp)}</title></rect>${i%st===0?`<text x="${cx+bw}" y="192" text-anchor="middle">${esc(x.l)}</text>`:''}`}).join('')}<line x1="30" y1="170" x2="${W-10}" y2="170" stroke="#1f6350"/></svg><div class="row" style="margin-top:6px"><small><span style="color:#5fd38d">■</span> ${t('rev')}</small><small><span style="color:#ef6f6c">■</span> ${t('expense')}</small></div>`}
+function periodBar(extra){const opts=[['today','today'],['yest','yesterday'],['7','days7'],['30','days30'],['month','thisMonth'],['lmonth','lastMonth'],['year','thisYear'],['all','all'],['custom','custom']];
+return`<div class="card noprint"><div class="row"><label class="f">${t('period')}<select data-c="period">${opts.map(x=>`<option value="${x[0]}" ${period===x[0]?'selected':''}>${t(x[1])}</option>`).join('')}</select></label>${period==='custom'?`<label class="f">${t('since')}<input type="date" data-c="pFrom" value="${pFrom}"></label><label class="f">${t('until')}<input type="date" data-c="pTo" value="${pTo}"></label>`:''}<span class="sp"></span>${extra||''}</div></div>`}
+const payLabel=m=>t(m)||m;
+const mvTypes=['initial','purchase','sale','adjust','waste'];
+const expCats=['rent','payroll','utilities','maint','supplies','marketing','taxes','taxpay','other'];
+const incCats=['tournament','lessons','rental','otherinc'];
+
+/* ---- views ---- */
+function summaryView(){const c=calc(),map=stockMap(),sh=curShift(),low=P().filter(p=>p.track&&p.min!=null&&(map[p.id]||0)<=p.min);
+const bt=Object.keys(c.byTable).sort((a,b)=>c.byTable[b].a-c.byTable[a].a),tp=Object.keys(c.byProd).sort((a,b)=>c.byProd[b].a-c.byProd[a].a).slice(0,8);
+const dow=[...Array(7)].map((_,i)=>new Date(2024,0,7+i).toLocaleDateString(LOC[DEV.lang],{weekday:'short'}));
+return periodBar(`<button class="btn sm" data-a="plOpen">🖨 ${t('printReport')}</button>`)+`
+<div class="grid g3" style="margin-bottom:16px">${kpi(t('rev'),money(c.rev),'var(--grn)')}${kpi(t('cogs'),money(c.cogs))}${kpi(t('grossProfit'),money(c.gp))}${kpi(t('opex'),money(c.opex),'var(--red)')}${kpi(t('shrink'),money(c.shrink))}${kpi(t('net'),money(c.net),c.net>=0?'var(--grn)':'var(--red)')}${kpi(t('taxCol'),money(c.tax))}${kpi(t('hoursPlayed'),c.hours.toFixed(1)+' h')}${kpi(t('avgTicket'),money(c.ticket))}${kpi(t('receivable'),money(receivable()))}${kpi(t('cashNow'),sh?money(shiftCash(sh).expected):'—')}${kpi(t('lowStock'),low.length,low.length?'var(--red)':'')}</div>
+<div class="card"><h3>${t('rev')} / ${t('expense')}</h3>${barsChart(c)}<small>${t('netInfo')}</small></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="card"><h3>${t('revMix')}</h3>${hbars([{l:t('timeCharge'),v:c.revT},{l:t('prodSales'),v:c.revP},{l:t('cat_otherinc'),v:c.revO}])}</div>
+<div class="card"><h3>${t('payMix')}</h3>${hbars(Object.keys(c.pay).map(m=>({l:payLabel(m),v:c.pay[m]})))}</div>
+<div class="card"><h3>${t('byHour')}</h3>${vbars(c.byHour,i=>String(i).padStart(2,'0'),3)}</div>
+<div class="card"><h3>${t('byWeekday')}</h3>${hbars(c.byDow.map((v,i)=>({l:dow[i],v})))}</div>
+<div class="card"><h3>${t('byTable')}</h3><table class="tbl">${bt.map(k=>`<tr><td>${esc(tname(TB(k)))}</td><td>${c.byTable[k].h.toFixed(1)} h</td><td>${c.byTable[k].n}×</td><td><b>${money(c.byTable[k].a)}</b></td></tr>`).join('')||`<tr><td><small>${t('noData')}</small></td></tr>`}</table></div>
+<div class="card"><h3>${t('topProducts')}</h3><table class="tbl">${tp.map(k=>`<tr><td>${esc(k)}</td><td>×${c.byProd[k].q}</td><td><b>${money(c.byProd[k].a)}</b></td></tr>`).join('')||`<tr><td><small>${t('noData')}</small></td></tr>`}</table></div>
+${low.length?`<div class="card"><h3 style="color:var(--red)">⚠ ${t('lowStock')}</h3><table class="tbl">${low.map(p=>`<tr><td>${esc(p.name)}</td><td><b style="color:var(--red)">${map[p.id]||0}</b> / ${p.min}</td><td><button class="btn sm gold" data-a="stockIn" data-id="${p.id}">+ ${t('stockIn')}</button></td></tr>`).join('')}</table></div>`:''}</div>`}
+
+function invTableHTML(){const map=stockMap(),q=invQ.trim().toLowerCase();
+const ps=P().filter(p=>!q||p.name.toLowerCase().includes(q)||(p.cat||'').toLowerCase().includes(q));
+return`<table class="tbl"><tr><th>${t('productName')}</th><th>${t('category')}</th><th>${t('price')}</th><th>${t('cost')}</th><th>${t('margin')}</th><th>${t('stock')}</th><th>${t('min')}</th><th>${t('stockValue')}</th><th></th></tr>
+${ps.map(p=>{const s=map[p.id]||0,low=p.track&&p.min!=null&&s<=p.min,pn=priceNet(p),mg=pn>0?(pn-(p.cost||0))/pn*100:0;
+return`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.cat||'')}</td><td>${money(p.price)}</td><td>${money(p.cost||0)}</td><td style="color:${mg<0?'var(--red)':'inherit'}">${mg.toFixed(0)}%</td><td>${p.track?`<b style="color:${low?'var(--red)':'inherit'}">${s}</b>`:'∞'}</td><td>${p.track&&p.min!=null?p.min:''}</td><td>${p.track?money(s*(p.cost||0)):''}</td>
+<td style="white-space:nowrap"><button class="btn sm gold" title="${t('stockIn')}" data-a="stockIn" data-id="${p.id}">⬇</button> <button class="btn sm" title="${t('stockOut')}" data-a="stockOut" data-id="${p.id}">⬆</button> <button class="btn sm" title="${t('kardex')}" data-a="kardex" data-id="${p.id}">📒</button> <button class="btn sm" title="${t('edit')}" data-a="prodEdit" data-id="${p.id}">✎</button> <button class="btn sm danger" data-a="prodDel" data-id="${p.id}">✕</button></td></tr>`}).join('')||`<tr><td colspan=9><small>${t('noData')}</small></td></tr>`}</table>`}
+function inventoryView(){const map=stockMap(),all=P();let vc=0,vs=0,low=0;all.forEach(p=>{if(p.track){const s=map[p.id]||0;vc+=s*(p.cost||0);vs+=s*priceNet(p);if(p.min!=null&&s<=p.min)low++}});
+const mv=S.moves.filter(m=>!m.del).slice().reverse().slice(0,60);
+return`<div class="grid g3" style="margin-bottom:16px">${kpi(t('stockValue'),money(vc))}${kpi(t('stockValueSale'),money(vs))}${kpi(t('potProfit'),money(vs-vc),'var(--grn)')}${kpi(t('lowStock'),low,low?'var(--red)':'')}</div>
+<div class="card"><div class="row"><h3 class="sp">${t('products')}</h3><input data-i="invQ" placeholder="${t('search')}" value="${esc(invQ)}" style="width:170px"><button class="btn gold" data-a="prodEdit" data-id="">+ ${t('add')}</button><button class="btn" data-a="stockIn" data-id="">⬇ ${t('stockIn')}</button><button class="btn" data-a="countOpen">🔢 ${t('count')}</button><button class="btn ghost" data-a="csvInv">⬇ ${t('exportInv')}</button></div><div class="scroll" id="invTbl">${invTableHTML()}</div></div>
+<div class="card scroll"><h3>${t('kardex')}</h3><table class="tbl"><tr><th>${t('date')}</th><th>${t('productName')}</th><th>${t('type')}</th><th>${t('qty')}</th><th>${t('unitCost')}</th><th>${t('note')}</th></tr>${mv.map(m=>`<tr><td>${new Date(m.ts).toLocaleString(LOC[DEV.lang],{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(m.pname||'')}</td><td><span class="pill">${t('mv_'+m.type)}</span></td><td style="color:${m.qty<0?'var(--red)':'var(--grn)'}"><b>${m.qty>0?'+':''}${m.qty}</b></td><td>${money(m.cost||0)}</td><td>${esc(m.note||'')}</td></tr>`).join('')||`<tr><td colspan=6><small>${t('noData')}</small></td></tr>`}</table></div>`}
+
+function cashView(){const sh=curShift(),sc=sh?shiftCash(sh):null,sl=S.shifts.filter(s=>!s.del).sort((a,b)=>b.open-a.open).slice(0,40);const dt=ts=>new Date(ts).toLocaleString(LOC[DEV.lang],{dateStyle:'short',timeStyle:'short'});
+return`<div class="card"><div class="row"><h3 class="sp">${sh?`🟢 ${t('shiftOpenNow')}`:`🔴 ${t('shiftClosedNow')}`}</h3>${sh?`<button class="btn" data-a="entry" data-ty="expense">− ${t('expense')}</button><button class="btn danger" data-a="shiftClose">${t('closeShift')}</button>`:`<button class="btn gold" data-a="shiftOpen">${t('openShift')}</button>`}</div>
+${sh?`<p><small>${t('cashier')}: <b>${esc(sh.cashier||'—')}</b> · ${t('since')} ${dt(sh.open)}</small></p><div class="grid g3" style="margin-top:10px">${kpi(t('openCash'),money(sc.open))}${kpi(t('cashSales'),money(sc.sales),'var(--grn)')}${kpi(t('collected'),money(sc.col))}${kpi(t('cashExp'),money(sc.exp),'var(--red)')}${kpi(t('expectedCash'),money(sc.expected),'var(--gold)')}</div>`:''}</div>
+<div class="card scroll"><h3>${t('shifts')}</h3><table class="tbl"><tr><th>${t('since')}</th><th>${t('until')}</th><th>${t('cashier')}</th><th>${t('openCash')}</th><th>${t('expectedCash')}</th><th>${t('countedCash')}</th><th>${t('diff')}</th><th></th></tr>${sl.map(s=>`<tr><td>${dt(s.open)}</td><td>${s.close?dt(s.close):'—'}</td><td>${esc(s.cashier||'')}</td><td>${money(s.openCash||0)}</td><td>${s.close?money(s.expected):''}</td><td>${s.close?money(s.counted):''}</td><td style="color:${s.diff<0?'var(--red)':s.diff>0?'var(--grn)':'inherit'}"><b>${s.close?money(s.diff):''}</b></td><td><button class="btn sm" data-a="zrep" data-id="${s.id}">🖨 ${t('zReport')}</button></td></tr>`).join('')||`<tr><td colspan=8><small>${t('noData')}</small></td></tr>`}</table></div>`}
+
+function catLabel(e){if(e.type==='expense')return t('cat_'+(e.ecat||'other'));if(e.cat==='table')return t('timeCharge');if(e.cat==='product')return t('prodSales');if(e.cat==='collect')return t('collected');return t('cat_'+(e.icat||'otherinc'))}
+function ledgerView(){const rows=L().filter(inRange).filter(e=>ledF==='all'||e.type===ledF);
+const sumI=rows.filter(e=>e.type==='income'&&e.cat!=='collect').reduce((a,e)=>a+gross(e),0),sumE=rows.filter(e=>e.type==='expense').reduce((a,e)=>a+e.amount,0);
+return periodBar(`<select data-c="ledF"><option value="all" ${ledF==='all'?'selected':''}>${t('allTypes')}</option><option value="income" ${ledF==='income'?'selected':''}>${t('income')}</option><option value="expense" ${ledF==='expense'?'selected':''}>${t('expense')}</option></select><button class="btn gold" data-a="entry" data-ty="income">+ ${t('income')}</button><button class="btn" data-a="entry" data-ty="expense">− ${t('expense')}</button><button class="btn ghost" data-a="csv">⬇ ${t('exportCsv')}</button>`)+`
+<div class="grid g3" style="margin-bottom:16px">${kpi(t('income'),money(sumI),'var(--grn)')}${kpi(t('expense'),money(sumE),'var(--red)')}</div>
+<div class="card scroll"><table class="tbl"><tr><th>${t('date')}</th><th>${t('concept')}</th><th>${t('category')}</th><th>${t('payMethod')}</th><th>${t('amount')}</th><th>${t('taxCol')}</th><th></th></tr>
+${rows.slice().reverse().slice(0,300).map(e=>`<tr><td>${new Date(e.ts).toLocaleString(LOC[DEV.lang],{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(e.desc)}${e.cust?` <small>(${esc(e.cust)})</small>`:''}</td><td><span class="pill">${esc(catLabel(e))}</span></td><td>${payLabel(e.method||'cash')}</td><td style="color:${e.type==='income'?'var(--grn)':'var(--red)'}"><b>${e.type==='income'?'+':'−'}${money(e.amount)}</b></td><td>${e.tax?money(e.tax):''}</td><td><button class="btn sm danger" data-a="ledDel" data-id="${e.id}">✕</button></td></tr>`).join('')||`<tr><td colspan=7><small>${t('noData')}</small></td></tr>`}</table></div>`}
+
+function creditView(){const cs=S.credits.filter(c=>!c.del).map(c=>({c,paid:creditPaid(c)})).sort((a,b)=>(b.c.amount-b.paid>0)-(a.c.amount-a.paid>0)||b.c.ts-a.c.ts);
+const byC={};cs.forEach(x=>{byC[x.c.customer]=(byC[x.c.customer]||0)+Math.max(0,x.c.amount-x.paid)});
+return`<div class="grid g3" style="margin-bottom:16px">${kpi(t('receivable'),money(receivable()),'var(--gold)')}</div>
+<div class="card"><h3>${t('customer')}</h3>${hbars(Object.keys(byC).filter(k=>byC[k]>0).sort((a,b)=>byC[b]-byC[a]).map(k=>({l:k,v:byC[k]})))}</div>
+<div class="card scroll"><table class="tbl"><tr><th>${t('date')}</th><th>${t('customer')}</th><th>${t('concept')}</th><th>${t('total')}</th><th>${t('paid')}</th><th>${t('outstanding')}</th><th></th></tr>${cs.map(x=>{const o=r2(x.c.amount-x.paid);return`<tr><td>${new Date(x.c.ts).toLocaleDateString(LOC[DEV.lang])}</td><td><b>${esc(x.c.customer)}</b></td><td>${esc(x.c.tableName||'')}</td><td>${money(x.c.amount)}</td><td>${money(x.paid)}</td><td style="color:${o>0?'var(--red)':'var(--grn)'}"><b>${money(o)}</b></td><td>${o>0?`<button class="btn sm gold" data-a="payCredit" data-id="${x.c.id}">${t('collect')}</button>`:''}</td></tr>`}).join('')||`<tr><td colspan=7><small>${t('noData')}</small></td></tr>`}</table></div>`}
+
+function plHTML(c){const r=(l,v,b,col)=>`<tr><td ${b?'style="font-weight:700"':''}>${l}</td><td class="${col||''}" style="text-align:right;${b?'font-weight:700;':''}">${money(v)}</td></tr>`;
+const ob=Object.keys(c.opexBy).sort((a,b)=>c.opexBy[b]-c.opexBy[a]);
+return`<table class="tbl"><tr><th colspan=2>${t('rev')}</th></tr>${r(t('timeCharge'),c.revT)}${r(t('prodSales'),c.revP)}${r(t('cat_otherinc'),c.revO)}${r(t('rev'),c.rev,1)}
+<tr><th colspan=2>${t('cogs')}</th></tr>${r('− '+t('cogs'),c.cogs)}${r(t('grossProfit'),c.gp,1)}
+<tr><th colspan=2>${t('opex')}</th></tr>${ob.map(k=>r('− '+t('cat_'+k),c.opexBy[k])).join('')}${r('− '+t('opex'),c.opex)}${r('− '+t('shrink'),c.shrink)}${r(t('net'),c.net,1,c.net>=0?'pos':'neg')}
+<tr><th colspan=2>${t('taxCol')}</th></tr>${r(t('taxCol'),c.tax)}${r('− '+t('cat_taxpay'),c.taxpay)}${r(t('taxPayable'),c.tax-c.taxpay,1)}</table>`}
+
+function reportsView(){const c=calc(),bp=Object.keys(c.byProd).sort((a,b)=>(c.byProd[b].a-c.byProd[b].c)-(c.byProd[a].a-c.byProd[a].c)),bt=Object.keys(c.byTable).sort((a,b)=>c.byTable[b].a-c.byTable[a].a);
+const pm=Object.keys(c.flow);let cf=0;pm.forEach(m=>cf+=c.flow[m]);
+return periodBar(`<button class="btn gold" data-a="plOpen">🖨 ${t('printReport')}</button><button class="btn ghost" data-a="csv">⬇ ${t('ledger')}</button><button class="btn ghost" data-a="csvProd">⬇ ${t('byProduct')}</button>`)+`
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div class="card"><h3>${t('plTitle')}</h3>${plHTML(c)}<small>${t('netInfo')}</small></div>
+<div class="card"><h3>${t('cashFlow')}</h3><table class="tbl">${pm.map(m=>`<tr><td>${payLabel(m)}</td><td style="text-align:right;color:${c.flow[m]<0?'var(--red)':'inherit'}">${money(c.flow[m])}</td></tr>`).join('')||`<tr><td><small>${t('noData')}</small></td></tr>`}<tr><td><b>${t('total')}</b></td><td style="text-align:right"><b>${money(cf)}</b></td></tr></table>
+<table class="tbl" style="margin-top:12px"><tr><td>${t('purchases')}</td><td style="text-align:right">${money(c.purch)}</td></tr><tr><td>${t('collected')}</td><td style="text-align:right">${money(c.collect)}</td></tr><tr><td>${t('discount')}</td><td style="text-align:right">${money(c.disc)}</td></tr><tr><td>${t('receivable')}</td><td style="text-align:right">${money(receivable())}</td></tr></table></div></div>
+<div class="card scroll"><h3>${t('byProduct')}</h3><table class="tbl"><tr><th>${t('productName')}</th><th>${t('units')}</th><th>${t('revenueCol')}</th><th>${t('cost')}</th><th>${t('profit')}</th><th>${t('margin')}</th></tr>${bp.map(k=>{const o=c.byProd[k],pf=o.a-o.c;return`<tr><td>${esc(k)}</td><td>${o.q}</td><td>${money(o.a)}</td><td>${money(o.c)}</td><td><b>${money(pf)}</b></td><td>${o.a?(pf/o.a*100).toFixed(0):0}%</td></tr>`}).join('')||`<tr><td colspan=6><small>${t('noData')}</small></td></tr>`}</table></div>
+<div class="card scroll"><h3>${t('byTable')}</h3><table class="tbl"><tr><th>${t('table')}</th><th>${t('hoursPlayed')}</th><th>${t('sessions')}</th><th>${t('revenueCol')}</th><th>${t('avgTicket')}</th></tr>${bt.map(k=>{const o=c.byTable[k];return`<tr><td>${esc(tname(TB(k)))}</td><td>${o.h.toFixed(1)} h</td><td>${o.n}</td><td><b>${money(o.a)}</b></td><td>${money(o.n?o.a/o.n:0)}</td></tr>`}).join('')||`<tr><td colspan=5><small>${t('noData')}</small></td></tr>`}</table></div>`}
+
+function adminView(){const subs=[['summary','a_summary','◉'],['inventory','a_inventory','📦'],['cash','a_cash','💵'],['ledger','ledger','🧾'],['credit','a_credit','📒'],['reports','a_reports','📊'],['tables','tables','▦'],['settings','settings','⚙']];
+const body={summary:summaryView,inventory:inventoryView,cash:cashView,ledger:ledgerView,credit:creditView,reports:reportsView,tables:tablesView,settings:settingsView}[adm]||summaryView;
+return`<div class="subnav noprint">${subs.map(x=>`<button class="tab ${adm===x[0]?'on':''}" data-a="admTab" data-v="${x[0]}">${x[2]} ${t(x[1])}</button>`).join('')}</div>${body()}`}
+
+/* idle auto-lock for the admin panel (10 min) */
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},true));
+setInterval(()=>{if(unlocked&&S.settings.pin&&Date.now()-lastAct>6e5){unlocked=false;if(view==='admin'){view='dash';render();toast(t('lockIdle'))}}},30000);
+
+
+function settingsView(){const s=S.settings,c=s.cur;const preset=CURRENCIES.find(x=>x[0]===c.code)?c.code:'custom';
+return`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+<div class="card"><h3>🏢 ${t('clubName')}</h3><div class="row" style="margin-bottom:10px">${s.logo?`<img src="${s.logo}" style="width:64px;height:64px;border-radius:12px;object-fit:cover">`:'<span class="b8" style="width:64px;height:64px">8</span>'}
+<label class="btn sm ghost">${t('upload')} ${t('clubLogo')}<input type="file" accept="image/*" hidden data-c="clubLogo"></label>${s.logo?`<button class="btn sm danger" data-a="rmLogo">✕</button>`:''}</div>
+<label class="f">${t('clubName')}<input data-i="club" value="${esc(s.club)}"></label>
+<label class="f" style="margin-top:8px">${t('taxId')}<input data-i="bizTaxId" value="${esc(s.biz.taxId)}"></label><label class="f" style="margin-top:8px">${t('address')}<input data-i="bizAddr" value="${esc(s.biz.address)}"></label><label class="f" style="margin-top:8px">${t('phone')}<input data-i="bizPhone" value="${esc(s.biz.phone)}"></label><label class="f" style="margin-top:8px">${t('footer')}<input data-i="bizFoot" value="${esc(s.biz.footer)}"></label></div>
+<div class="card"><h3>🌐 ${t('language')} / ${t('sound')}</h3><label class="f">${t('language')}<select data-c="lang">${LANGS.map(l=>`<option value="${l}" ${l===DEV.lang?'selected':''}>${LANGNAMES[l]}</option>`).join('')}</select></label><br>
+<label class="row"><label class="sw"><input type="checkbox" ${DEV.sound?'checked':''} data-c="sndOn"><span></span></label> ${t('sound')}</label><br><label class="f">${t('volume')}<input type="range" min="0" max="1" step=".05" value="${DEV.vol}" data-i="vol"></label><br>
+<label class="row"><label class="sw"><input type="checkbox" ${DEV.voice?'checked':''} data-c="voiceOn"><span></span></label> ${t('voice')}</label><br><label class="row"><label class="sw"><input type="checkbox" ${DEV.bg?'checked':''} data-c="bgOn"><span></span></label> ${t('bgAnim')}</label></div>
+<div class="card"><h3>💰 ${t('country')} / ${t('currency')}</h3><p><small>${t('curHint')}</small></p>
+<div class="row" style="margin:10px 0"><label class="f">${t('country')}<select data-c="country"><option value="">—</option>${ccList().map(k=>`<option value="${k}" ${k===s.country?'selected':''}>${flagEmoji(k)} ${esc(countryName(k))} · ${CC[k]}</option>`).join('')}</select></label><button class="btn" data-a="detectCC">📍 ${t('detectCountry')}</button></div>
+<div class="row"><label class="f">${t('otherCur')}<input data-c="curCode" value="${esc(c.code)}" maxlength="3" style="width:90px"></label><label class="f">${t('symbol')}<input data-i="curSym" value="${esc(c.symbol)}" style="width:90px"></label><label class="f">${t('decimals')}<select data-c="curDec">${[0,1,2,3].map(n=>`<option ${n===c.decimals?'selected':''}>${n}</option>`).join('')}</select></label>
+<label class="f">${t('position')}<select data-c="curPos"><option value="before" ${c.pos==='before'?'selected':''}>${t('before')}</option><option value="after" ${c.pos==='after'?'selected':''}>${t('after')}</option></select></label></div><p style="margin-top:12px"><b>${money(1234.5)}</b></p></div>
+<div class="card"><h3>% ${t('taxCol')}</h3><div class="row"><label class="f">${t('taxName')}<input data-i="taxName" value="${esc(s.tax.name)}" style="width:110px"></label><label class="f">${t('taxRate')}<input type="number" min="0" max="100" step="any" data-i="taxRate" value="${s.tax.rate}" style="width:100px"></label></div>
+<label class="f" style="margin-top:10px">${t('taxMode')}<select data-c="taxMode"><option value="included" ${s.tax.mode==='included'?'selected':''}>${t('taxIncl')}</option><option value="added" ${s.tax.mode==='added'?'selected':''}>${t('taxAdd')}</option></select></label></div>
+<div class="card"><h3>⏱ ${t('rounding')}</h3><label class="f"><select data-c="round">${[0,5,10,15,30,60].map(m=>`<option value="${m}" ${s.round===m?'selected':''}>${m===0?t('exact'):m+' '+t('minutesUp')}</option>`).join('')}</select></label><br>
+<h3>🔒 ${t('pin')}</h3><div class="row"><input id="newPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="${t('pinNew')}" style="width:220px"><button class="btn gold" data-a="pinSave">${t('save')}</button><button class="btn" data-a="lockNow">🔒 ${t('lock')}</button></div><small>${t('pinHint')}</small></div>
+<div class="card"><h3>🎨 ${t('theme')}</h3><div class="row">${THEMES.map((th,i)=>`<button class="swt ${i===DEV.theme?'on':''}" style="--h:${th[0]};--s:${th[1]}%" data-a="theme" data-n="${i}" aria-label="${t('theme')} ${i+1}"><span></span></button>`).join('')}</div></div>
+<div class="card"><h3>📹 ${t('cam')}</h3><div class="row"><button class="btn" data-a="detectCams">🔍 ${t('detectCams')}</button>${camList.length?`<select data-c="camDev">${camList.map((c,i)=>`<option value="${esc(c.deviceId)}" ${c.deviceId===DEV.camDevice?'selected':''}>${esc(c.label||('Camera '+(i+1)))}</option>`).join('')}</select>`:''}</div>
+<label class="f" style="margin-top:10px">${t('clipDays')}<input type="number" min="1" max="60" value="${DEV.clipDays}" data-i="clipDays" style="width:90px"></label><p style="margin-top:8px"><small>${t('camHelp')}</small></p><div class="row" style="margin-top:8px"><button class="btn" data-a="camClips">📁 ${t('clips')}</button></div></div>
+<div class="card lan"><h3>📡 ${t('lan')}</h3><p><span id="netb"></span></p><p style="margin:8px 0"><small>${net.on?t('lanOn'):t('lanOff')}</small></p>
+${net.on&&net.info?`${net.info.ips.map(ip=>`<div><code>${net.info.proto||'http'}://${ip}:${net.info.port}</code></div>`).join('')}<p style="margin-top:8px"><small>${t('lanKiosk')}</small></p>${net.info.ips.slice(0,1).map(ip=>`<code>${net.info.proto||'http'}://${ip}:${net.info.port}/#t=N</code>`).join('')}`:''}</div>
+<div class="card"><h3>💾 ${t('backup')}</h3><div class="row"><button class="btn" data-a="exportJson">⬇ ${t('exportJson')}</button><label class="btn">⬆ ${t('importJson')}<input type="file" accept=".json" hidden data-c="importJson"></label><button class="btn danger" data-a="resetAll">${t('reset')}</button></div></div></div>`}
+
+function modeName(tb){const m=modeOf(tb);return m==='p61'?'Pool 61':t('m'+m.slice(1))}
+function gameView(){const tb=TB(curT);if(!tb)return'';
+if(!tb.enabled)return`<div class="free-splash"><h1>${esc(tname(tb))}</h1><p>${t('tableDisabled')}</p>${kiosk?'':`<br><button class="btn" data-a="back">← ${t('back')}</button>`}</div>`;
+const ss=tb.session;
+if(!ss)return`<div class="free-splash"><div style="font-size:5rem">🎱</div><h1>${esc(tname(tb))}</h1><p><small>${modeName(tb)} · ${t('rate')}: ${money(tb.rate)} / h</small></p><br><button class="btn gold" style="font-size:1.4rem;padding:16px 30px" data-a="cfg" data-t="${tb.id}" data-start="1">▶ ${t('start')}</button>${kiosk?'':`<br><br><button class="btn ghost" data-a="back">← ${t('back')}</button>`}</div>`;
+const m=modeOf(tb),is61=m==='p61',N=ballsN(tb),g=m==='b8'?groups(tb,ss):[];
+const rem=is61?[...Array(15)].map((_,i)=>i+1).filter(n=>ss.potted[n]===undefined).reduce((a,n)=>a+n,0):0;
+const winOv=ss.setWinner!=null?(()=>{const w=ss.setWinner,mw=ss.matchWinner!=null;return`<div class="win"><div class="trophy">🏆</div>${avatar(tb,w,120)}<h1>${esc(pname(tb,w))}</h1><p>${mw?t('winsMatch'):t('winsSet')}</p><p style="color:var(--mut)">${ss.pl.map((p,i)=>`<span style="color:${PC[i]}">${esc(pname(tb,i))} ${is61?p.pts:p.sets}</span>`).join(' · ')}</p>${tb.setsToWin>1&&is61?`<p>${t('set')}: ${ss.pl.map(p=>p.sets).join(' – ')}</p>`:''}
+<div class="wb">${mw?`<button class="btn gold" data-a="bill">💵 ${t('bill')}</button><button class="btn" data-a="rematch">↻ ${t('rematch')}</button>`:`<button class="btn gold" data-a="nextSet">▶ ${t('nextSet')}</button>`}${CAM.segs.length?`<button class="btn" data-a="camReplay">🎬 ${t('camReplay')}</button>`:''}<button class="btn ghost" data-a="undo">↶ ${t('undo')}</button></div></div>`})():ss.tie?`<div class="win"><div class="trophy">🤝</div><h1>${t('tie')}</h1><div class="wb"><button class="btn gold" data-a="replay">↻ ${t('replay')}</button><button class="btn ghost" data-a="undo">↶ ${t('undo')}</button></div></div>`:'';
+return`<div class="game"><div class="gtop"><div class="gl">${kiosk?'':`<button class="btn ghost" data-a="back">←</button>`}<div><h2>${esc(tname(tb))}</h2><small>${modeName(tb)} · ${is61?`${t('set')} ${ss.setNo} · ${t('setsToWin')}: ${tb.setsToWin} · ${t('target')}: ${tb.target}`:`${t('rack')} ${ss.setNo} · ${t('raceTo')}: ${tb.setsToWin}`}</small></div></div>
+<div class="gc"><div class="clock" data-timer="${tb.id}">${fmtTime(elapsed(ss))}</div><div class="gcost" data-cost="${tb.id}">${money(timeCharge(tb,ss))}</div></div>
+<div class="gr"><button class="btn" data-a="pause">${ss.run?'⏸ '+t('pause'):'▶ '+t('resume')}</button><button class="btn" data-a="shop">🛒 ${t('shop')}</button><button class="btn" data-a="pnlOpen" data-v="radio" title="${t('radio')}">📻</button><button class="btn" data-a="pnlOpen" data-v="tv" title="${t('tv')}">📺</button><button class="btn" data-a="camBtn" title="${t('cam')}">📹${CAM.rec&&CAM.tid===tb.id?' <span class="recdot">●</span>':''}</button><button class="btn" data-a="themeNext" title="${t('theme')}">🎨</button><button class="btn danger" data-a="endGame">🏁 ${t('endGame')}</button><button class="btn gold" data-a="bill">💵 ${t('bill')}</button></div></div>
+<div class="players">${ss.pl.map((p,i)=>`<div class="pc ${i===ss.cur?'act':''}" style="--pc:${PC[i]}" data-a="setCur" data-p="${i}">${avatar(tb,i,76)}<div class="pn">${esc(pname(tb,i))}</div>${g[i]?`<small>${g[i]==='S'?t('solids'):t('stripes')}</small>`:''}
+<div class="pts ${fx&&fx.p===i&&fx.n?'bump':''}">${p.pts}</div><div class="bar"><span style="width:${Math.min(100,(is61?p.pts/tb.target:p.sets/tb.setsToWin)*100)}%"></span></div>
+<div class="sets">${Array.from({length:Math.min(tb.setsToWin,15)},(_,k)=>`<i class="${k<p.sets?'on':''}"></i>`).join('')}</div>
+<div class="mini">${Object.keys(ss.potted).filter(n=>ss.potted[n]===i).map(n=>chip(+n)).join('')}</div></div>`).join('')}</div>
+<div class="rackwrap"><div class="rack">${[...Array(N)].map((_,i)=>{const n=i+1,o=ss.potted[n];return ballHTML(n,(o!==undefined?'out ':'')+(fx&&fx.n===n?'pop':''),o!==undefined?`--oc:${PC[o]}`:'')}).join('')}</div></div>
+<div class="gctl"><button class="btn" data-a="undo">↶ ${t('undo')}</button><button class="btn" data-a="nextPlayer">⇄ ${t('nextPlayer')}</button><button class="btn" data-a="replay">↻ ${t('newRack')}</button>${is61?'':`<button class="btn" data-a="winRack">🏁 ${t('winRack')}</button>`}<span class="info">${is61?`${t('remaining')}: <b style="color:var(--gold)">${rem}</b> · `:''}${t('tapBall')}</span></div>
+${winOv}</div>`}
+
+/* ============ modals ============ */
+function modalHTML(){if(!M)return'';
+if(M.type==='tcfg'){const tb=TB(M.t),act=!!tb.session,m=modeOf(tb),mm=MODES[m],c=tb.cam||{type:'none',url:'',proxy:false,auto:true};return`<h2>⚙ ${esc(tname(tb))}</h2><p><small>${t('pool61rules')}</small></p><br>
+<div class="row"><label class="f">${t('name')}<input data-i="tname" data-t="${tb.id}" value="${esc(tb.name)}" placeholder="${t('table')} ${tb.id}"></label>
+<label class="f">${t('rate')}<input type="number" min="0" step="any" data-i="trate" data-t="${tb.id}" value="${tb.rate}" style="width:120px"></label>
+<label class="f">${t('mode')}<select data-c="tmode" data-t="${tb.id}" ${act?'disabled':''}>${['p61','b8','b9','b10'].map(k=>`<option value="${k}" ${k===m?'selected':''}>${k==='p61'?'Pool 61':t('m'+k.slice(1))}</option>`).join('')}</select></label>
+<label class="f">${m==='p61'?t('setsToWin'):t('raceTo')}<input type="number" min="1" max="15" data-i="tsets" data-t="${tb.id}" value="${tb.setsToWin}" style="width:90px"></label>
+${m==='p61'?`<label class="f">${t('target')}<input type="number" min="1" max="120" data-i="ttarget" data-t="${tb.id}" value="${tb.target}" style="width:90px"></label>`:''}
+<label class="f">${t('nPlayers')}<select data-c="tnp" data-t="${tb.id}" ${act?'disabled':''}>${[2,3,4,5,6].filter(n=>n>=mm.min&&n<=mm.max).map(n=>`<option ${n===tb.nPlayers?'selected':''}>${n}</option>`).join('')}</select></label></div>
+<h3 style="margin-top:14px">📹 ${t('cam')}</h3><div class="row"><label class="f">${t('camType')}<select data-c="tcamType" data-t="${tb.id}"><option value="none" ${c.type==='none'?'selected':''}>${t('camNone')}</option><option value="device" ${c.type==='device'?'selected':''}>${t('camDevice')}</option><option value="url" ${c.type==='url'?'selected':''}>${t('camUrl')}</option></select></label>
+${c.type==='url'?`<label class="f" style="flex:1;min-width:220px">URL<input data-i="tcamUrl" data-t="${tb.id}" value="${esc(c.url)}" placeholder="http://192.168.1.50:8080/video"><small>${t('camUrlHint')}</small></label>`:''}</div>
+${c.type!=='none'?`<div class="row" style="margin-top:8px"><label class="row"><label class="sw"><input type="checkbox" ${c.auto?'checked':''} data-c="tcamAuto" data-t="${tb.id}"><span></span></label> ${t('camAuto')}</label>${c.type==='url'?`<label class="row"><label class="sw"><input type="checkbox" ${c.proxy?'checked':''} data-c="tcamProxy" data-t="${tb.id}"><span></span></label> ${t('camProxy')}</label>`:''}</div>`:''}
+<h3 style="margin-top:14px">${t('players2')}</h3>${Array.from({length:tb.nPlayers},(_,i)=>playerRow(tb,i)).join('')}
+<div class="mf"><button class="btn ghost" data-a="closeM">${t('done')}</button>${!act&&tb.enabled?`<button class="btn gold" data-a="startGame" data-t="${tb.id}">▶ ${t('start')}</button>`:''}</div>`}
+if(M.type==='bill'){const tb=TB(M.t),ss=tb.session;if(!ss)return'';const bd=billCalc(tb,ss,M.disc),map=stockMap();
+return`<h2>💵 ${esc(tname(tb))}</h2><div class="line"><span>${t('timeCharge')} · ${fmtTime(elapsed(ss))}</span><b>${money(bd.tc)}</b></div>
+<h3 style="margin-top:12px">${t('products')}</h3><div class="bill-items">${P().map(p=>{const av=avail(p,tb.id,map),dis=av<=(ss.items[p.id]||0);return`<button class="pbtn" ${dis?'disabled style="opacity:.4"':''} data-a="addItem" data-id="${p.id}" data-d="1"><b>${esc(p.name)}</b><small>${money(p.price)}${p.track?` · ${av}`:''}</small></button>`}).join('')}</div>
+${bd.items.map(x=>`<div class="line"><span>${esc(x.p.name)}</span><span class="qty"><button data-a="addItem" data-id="${x.p.id}" data-d="-1">−</button><b>${x.q}</b><button data-a="addItem" data-id="${x.p.id}" data-d="1">+</button> <b style="min-width:80px;text-align:right">${money(x.g0)}</b></span></div>`).join('')}
+<div class="row" style="margin:12px 0"><label class="f">${t('discount')}<span class="row"><input type="number" min="0" step="any" value="${M.disc.v||''}" data-i="billDisc" style="width:110px"><select data-c="billDiscMode"><option value="pct" ${M.disc.mode==='pct'?'selected':''}>%</option><option value="amt" ${M.disc.mode==='amt'?'selected':''}>${esc(S.settings.cur.symbol)}</option></select></span></label>
+<label class="f">${t('payMethod')}<select data-c="billMethod">${['cash','card','transfer','credit','other'].map(m=>`<option value="${m}" ${M.method===m?'selected':''}>${t(m)}</option>`).join('')}</select></label>
+<label class="f" id="custRow" ${M.method==='credit'?'':'hidden'}>${t('customer')}<input data-i="billCust" list="custList" value="${esc(M.cust)}"><datalist id="custList">${custNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label></div>
+<div id="billTotals">${billTotalsHTML(tb,ss)}</div>
+<div class="mf"><button class="btn ghost" data-a="closeM">${t('close')}</button><button class="btn gold" data-a="charge" data-t="${tb.id}">✔ ${t('charge')}</button></div>`}
+if(M.type==='receipt'){const r=M.r,b=r.biz||{};return`<div class="rcpt"><div style="text-align:center"><b>${esc(r.club)}</b>${b.taxId?`<br>${t('taxId')}: ${esc(b.taxId)}`:''}${b.address?`<br>${esc(b.address)}`:''}${b.phone?`<br>${esc(b.phone)}`:''}<br>${esc(r.table)}<br>${esc(r.date)}</div><hr style="margin:8px 0">
+${r.time?`<div class="line"><span>${t('timeCharge')} (${r.time})</span><span>${money(r.tc)}</span></div>`:''}${r.lines.map(l=>`<div class="line"><span>${esc(l.n)} ×${l.q}</span><span>${money(l.a)}</span></div>`).join('')}
+<div class="line"><span>${t('subtotal')}</span><span>${money(r.G)}</span></div>${r.D>0?`<div class="line"><span>${t('discount')}</span><span>−${money(r.D)}</span></div>`:''}${r.rate>0?`<div class="line"><span>${esc(r.taxName)} ${r.rate}%${r.mode==='included'?' ✓':''}</span><span>${money(r.tax)}</span></div>`:''}
+<div class="line tot"><span>${t('total')}</span><span>${money(r.total)}</span></div><div style="text-align:center">${esc(r.method)}${r.cust?' · '+esc(r.cust):''}</div>${b.footer?`<div style="text-align:center;margin-top:8px">${esc(b.footer)}</div>`:''}</div>
+<div class="mf noprint"><button class="btn ghost" data-a="closeM">${t('close')}</button><button class="btn gold" data-a="printR">🖨 ${t('print')}</button></div>`}
+if(M.type==='barbill'){const b=BR(M.b);if(!b)return'';const bd=billCalc(b,b,M.disc),map=stockMap();
+return`<h2>🍺 ${esc(brname(b))}</h2><div class="bill-items shop">${P().map(p=>{const q=b.items[p.id]||0,av=avail(p,b.id,map),out=av<=q;return`<button class="pbtn" ${out?'disabled style="opacity:.4"':''} data-a="brAdd" data-id="${p.id}" data-d="1">${q?`<span class="badge">${q}</span>`:''}<b>${esc(p.name)}</b><small>${money(p.price)}${p.track?` · ${av}`:''}</small></button>`}).join('')||`<small>${t('noData')}</small>`}</div>
+${bd.items.map(x=>`<div class="line"><span>${esc(x.p.name)}</span><span class="qty"><button data-a="brAdd" data-id="${x.p.id}" data-d="-1">−</button><b>${x.q}</b><button data-a="brAdd" data-id="${x.p.id}" data-d="1">+</button> <b style="min-width:80px;text-align:right">${money(x.g0)}</b></span></div>`).join('')}
+${M.pay?`<div class="row" style="margin:12px 0"><label class="f">${t('discount')}<span class="row"><input type="number" min="0" step="any" value="${M.disc.v||''}" data-i="billDisc" style="width:110px"><select data-c="billDiscMode"><option value="pct" ${M.disc.mode==='pct'?'selected':''}>%</option><option value="amt" ${M.disc.mode==='amt'?'selected':''}>${esc(S.settings.cur.symbol)}</option></select></span></label>
+<label class="f">${t('payMethod')}<select data-c="billMethod">${['cash','card','transfer','credit','other'].map(m=>`<option value="${m}" ${M.method===m?'selected':''}>${t(m)}</option>`).join('')}</select></label>
+<label class="f" id="custRow" ${M.method==='credit'?'':'hidden'}>${t('customer')}<input data-i="billCust" list="custList" value="${esc(M.cust)}"><datalist id="custList">${custNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label></div>`:''}
+<div id="billTotals">${billTotalsHTML(b,b)}</div>
+<div class="mf"><button class="btn ghost" data-a="closeM">${t('close')}</button>${Object.keys(b.items).length?(M.pay?`<button class="btn gold" data-a="brCharge" data-b="${b.id}">✔ ${t('br_chargeRel')}</button>`:`<button class="btn gold" data-a="brBill" data-b="${b.id}">💵 ${t('bill')}</button>`):''}</div>`}
+if(M.type==='shop'){const tb=TB(M.t),ss=tb.session;if(!ss)return'';const bd=billCalc(tb,ss,null),map=stockMap();
+return`<h2>🛒 ${t('shop')} · ${esc(tname(tb))}</h2><div class="bill-items shop">${P().map(p=>{const q=ss.items[p.id]||0,av=avail(p,tb.id,map),out=av<=q;return`<button class="pbtn" ${out?'disabled style="opacity:.4"':''} data-a="addItem" data-id="${p.id}" data-d="1">${q?`<span class="badge">${q}</span>`:''}<b>${esc(p.name)}</b><small>${money(p.price)}${p.track?` · ${av}`:''}</small></button>`}).join('')||`<small>${t('noData')}</small>`}</div>
+${bd.items.map(x=>`<div class="line"><span>${esc(x.p.name)}</span><span class="qty"><button data-a="addItem" data-id="${x.p.id}" data-d="-1">−</button><b>${x.q}</b><button data-a="addItem" data-id="${x.p.id}" data-d="1">+</button> <b style="min-width:80px;text-align:right">${money(x.g0)}</b></span></div>`).join('')}
+<div class="line tot"><span>${t('subtotalP')}</span><span>${money(bd.items.reduce((a,x)=>a+x.g0,0))}</span></div><div class="mf"><button class="btn ghost" data-a="closeM">${t('close')}</button><button class="btn gold" data-a="bill">💵 ${t('bill')}</button></div>`}
+if(M.type==='prod'){const p=M.p||{},isNew=!p.id,cats=[...new Set(P().map(x=>x.cat).filter(Boolean))];return`<h2>${p.id?t('edit'):t('add')} · ${t('productName')}</h2><div class="grid" style="grid-template-columns:1fr 1fr"><label class="f" style="grid-column:1/-1">${t('productName')}<input id="pf_n" value="${esc(p.name||'')}"></label><label class="f">${t('category')}<input id="pf_c" list="catList" value="${esc(p.cat||'')}"><datalist id="catList">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label><label class="f">${t('price')}<input id="pf_p" type="number" step="any" min="0" value="${p.price??''}"></label><label class="f">${t('cost')}<input id="pf_k" type="number" step="any" min="0" value="${p.cost??''}"></label><label class="f">${t('min')}<input id="pf_m" type="number" step="1" min="0" value="${p.min??''}"></label>
+<label class="row" style="grid-column:1/-1"><label class="sw"><input type="checkbox" id="pf_t" ${(isNew||p.track)?'checked':''}><span></span></label> ${t('trackStock')}</label>${isNew?`<label class="f">${t('initialStock')}<input id="pf_s" type="number" step="1" min="0" value=""></label>`:''}</div>
+<div class="mf"><button class="btn ghost" data-a="closeM">${t('cancel')}</button><button class="btn gold" data-a="prodSave" data-id="${p.id||''}">${t('save')}</button></div>`}
+if(M.type==='entry'){const inc=M.ty==='income',cats=inc?incCats:expCats;return`<h2>${inc?t('income'):t('expense')}</h2><div class="grid"><label class="f">${t('category')}<select id="ef_c">${cats.map(c=>`<option value="${c}">${t('cat_'+c)}</option>`).join('')}</select></label><label class="f">${t('concept')}<input id="ef_d"></label><label class="f">${t('amount')}<input id="ef_a" type="number" step="any" min="0"></label><label class="f">${t('payMethod')}<select id="ef_m">${['cash','card','transfer','other'].map(m=>`<option value="${m}">${t(m)}</option>`).join('')}</select></label><label class="f">${t('date')}<input id="ef_t" type="date" value="${todayStr()}"></label></div><div class="mf"><button class="btn ghost" data-a="closeM">${t('cancel')}</button><button class="btn gold" data-a="entrySave" data-ty="${M.ty}">${t('save')}</button></div>`}
+if(M.type==='stockin'){const map=stockMap();return`<h2>⬇ ${t('stockIn')}</h2><div class="grid"><label class="f">${t('productName')}<select id="si_p">${P().map(p=>`<option value="${p.id}" ${p.id===M.pid?'selected':''}>${esc(p.name)}${p.track?` (${map[p.id]||0})`:''}</option>`).join('')}</select></label><label class="f">${t('qty')}<input id="si_q" type="number" step="1" min="1"></label><label class="f">${t('unitCost')}<input id="si_c" type="number" step="any" min="0"></label><label class="f">${t('supplier')}<input id="si_n"></label><label class="f">${t('payMethod')}<select id="si_m">${['cash','transfer','card','other'].map(m=>`<option value="${m}">${t(m)}</option>`).join('')}</select></label><label class="row"><label class="sw"><input type="checkbox" id="si_e" checked><span></span></label> ${t('regExpense')}</label></div><div class="mf"><button class="btn ghost" data-a="closeM">${t('cancel')}</button><button class="btn gold" data-a="stockInSave">${t('save')}</button></div>`}
+if(M.type==='stockout'){const p=S.products.find(x=>x.id===M.pid);return`<h2>⬆ ${t('stockOut')} · ${esc(p?p.name:'')}</h2><div class="grid"><label class="f">${t('qty')}<input id="so_q" type="number" step="1" min="1"></label><label class="f">${t('note')}<input id="so_n"></label></div><div class="mf"><button class="btn ghost" data-a="closeM">${t('cancel')}</button><button class="btn gold" data-a="stockOutSave" data-id="${M.pid}">${t('save')}</button></div>`}
+if(M.type==='count'){const map=stockMap(),ps=P().filter(p=>p.track);return`<h2>🔢 ${t('count')}</h2><div class="scroll"><table class="tbl"><tr><th>${t('productName')}</th><th>${t('system')}</th><th>${t('counted')}</th></tr>${ps.map(p=>`<tr><td>${esc(p.name)}</td><td>${map[p.id]||0}</td><td><input type="number" step="1" min="0" data-cnt="${p.id}" style="width:100px"></td></tr>`).join('')||`<tr><td colspan=3><small>${t('noData')}</small></td></tr>`}</table></div><div class="mf"><button class="btn ghost" data-a="closeM">${t('cancel')}</button><button class="btn gold" data-a="countSave">${t('save')}</button></div>`}
+if(M.type==='kardex'){const p=S.products.find(x=>x.id===M.pid);let bal=0;const rows=S.moves.filter(m=>!m.del&&m.pid===M.pid).sort((a,b)=>a.ts-b.ts).map(m=>{bal+=m.qty;return Object.assign({bal},m)});return`<h2>📒 ${esc(p?p.name:'')}</h2><div class="scroll"><table class="tbl"><tr><th>${t('date')}</th><th>${t('type')}</th><th>${t('qty')}</th><th>${t('unitCost')}</th><th>${t('balance')}</th><th>${t('note')}</th></tr>${rows.map(m=>`<tr><td>${new Date(m.ts).toLocaleString(LOC[DEV.lang],{dateStyle:'short',timeStyle:'short'})}</td><td>${t('mv_'+m.type)}</td><td style="color:${m.qty<0?'var(--red)':'var(--grn)'}"><b>${m.qty>0?'+':''}${m.qty}</b></td><td>${money(m.cost||0)}</td><td><b>${m.bal}</b></td><td>${esc(m.note||'')}</td></tr>`).join('')||`<tr><td colspan=6><small>${t('noData')}</small></td></tr>`}</table></div><div class="mf"><button class="btn ghost" data-a="closeM">${t('close')}</button></div>`}
+if(M.type==='shopen'){const last=S.shifts.filter(s=>!s.del).sort((a,b)=>b.open-a.open)[0];return`<h2>${t('openShift')}</h2><div class="grid"><label class="f">${t('cashier')}<input id="so_n" value="${esc(last?last.cashier||'':'')}"></label><label class="f">${t('openCash')}<input id="so_c" type="number" step="any" min="0" value="0"></label></div><div class="mf"><button class="btn ghost" data-a="closeM">${t('cancel')}</button><button class="btn gold" data-a="shiftOpenSave">${t('openShift')}</button></div>`}
+if(M.type==='shclose'){const sh=curShift();if(!sh)return'';const sc=shiftCash(sh);return`<h2>${t('closeShift')}</h2><div class="line"><span>${t('openCash')}</span><b>${money(sc.open)}</b></div><div class="line"><span>${t('cashSales')}</span><b>${money(sc.sales)}</b></div><div class="line"><span>${t('collected')}</span><b>${money(sc.col)}</b></div><div class="line"><span>${t('cashExp')}</span><b>−${money(sc.exp)}</b></div><div class="line tot"><span>${t('expectedCash')}</span><span>${money(sc.expected)}</span></div><div class="grid" style="margin-top:12px"><label class="f">${t('countedCash')}<input id="sc_c" type="number" step="any" min="0" value="${sc.expected}"></label><label class="f">${t('note')}<input id="sc_n"></label></div><div class="mf"><button class="btn ghost" data-a="closeM">${t('cancel')}</button><button class="btn gold" data-a="shiftCloseSave">${t('closeShift')}</button></div>`}
+if(M.type==='zrep'){const sh=S.shifts.find(s=>s.id===M.sid);if(!sh)return'';const es=L().filter(e=>e.shift===sh.id),by={};let net=0,tax=0,exp=0;es.forEach(e=>{if(e.type==='income'){if(e.cat!=='collect'){net+=e.amount;tax+=e.tax||0;by[e.method||'cash']=(by[e.method||'cash']||0)+gross(e)}}else exp+=e.amount});const sc=shiftCash(sh),dt=ts=>new Date(ts).toLocaleString(LOC[DEV.lang]);
+return`<div class="rcpt"><div style="text-align:center"><b>${esc(S.settings.club)}</b><br>${t('zReport')}<br>${esc(sh.cashier||'')}<br>${dt(sh.open)}${sh.close?' → '+dt(sh.close):''}</div><hr style="margin:8px 0">
+<div class="line"><span>${t('rev')}</span><span>${money(net)}</span></div><div class="line"><span>${t('taxCol')}</span><span>${money(tax)}</span></div>${Object.keys(by).map(m=>`<div class="line"><span>${payLabel(m)}</span><span>${money(by[m])}</span></div>`).join('')}<div class="line"><span>${t('expense')}</span><span>−${money(exp)}</span></div><hr style="margin:8px 0">
+<div class="line"><span>${t('openCash')}</span><span>${money(sc.open)}</span></div><div class="line"><span>${t('expectedCash')}</span><span>${money(sh.close?sh.expected:sc.expected)}</span></div>${sh.close?`<div class="line"><span>${t('countedCash')}</span><span>${money(sh.counted)}</span></div><div class="line tot"><span>${t('diff')}</span><span>${money(sh.diff)}</span></div>`:''}${sh.note?`<div>${esc(sh.note)}</div>`:''}</div>
+<div class="mf noprint"><button class="btn ghost" data-a="closeM">${t('close')}</button><button class="btn gold" data-a="printR">🖨 ${t('print')}</button></div>`}
+if(M.type==='paycred'){const c=S.credits.find(x=>x.id===M.id);if(!c)return'';const o=r2(c.amount-creditPaid(c));return`<h2>${t('collect')} · ${esc(c.customer)}</h2><div class="line"><span>${t('outstanding')}</span><b>${money(o)}</b></div><div class="grid" style="margin-top:12px"><label class="f">${t('amount')}<input id="pc_a" type="number" step="any" min="0" value="${o}"></label><label class="f">${t('payMethod')}<select id="pc_m">${['cash','card','transfer','other'].map(m=>`<option value="${m}">${t(m)}</option>`).join('')}</select></label></div><div class="mf"><button class="btn ghost" data-a="closeM">${t('cancel')}</button><button class="btn gold" data-a="payCreditSave">${t('save')}</button></div>`}
+if(M.type==='pl'){const c=calc(),r=rangeOf(),f=ts=>new Date(ts).toLocaleDateString(LOC[DEV.lang]),b=S.settings.biz||{};return`<div class="rcpt" style="font-family:system-ui,sans-serif"><div style="text-align:center"><b>${esc(S.settings.club)}</b>${b.taxId?`<br>${t('taxId')}: ${esc(b.taxId)}`:''}<br><b>${t('plTitle')}</b><br>${isFinite(r[0])&&r[0]>0?f(r[0]):'…'} – ${isFinite(r[1])?f(r[1]-1):f(Date.now())}</div><hr style="margin:8px 0">${plHTML(c)}<p style="margin-top:8px;font-size:.8rem">${t('netInfo')}</p></div><div class="mf noprint"><button class="btn ghost" data-a="closeM">${t('close')}</button><button class="btn gold" data-a="printR">🖨 ${t('print')}</button></div>`}
+if(M.type==='clips'){return`<h2>📁 ${t('clips')}</h2>${M.list.length?`<div class="scroll"><table class="tbl">${M.list.map(c=>`<tr><td>${new Date(c.ts).toLocaleString(LOC[DEV.lang],{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(c.tname)}</td><td>${fmtTime(c.dur)}</td><td>${(c.size/1048576).toFixed(1)} MB</td><td style="white-space:nowrap"><button class="btn sm gold" data-a="clipPlay" data-id="${c.id}">▶</button> <button class="btn sm" data-a="clipDl" data-id="${c.id}">⬇</button> <button class="btn sm danger" data-a="clipDel" data-id="${c.id}">✕</button></td></tr>`).join('')}</table></div>`:`<small>${t('noClips')}</small>`}<div class="mf"><button class="btn ghost" data-a="closeM">${t('close')}</button></div>`}
+if(M.type==='end'){const tb=TB(M.t),ss=tb.session;if(!ss)return'';return`<h2>🏁 ${t('endAsk')}</h2><div class="line"><span>${t('time')}</span><b>${fmtTime(elapsed(ss))}</b></div>${ss.pl.map((p,i)=>`<div class="line"><span style="color:${PC[i]}">${esc(pname(tb,i))}</span><b>${p.pts}${p.sets?` · ${t('set')} ${p.sets}`:''}</b></div>`).join('')}<div class="mf"><button class="btn ghost" data-a="closeM">${t('cancel')}</button><button class="btn danger" data-a="endDiscard">${t('discard')}</button><button class="btn gold" data-a="bill">💵 ${t('goBill')}</button></div>`}
+if(M.type==='pin'){return`<h2>🔒 ${t('enterPin')}</h2><input id="pinIn" type="password" inputmode="numeric" autofocus style="width:100%;font-size:1.6rem;text-align:center"><div class="mf"><button class="btn ghost" data-a="closeM">${t('cancel')}</button><button class="btn gold" data-a="pinOk" data-v="${M.v}">OK</button></div>`}
+return''}
+function playerRow(tb,i){const p=tb.players[i];return`<div class="prow">${avatar(tb,i,60)}<div class="pf"><input data-i="pname" data-t="${tb.id}" data-p="${i}" value="${esc(p.name)}" placeholder="${t('player')} ${i+1}"><div class="pbt">
+<label class="btn sm ghost">📷 ${t('photo')}<input type="file" accept="image/*" hidden data-c="pphoto" data-t="${tb.id}" data-p="${i}"></label>
+<select data-c="pflag" data-t="${tb.id}" data-p="${i}"><option value="">🏳 ${t('flag')}</option>${COUNTRIES.map(c=>`<option value="${c}" ${p.flag===c?'selected':''}>${flagEmoji(c)} ${esc(countryName(c))}</option>`).join('')}</select>
+<label class="btn sm ghost">🛡 ${t('logo')}<input type="file" accept="image/*" hidden data-c="plogo" data-t="${tb.id}" data-p="${i}"></label>
+${p.photo||p.logo||p.flag?`<button class="btn sm danger" data-a="pclear" data-t="${tb.id}" data-p="${i}">✕</button>`:''}</div></div></div>`}
+function renderModal(){const el=$('#modal');if(!M){el.innerHTML='';return}el.innerHTML=`<div class="ov" data-a="ovclick"><div class="modal">${modalHTML()}</div></div>`}
+function openM(m){M=m;renderModal()}function closeM(){M=null;renderModal()}
+
+/* ============ themes ============ */
+const THEMES=[[160,60,'#e8c45a'],[215,60,'#f0c14b'],[350,55,'#e8c45a'],[200,8,'#e8c45a'],[275,45,'#f2d06b'],[25,60,'#ffd37a'],[180,60,'#f0d060'],[330,50,'#ffe08a'],[28,40,'#f0c860'],[235,55,'#5fe0ff']];
+function applyTheme(){const th=THEMES[DEV.theme]||THEMES[0],h=th[0],s=th[1],r=document.documentElement.style;const set=(k,v)=>r.setProperty(k,v);const H=l=>`hsl(${h},${s}%,${l}%)`;
+set('--bg',`hsl(${h},${Math.round(s*.8)}%,8%)`);set('--card',H(17));set('--card2',H(23));set('--line',H(31));set('--inp',H(12));set('--card3',H(13));set('--top',`hsla(${h},${s}%,8%,.6)`);set('--topb',`hsla(${h},${s}%,8%,.6)`);set('--felt1',H(30));set('--felt2',H(19));set('--glow1',H(27));set('--glow2',H(20));set('--modal1',H(22));set('--modal2',H(15));set('--pc1',H(20));set('--pc2',H(14));set('--pca1',H(28));set('--pca2',H(19));set('--mut',`hsl(${h},30%,72%)`);set('--gold',th[2]);
+const m=document.querySelector('meta[name=theme-color]');if(m)m.content=H(12)}
+
+/* ============ clips storage (IndexedDB) ============ */
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('pool61clips',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function clipPut(c){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('clips','readwrite');tx.objectStore('clips').put(c);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function clipAll(){try{const d=await idb();return await new Promise((res,rej)=>{const q=d.transaction('clips').objectStore('clips').getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return[]}}
+async function clipDelete(id){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('clips','readwrite');tx.objectStore('clips').delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function clipPrune(){try{const lim=Date.now()-(DEV.clipDays||7)*864e5;(await clipAll()).filter(c=>c.ts<lim).forEach(c=>clipDelete(c.id))}catch(e){}}
+
+/* ============ camera: live view + recording ============ */
+const SEG=10;
+const CAM={on:false,tid:null,src:'',stream:null,vid:null,img:null,raf:null,rec:false,full:null,segRec:null,segTimer:null,segs:[],segWait:null,mime:'',t0:0,hidden:false,viewOnly:false};
+let camList=[];
+const camMime=()=>['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
+async function camOpen(tb){const c=tb.cam||{},box=$('#camv');box.innerHTML='';CAM.viewOnly=false;CAM.src=c.type;
+if(c.type==='device'){const s=await navigator.mediaDevices.getUserMedia({video:Object.assign({width:{ideal:960},height:{ideal:540}},DEV.camDevice?{deviceId:{exact:DEV.camDevice}}:{}),audio:false});const v=document.createElement('video');v.muted=true;v.playsInline=true;v.autoplay=true;v.srcObject=s;box.appendChild(v);CAM.vid=v;CAM.stream=s;return}
+const base=(c.proxy&&net.on)?'/cam?u='+encodeURIComponent(c.url):c.url;
+const mk=cors=>new Promise((res,rej)=>{const im=new Image();if(cors)im.crossOrigin='anonymous';let done=false;const fin=ok=>{if(done)return;done=true;ok?res(im):rej()};im.onload=()=>fin(true);im.onerror=()=>fin(false);setTimeout(()=>fin(true),5000);im.src=base+(base.includes('?')?'&':'?')+'_='+Date.now()});
+let im;try{im=await mk(true)}catch(e){im=await mk(false);CAM.viewOnly=true}
+box.appendChild(im);CAM.img=im;
+if(!CAM.viewOnly){const cv=document.createElement('canvas');cv.width=854;cv.height=480;const cx=cv.getContext('2d');CAM.raf=setInterval(()=>{try{const w=im.naturalWidth||854,h=im.naturalHeight||480,k=Math.min(854/w,480/h);cx.fillStyle='#000';cx.fillRect(0,0,854,480);cx.drawImage(im,(854-w*k)/2,(480-h*k)/2,w*k,h*k)}catch(e){}},66);try{CAM.stream=cv.captureStream(15)}catch(e){CAM.viewOnly=true}}}
+async function camStart(tb,rec){if(CAM.on)camStop();CAM.tid=tb.id;
+try{await camOpen(tb);CAM.on=true;CAM.hidden=false;clipPrune();if(rec){if(CAM.viewOnly||!CAM.stream)toast(t('camTaint'));else camRecStart()}camSync();if(view==='game')render()}catch(e){camStop();toast(t('camErr'))}}
+function camStop(){camRecStop();if(CAM.stream)CAM.stream.getTracks().forEach(x=>x.stop());clearInterval(CAM.raf);if(CAM.img)CAM.img.src='';const b=$('#camv');if(b)b.innerHTML='';CAM.on=false;CAM.stream=CAM.vid=CAM.img=null;camSync()}
+function camRecStart(){if(!CAM.stream||CAM.rec)return;const mime=camMime();CAM.mime=mime;CAM.segs=[];
+const opt=Object.assign({videoBitsPerSecond:600000},mime?{mimeType:mime}:{});
+const meta={id:uid(),tid:CAM.tid,tname:tname(TB(CAM.tid)),ts:Date.now()},chunks=[];
+const r=new MediaRecorder(CAM.stream,opt);r.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+r.onstop=()=>{if(!chunks.length)return;const blob=new Blob(chunks,{type:mime||'video/webm'});clipPut(Object.assign(meta,{dur:Date.now()-meta.ts,size:blob.size,blob})).then(()=>toast('🎬 '+t('saved'))).catch(()=>toast(t('quota')))};
+r.start(2000);CAM.full=r;CAM.rec=true;CAM.t0=Date.now();segStart();camSync()}
+function segStart(){if(!CAM.rec||!CAM.stream)return;const ch=[];const r=new MediaRecorder(CAM.stream,CAM.mime?{mimeType:CAM.mime,videoBitsPerSecond:600000}:{});
+r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+r.onstop=()=>{if(ch.length){CAM.segs.push(new Blob(ch,{type:CAM.mime||'video/webm'}));while(CAM.segs.length>14)CAM.segs.shift()}if(CAM.segWait){CAM.segWait();CAM.segWait=null}if(CAM.rec)segStart()};
+r.start();CAM.segRec=r;CAM.segTimer=setTimeout(()=>{try{if(r.state!=='inactive')r.stop()}catch(e){}},SEG*1000)}
+function camRecStop(){if(!CAM.rec)return;CAM.rec=false;clearTimeout(CAM.segTimer);try{if(CAM.segRec&&CAM.segRec.state!=='inactive')CAM.segRec.stop()}catch(e){}try{if(CAM.full&&CAM.full.state!=='inactive')CAM.full.stop()}catch(e){}}
+function camFlushSeg(){clearTimeout(CAM.segTimer);return new Promise(res=>{CAM.segWait=res;try{if(CAM.segRec&&CAM.segRec.state!=='inactive')CAM.segRec.stop();else res()}catch(e){res()}setTimeout(res,2500)})}
+async function camReplay(sec){if(CAM.rec)await camFlushSeg();const k=Math.max(1,Math.ceil((sec||30)/SEG));const list=CAM.segs.slice(-k);if(!list.length){toast(t('noClips'));return}openPlayer(list,(CAM.tid&&TB(CAM.tid)?tname(TB(CAM.tid)):'')+' · '+t('camReplay'),false)}
+function camSync(){const w=$('#camw');if(!w)return;w.hidden=!CAM.on;if(!CAM.on)return;const show=!CAM.hidden&&view==='game'&&curT===CAM.tid;w.classList.toggle('off',!show);if(!show)return;
+$('.ch',w).innerHTML=`${CAM.rec?'<span class="recdot">●</span> <b>REC</b>':'<span>○</span>'} <b id="camt">${CAM.rec?fmtTime(Date.now()-CAM.t0):'--:--'}</b><span class="sp"></span><button class="btn sm ghost" data-a="camMin">–</button>`;
+$('.cb',w).innerHTML=`<button class="btn sm ${CAM.rec?'danger':'gold'}" data-a="camRec">${CAM.rec?'⏹ '+t('stopRec'):'⏺ '+t('rec')}</button><select data-c="camrs">${[15,30,60,120].map(s=>`<option value="${s}" ${DEV.replaySec===s?'selected':''}>${t('last')} ${s}${t('secs')}</option>`).join('')}</select><button class="btn sm" data-a="camReplay">⏪ ${t('camReplay')}</button><button class="btn sm" data-a="camClips">📁</button>`}
+setInterval(()=>{const e=$('#camt');if(e&&CAM.rec)e.textContent=fmtTime(Date.now()-CAM.t0)},1000);
+async function detectCams(){try{const s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(x=>x.stop());camList=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput');render()}catch(e){toast(t('camErr'))}}
+
+/* ============ replay player: speed, zoom, frame step ============ */
+const PL={open:false,list:[],i:0,url:null,rate:1,zoom:1,x:0,y:0,loop:false,single:false};
+function fixDur(v,cb){if(isFinite(v.duration)&&v.duration>0){cb();return}v.currentTime=1e7;const h=()=>{v.removeEventListener('timeupdate',h);v.currentTime=0;cb()};v.addEventListener('timeupdate',h)}
+function applyZoom(){const v=$('#plvid'),b=$('#plv');if(!v||!b)return;const mx=(PL.zoom-1)*b.clientWidth/2,my=(PL.zoom-1)*b.clientHeight/2;PL.x=Math.max(-mx,Math.min(mx,PL.x));PL.y=Math.max(-my,Math.min(my,PL.y));v.style.transform=`translate(${PL.x}px,${PL.y}px) scale(${PL.zoom})`}
+function plInfo(v){const e=$('#plinfo');if(e)e.textContent=(PL.list.length>1?`${PL.i+1}/${PL.list.length} · `:'')+fmtTime(v.currentTime*1000)+' · '+PL.rate+'×'}
+function loadClip(i){const v=$('#plvid');if(!v)return;PL.i=i;if(PL.url)URL.revokeObjectURL(PL.url);PL.url=URL.createObjectURL(PL.list[i]);v.defaultPlaybackRate=PL.rate;v.src=PL.url;
+v.onloadedmetadata=()=>fixDur(v,()=>{v.playbackRate=PL.rate;v.play().catch(()=>{})});
+v.ontimeupdate=()=>{if(PL.single&&isFinite(v.duration)&&v.duration>0){const s=$('#plseek');if(s&&document.activeElement!==s)s.value=Math.round(v.currentTime/v.duration*1000)}plInfo(v)};
+v.onended=()=>{if(PL.i<PL.list.length-1)loadClip(PL.i+1);else if(PL.loop)loadClip(0);else{const b=$('#plpb');if(b)b.textContent='▶'}};
+v.onplay=()=>{const b=$('#plpb');if(b)b.textContent='⏸'};v.onpause=()=>{const b=$('#plpb');if(b)b.textContent='▶'}}
+function openPlayer(list,title,single){PL.open=true;PL.list=list;PL.i=0;PL.single=!!single||list.length===1;PL.rate=1;PL.zoom=1;PL.x=PL.y=0;const el=$('#pl');el.hidden=false;
+el.innerHTML=`<div class="plw"><div class="plh"><b>🎬 ${esc(title)}</b><span class="sp"></span><span id="plinfo"></span><button class="btn sm" data-a="plClose">✕ ${t('close')}</button></div>
+<div class="plv" id="plv"><video id="plvid" playsinline></video></div>
+<div class="plc"><input type="range" id="plseek" min="0" max="1000" value="0" data-i="plseek" ${PL.single?'':'disabled'}>
+<div class="row" style="margin-top:8px"><button class="btn sm" data-a="plStep" data-d="-1">◀ ${t('frame')}</button><button class="btn sm gold" data-a="plPlay" id="plpb">⏸</button><button class="btn sm" data-a="plStep" data-d="1">${t('frame')} ▶</button><span class="sp"></span><span>${t('speed')}:</span>${[.1,.25,.5,1,1.5,2].map(r=>`<button class="btn sm plr ${r===1?'gold':''}" data-a="plRate" data-r="${r}">${r}×</button>`).join('')}</div>
+<div class="row" style="margin-top:8px"><span>🔍 ${t('zoom')}</span><input type="range" min="1" max="6" step=".1" value="1" data-i="plzoom" style="width:min(220px,50vw)"><button class="btn sm" data-a="plReset">1×</button><label class="row"><input type="checkbox" data-c="plloop"> ${t('loop')}</label><span class="sp"></span>${PL.single?`<button class="btn sm" data-a="plDl">⬇ ${t('download')}</button>`:''}</div></div></div>`;
+const box=$('#plv');let drag=null;box.onpointerdown=e=>{if(PL.zoom<=1)return;drag={x:e.clientX-PL.x,y:e.clientY-PL.y};box.setPointerCapture(e.pointerId);box.style.cursor='grabbing'};box.onpointermove=e=>{if(!drag)return;PL.x=e.clientX-drag.x;PL.y=e.clientY-drag.y;applyZoom()};box.onpointerup=()=>{drag=null;box.style.cursor=''};
+box.onwheel=e=>{e.preventDefault();PL.zoom=Math.min(6,Math.max(1,PL.zoom-e.deltaY*.002));const z=$('#pl [data-i="plzoom"]');if(z)z.value=PL.zoom;applyZoom()};
+loadClip(0)}
+function closePlayer(){const v=$('#plvid');if(v){v.pause();v.removeAttribute('src');v.load()}if(PL.url)URL.revokeObjectURL(PL.url);PL.url=null;PL.open=false;const el=$('#pl');el.hidden=true;el.innerHTML=''}
+document.addEventListener('keydown',e=>{if(!PL.open)return;const v=$('#plvid');if(!v)return;if(e.key===' '){e.preventDefault();v.paused?v.play():v.pause()}else if(e.key==='ArrowLeft'){v.pause();v.currentTime=Math.max(0,v.currentTime-1/15)}else if(e.key==='ArrowRight'){v.pause();v.currentTime+=1/15}else if(e.key==='Escape')closePlayer()});
+
+/* ============ radio ============ */
+const RAD={id:null,playing:false};
+const AUD=()=>$('#aud');
+function radSync(){miniSync();if(view==='radio')softRender();if(PNL.open&&PNL.tab==='radio')pnlRender()}
+function audInit(){const a=AUD();a.onplaying=()=>{RAD.playing=true;radSync()};a.onpause=()=>{RAD.playing=false;radSync()};a.onerror=()=>{if(!RAD.id)return;RAD.playing=false;toast(t('radioErr'));radSync()}}
+function radioPlay(id){const st=(S.settings.radios||[]).find(x=>x.id===id);if(!st)return;const a=AUD();if(RAD.id===id&&RAD.playing){a.pause();return}if(RAD.id!==id){a.src=st.url;RAD.id=id}a.volume=DEV.rvol;a.play().catch(()=>{RAD.playing=false;toast(t('radioErr'));radSync()});miniSync()}
+function miniSync(){const m=$('#mini');if(!m)return;const st=(S.settings.radios||[]).find(x=>x.id===RAD.id);if(!st){m.hidden=true;return}m.hidden=false;m.innerHTML=`<div class="eq ${RAD.playing?'run':''}"><i></i><i></i><i></i><i></i></div><b>${esc(st.name)}</b><button class="btn sm" data-a="radioToggle">${RAD.playing?'⏸':'▶'}</button><input type="range" min="0" max="1" step=".05" value="${DEV.rvol}" data-i="rvol" style="width:90px"><button class="btn sm ghost" data-a="radioStop">✕</button>`}
+function radioView(){const r=S.settings.radios||[];return`<div class="card"><h3>📻 ${t('radio')}</h3><div class="grid g2">${r.map(x=>{const on=RAD.id===x.id,pl=on&&RAD.playing;return`<div class="rad ${on?'on':''}"><div class="eq ${pl?'run':''}"><i></i><i></i><i></i><i></i></div><div class="sp"><b>${esc(x.name)}</b><br><small>${pl?t('nowPlaying'):' '}</small></div><button class="btn sm ${pl?'':'gold'}" data-a="radioPlay" data-id="${x.id}">${pl?'⏸':'▶'}</button><button class="btn sm danger" data-a="radioDel" data-id="${x.id}">✕</button></div>`}).join('')}</div></div>
+<div class="card"><h3>${t('addStation')}</h3><div class="row"><input id="rn" placeholder="${t('name')}"><input id="ru" placeholder="https://…" style="flex:1;min-width:220px"><button class="btn gold" data-a="radioAdd">${t('add')}</button></div></div>`}
+
+/* ============ tv ============ */
+let tvSel=0,tvGrid=false;
+const tvFrame=(x,small)=>`<iframe src="${esc(x.url)}" ${small?'loading="lazy"':''} allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" frameborder="0"></iframe>`;
+function tvView(){const l=S.settings.tvs||[],cur=l[tvSel]||l[0];
+return`<div class="card"><div class="row"><h3 class="sp">📺 ${t('tv')}</h3><button class="btn sm ${tvGrid?'':'gold'}" data-a="tvGrid" data-g="0">▶ ${t('channel')}</button><button class="btn sm ${tvGrid?'gold':''}" data-a="tvGrid" data-g="1">▦ ${t('grid')}</button></div>
+<div class="row" style="margin:10px 0">${l.map((x,i)=>`<button class="tab ${!tvGrid&&i===tvSel?'on':''}" data-a="tvSel" data-n="${i}">${esc(x.name)}</button>`).join('')}</div>
+${tvGrid?`<div class="tvg">${l.map(x=>`<div class="tvc"><b>${esc(x.name)}</b>${tvFrame(x,true)}</div>`).join('')}</div>`:cur?`<div class="tvbig">${tvFrame(cur)}</div>`:''}<p style="margin-top:8px"><small>${t('tvHint')}</small></p></div>
+<div class="card"><h3>${t('addChannel')}</h3><div class="row"><input id="tn" placeholder="${t('name')}"><input id="tu" placeholder="URL / iframe" style="flex:1;min-width:240px"><button class="btn gold" data-a="tvAdd">${t('add')}</button></div><div class="row" style="margin-top:12px">${l.map(x=>`<span class="pill">${esc(x.name)} <button class="btn sm danger" style="padding:0 6px" data-a="tvDel" data-id="${x.id}">✕</button></span>`).join('')}</div></div>`}
+
+/* ============ in-table panel (radio / tv), fullscreen score, animated background ============ */
+const PNL={open:false,tab:'radio'};
+function pnlRender(){const el=$('#pnl');if(!PNL.open){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+el.innerHTML=`<div class="plw"><div class="plh"><button class="tab ${PNL.tab==='radio'?'on':''}" data-a="pnlTab" data-v="radio">📻 ${t('radio')}</button><button class="tab ${PNL.tab==='tv'?'on':''}" data-a="pnlTab" data-v="tv">📺 ${t('tv')}</button><span class="sp"></span><button class="btn sm" data-a="pnlClose">✕ ${t('close')}</button></div>${PNL.tab==='radio'?radioView():tvView()}</div>`}
+function rv(){if(PNL.open)pnlRender();if(view==='radio'||view==='tv')render()}
+const BIG={open:false};
+function bigSync(){if(!BIG.open)return;const el=$('#big'),tb=TB(curT),ss=tb&&tb.session;if(!ss){closeBig();return}
+const m=modeOf(tb),is61=m==='p61',n=Math.min(ss.pl.length,6),sz=n<=2?150:n<=4?105:78;
+const mw=ss.matchWinner!=null,w=ss.setWinner;
+el.innerHTML=`<div class="bgh"><b>${esc(tname(tb))}</b><span>${modeName(tb)}${is61?` · ${t('target')} ${tb.target}`:` · ${t('raceTo')} ${tb.setsToWin}`}</span><span class="sp"></span><span class="bclock" data-timer="${tb.id}">${fmtTime(elapsed(ss))}</span><button class="btn sm" data-a="bigClose">✕</button></div>
+${w!=null?`<div class="bwin">🏆 ${esc(pname(tb,w))} · ${mw?t('winsMatch'):t('winsSet')}</div>`:''}
+<div class="bgp n${n}">${ss.pl.map((p,i)=>`<div class="bpc ${i===ss.cur&&w==null?'act':''}" style="--pc:${PC[i]}">${avatar(tb,i,sz)}<div class="bpn">${esc(pname(tb,i))}</div><div class="bpts">${is61?p.pts:p.sets}</div>${(is61?tb.setsToWin>1:true)?`<div class="sets">${Array.from({length:Math.min(tb.setsToWin,15)},(_,k)=>`<i class="${k<p.sets?'on':''}"></i>`).join('')}</div>`:''}<div class="mini">${Object.keys(ss.potted).filter(k=>ss.potted[k]===i).map(k=>chip(+k)).join('')}</div></div>`).join('')}</div>`}
+function openBig(){BIG.open=true;const el=$('#big');el.hidden=false;bigSync();try{if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(e){}}
+function closeBig(){BIG.open=false;const el=$('#big');el.hidden=true;el.innerHTML='';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&BIG.open)closeBig()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(PL.open)return;if(PNL.open){PNL.open=false;pnlRender()}else if(BIG.open)closeBig()});
+/* animated pool balls */
+const BGA={balls:[],raf:0,last:0,w:0,h:0,dpr:1,cx:null,still:false};
+function bgSize(){const c=$('#bgc');BGA.dpr=Math.min(window.devicePixelRatio||1,1.5);BGA.w=innerWidth;BGA.h=innerHeight;c.width=Math.round(BGA.w*BGA.dpr);c.height=Math.round(BGA.h*BGA.dpr);c.style.width=BGA.w+'px';c.style.height=BGA.h+'px';BGA.cx=c.getContext('2d');const R=Math.max(22,Math.min(44,Math.min(BGA.w,BGA.h)*.055));BGA.balls.forEach(b=>{b.r=R;b.x=Math.min(Math.max(b.x,R),BGA.w-R);b.y=Math.min(Math.max(b.y,R),BGA.h-R)})}
+function bgInit(){const R=Math.max(22,Math.min(44,Math.min(BGA.w,BGA.h)*.055));BGA.balls=[...Array(16)].map((_,i)=>{const a=Math.random()*6.283,v=45+Math.random()*60;return{n:i,r:R,x:R+Math.random()*Math.max(1,BGA.w-2*R),y:R+Math.random()*Math.max(1,BGA.h-2*R),vx:Math.cos(a)*v,vy:Math.sin(a)*v,rot:Math.random()*6.283}})}
+function drawBall(cx,b){const r=b.r;cx.save();cx.translate(b.x,b.y);
+cx.fillStyle='rgba(0,0,0,.35)';cx.beginPath();cx.ellipse(r*.25,r*.92,r*.9,r*.32,0,0,6.283);cx.fill();
+cx.save();cx.beginPath();cx.arc(0,0,r,0,6.283);cx.clip();cx.rotate(b.rot);
+const col=b.n===0?'#f4f1e6':ballColor(b.n);
+if(b.n>8){cx.fillStyle='#f4f1e6';cx.fillRect(-r,-r,2*r,2*r);cx.fillStyle=col;cx.fillRect(-r,-r*.55,2*r,r*1.1)}else{cx.fillStyle=col;cx.fillRect(-r,-r,2*r,2*r)}
+if(b.n>0){cx.fillStyle='#fff';cx.beginPath();cx.arc(0,0,r*.45,0,6.283);cx.fill();cx.fillStyle='#111';cx.font='bold '+(r*.55)+'px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(String(b.n),0,r*.04)}
+else{cx.fillStyle='#d33';cx.beginPath();cx.arc(r*.45,0,r*.09,0,6.283);cx.fill()}
+cx.restore();
+const g=cx.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.35,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.45)');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,r,0,6.283);cx.fill();cx.restore()}
+function bgDraw(){const cx=BGA.cx;if(!cx)return;cx.setTransform(BGA.dpr,0,0,BGA.dpr,0,0);cx.clearRect(0,0,BGA.w,BGA.h);cx.globalAlpha=.3;BGA.balls.forEach(b=>drawBall(cx,b));cx.globalAlpha=1}
+function bgStep(ts){BGA.raf=requestAnimationFrame(bgStep);if(document.hidden){BGA.last=0;return}
+const dt=Math.min(.05,(ts-(BGA.last||ts))/1000);BGA.last=ts;const B=BGA.balls,W=BGA.w,H=BGA.h;
+for(const b of B){b.x+=b.vx*dt;b.y+=b.vy*dt;const sp=Math.hypot(b.vx,b.vy);b.rot+=(b.vx>=0?1:-1)*sp*dt/b.r;
+if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)}else if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}
+if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)}else if(b.y>H-b.r){b.y=H-b.r;b.vy=-Math.abs(b.vy)}
+if(sp<40){const k=40/(sp||1);b.vx*=k;b.vy*=k}else if(sp>140){b.vx*=140/sp;b.vy*=140/sp}}
+for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],c=B[j];let dx=c.x-a.x,dy=c.y-a.y;const d=Math.hypot(dx,dy),md=a.r+c.r;if(d>0&&d<md){dx/=d;dy/=d;const o=(md-d)/2;a.x-=dx*o;a.y-=dy*o;c.x+=dx*o;c.y+=dy*o;const dv=(a.vx-c.vx)*dx+(a.vy-c.vy)*dy;if(dv>0){a.vx-=dv*dx;a.vy-=dv*dy;c.vx+=dv*dx;c.vy+=dv*dy}}}
+bgDraw()}
+function bgSetup(){const c=$('#bgc');if(BGA.raf){cancelAnimationFrame(BGA.raf);BGA.raf=0}if(!DEV.bg){c.hidden=true;return}c.hidden=false;bgSize();if(!BGA.balls.length)bgInit();
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){bgDraw();return}BGA.last=0;BGA.raf=requestAnimationFrame(bgStep)}
+let bgRT=null;window.addEventListener('resize',()=>{clearTimeout(bgRT);bgRT=setTimeout(()=>{if(DEV.bg){bgSize();if(!BGA.raf)bgDraw()}},150)});
+
+/* ============ render ============ */
+function render(){document.documentElement.lang=DEV.lang;LI=Math.max(0,LANGS.indexOf(DEV.lang));const app=$('#app');
+if(view==='game'&&(curT==null||!TB(curT)))view='dash';
+if(kiosk){view='game';curT=kiosk}
+app.innerHTML=view==='game'?gameView():shell(({dash:dashView,bar:barView,radio:radioView,tv:tvView,admin:adminView}[view]||dashView)());
+if(fx&&fx.win)confetti();fx=null;badge();if(M)renderModal();camSync();miniSync();bigSync()}
+setInterval(()=>{document.querySelectorAll('[data-timer]').forEach(e=>{const tb=TB(+e.dataset.timer);if(tb&&tb.session)e.textContent=fmtTime(elapsed(tb.session))});document.querySelectorAll('[data-cost]').forEach(e=>{const tb=TB(+e.dataset.cost);if(tb&&tb.session)e.textContent=money(timeCharge(tb,tb.session))})},1000);
+
+/* ============ events ============ */
+const ADMIN=['admin'];
+function goto(v){if(ADMIN.includes(v)&&S.settings.pin&&!unlocked){openM({type:'pin',v});return}view=v;render()}
+const A={
+nav:el=>{SND.click();goto(el.dataset.v)},
+snd:()=>{DEV.sound=!DEV.sound;saveDev();render();SND.click()},
+openT:el=>{curT=+el.dataset.t;view='game';SND.click();render()},
+back:()=>{view='dash';render()},
+cfg:el=>{ac();openM({type:'tcfg',t:+el.dataset.t})},
+closeM:()=>{closeM();render()},
+ovclick:(el,e)=>{if(e.target.classList.contains('ov')&&M&&M.type!=='tcfg'){closeM()}},
+startGame:el=>{const tb=TB(+el.dataset.t);closeM();curT=tb.id;startSession(tb);view='game';render();const cc=tb.cam;if(cc&&cc.type!=='none'&&cc.auto)camStart(tb,true)},
+pot:el=>pot(+el.dataset.n),
+setCur:el=>{const ss=TB(curT).session;ss.cur=+el.dataset.p;SND.click();save();render()},
+nextPlayer:()=>{const ss=TB(curT).session;ss.cur=(ss.cur+1)%ss.pl.length;SND.click();save();render()},
+undo:()=>undo(),
+pause:()=>{togglePause(TB(curT));render()},
+replay:()=>{const ss=TB(curT).session;resetRack(ss,false);SND.click();save();render()},
+nextSet:()=>{const ss=TB(curT).session;resetRack(ss,true);SND.start();save();render()},
+rematch:()=>{const ss=TB(curT).session;ss.pl.forEach(p=>p.sets=0);ss.sets=[];ss.matchWinner=null;ss.setNo=1;ss.cur=0;resetRack(ss,false);SND.start();save();render()},
+bill:()=>openM({type:'bill',t:curT,disc:{mode:'pct',v:0},method:'cash',cust:''}),
+addItem:el=>{const tb=TB(M.t),ss=tb.session,id=el.dataset.id,d=+el.dataset.d;const p=S.products.find(x=>x.id===id);if(!p)return;const q=(ss.items[id]||0)+d;if(q<=0)delete ss.items[id];else{if(q>avail(p,tb.id)){SND.err();toast(t('noStock'));return}ss.items[id]=q}SND.click();save();renderModal()},
+charge:el=>{const tb=TB(+el.dataset.t),ss=tb.session;const bd=billCalc(tb,ss,M.disc),pm=M.method||'cash',cust=(M.cust||'').trim();
+if(pm==='credit'&&!cust){SND.err();toast(t('needCust'));return}
+const ts=Date.now(),sid=uid(),sh=curShift(),hrs=elapsed(ss)/3600000;
+const base={ts,type:'income',sid,method:pm,tableId:tb.id,shift:sh?sh.id:null};if(pm==='credit')base.cust=cust;
+S.ledger.push(Object.assign({id:uid()},base,{cat:'table',desc:`${tname(tb)} · ${fmtTime(elapsed(ss))}`,amount:bd.tl.net,tax:bd.tl.tax,disc:bd.tl.disc,hours:hrs}));
+bd.items.forEach(x=>{S.ledger.push(Object.assign({id:uid()},base,{cat:'product',desc:`${x.p.name} ×${x.q} · ${tname(tb)}`,pname:x.p.name,pid:x.p.id,qty:x.q,amount:x.net,tax:x.tax,disc:x.disc,cost:r2((x.p.cost||0)*x.q)}));if(x.p.track)S.moves.push({id:uid(),ts,pid:x.p.id,pname:x.p.name,qty:-x.q,type:'sale',cost:x.p.cost||0,ref:sid})});
+if(pm==='credit')S.credits.push({id:uid(),ts,sid,customer:cust,amount:bd.total,tableName:tname(tb),pays:[]});
+const r={club:S.settings.club,biz:S.settings.biz,table:tname(tb),date:new Date(ts).toLocaleString(LOC[DEV.lang]),time:fmtTime(elapsed(ss)),tc:bd.tc,lines:bd.items.map(x=>({n:x.p.name,q:x.q,a:x.g0})),G:bd.G,D:bd.D,tax:bd.tax,rate:bd.rate,mode:bd.mode,taxName:S.settings.tax.name,total:bd.total,method:t(pm),cust:pm==='credit'?cust:''};
+if(CAM.on&&CAM.tid===tb.id)camStop();tb.session=null;SND.cash();save();M={type:'receipt',r};if(!kiosk)view='dash';render()},
+brOpen:el=>openM({type:'barbill',b:el.dataset.b,pay:false,disc:{mode:'pct',v:0},method:'cash',cust:''}),
+brBill:el=>openM({type:'barbill',b:el.dataset.b,pay:true,disc:{mode:'pct',v:0},method:'cash',cust:''}),
+brToggle:el=>{const b=BR(el.dataset.b);if(!b)return;b.open=b.open?null:Date.now();SND.click();save();render()},
+brAdd:el=>{const b=BR(M.b),id=el.dataset.id,d=+el.dataset.d,p=S.products.find(x=>x.id===id);if(!b||!p)return;const q=(b.items[id]||0)+d;if(q<=0)delete b.items[id];else{if(q>avail(p,b.id)){SND.err();toast(t('noStock'));return}b.items[id]=q}if(!b.open)b.open=Date.now();SND.click();save();renderModal()},
+brCharge:el=>{const b=BR(el.dataset.b);if(!b)return;const bd=billCalc(b,b,M.disc),pm=M.method||'cash',cust=(M.cust||'').trim();if(!bd.items.length)return;
+if(pm==='credit'&&!cust){SND.err();toast(t('needCust'));return}
+const ts=Date.now(),sid=uid(),sh=curShift(),base={ts,type:'income',sid,method:pm,tableId:null,bar:b.id,shift:sh?sh.id:null};if(pm==='credit')base.cust=cust;
+bd.items.forEach(x=>{S.ledger.push(Object.assign({id:uid()},base,{cat:'product',desc:`${x.p.name} ×${x.q} · ${brname(b)}`,pname:x.p.name,pid:x.p.id,qty:x.q,amount:x.net,tax:x.tax,disc:x.disc,cost:r2((x.p.cost||0)*x.q)}));if(x.p.track)S.moves.push({id:uid(),ts,pid:x.p.id,pname:x.p.name,qty:-x.q,type:'sale',cost:x.p.cost||0,ref:sid})});
+if(pm==='credit')S.credits.push({id:uid(),ts,sid,customer:cust,amount:bd.total,tableName:brname(b),pays:[]});
+const r={club:S.settings.club,biz:S.settings.biz,table:brname(b),date:new Date(ts).toLocaleString(LOC[DEV.lang]),time:'',tc:0,lines:bd.items.map(x=>({n:x.p.name,q:x.q,a:x.g0})),G:bd.G,D:bd.D,tax:bd.tax,rate:bd.rate,mode:bd.mode,taxName:S.settings.tax.name,total:bd.total,method:t(pm),cust:pm==='credit'?cust:''};
+b.items={};b.open=null;SND.cash();save();M={type:'receipt',r};render()},
+printR:()=>window.print(),
+pnlOpen:el=>{PNL.open=true;PNL.tab=el.dataset.v;pnlRender()},
+pnlTab:el=>{PNL.tab=el.dataset.v;pnlRender()},
+pnlClose:()=>{PNL.open=false;pnlRender()},
+bigOpen:()=>openBig(),
+bigClose:()=>closeBig(),
+endGame:()=>openM({type:'end',t:curT}),
+endDiscard:()=>{const tb=TB(M.t);if(!confirm(t('sure')))return;if(CAM.on&&CAM.tid===tb.id)camStop();tb.session=null;closeBig();closeM();save();if(!kiosk)view='dash';render()},
+pinSave:()=>{const v=$('#newPin').value.trim();if(v!==''&&!/^\d{4,8}$/.test(v)){SND.err();toast(t('pinBad'));return}S.settings.pin=v;save();$('#newPin').value='';toast(t('saved'))},
+lockNow:()=>{unlocked=false;view='dash';render()},
+shop:()=>openM({type:'shop',t:curT}),
+themeNext:()=>{DEV.theme=((DEV.theme||0)+1)%THEMES.length;saveDev();applyTheme();SND.click()},
+theme:el=>{DEV.theme=+el.dataset.n;saveDev();applyTheme();render();SND.click()},
+winRack:()=>{const tb=TB(curT),ss=tb.session;if(ss.setWinner!=null)return;declareSet(tb,ss,ss.cur);save();render()},
+camBtn:()=>{const tb=TB(curT);if(!tb.cam||tb.cam.type==='none'){openM({type:'tcfg',t:tb.id});toast(t('camNone'));return}if(!CAM.on)camStart(tb,false);else{CAM.hidden=!CAM.hidden;camSync()}},
+camMin:()=>{CAM.hidden=true;camSync()},
+camRec:()=>{if(CAM.rec){camRecStop();camSync();render()}else if(CAM.on){if(CAM.viewOnly||!CAM.stream)toast(t('camTaint'));else{camRecStart();render()}}},
+camReplay:()=>camReplay(DEV.replaySec),
+camClips:async()=>{const l=(await clipAll()).sort((a,b)=>b.ts-a.ts);openM({type:'clips',list:l})},
+clipPlay:el=>{const c=M.list.find(x=>x.id===el.dataset.id);if(c){const b=c.blob,ti=c.tname+' · '+new Date(c.ts).toLocaleString(LOC[DEV.lang]);closeM();openPlayer([b],ti,true)}},
+clipDl:el=>{const c=M.list.find(x=>x.id===el.dataset.id);if(c)dl('pool61-'+c.tname.replace(/[^\w-]+/g,'_')+'-'+new Date(c.ts).toISOString().slice(0,16).replace(':','-')+'.webm',c.blob,c.blob.type)},
+clipDel:async el=>{if(!confirm(t('sure')))return;await clipDelete(el.dataset.id);M.list=M.list.filter(x=>x.id!==el.dataset.id);renderModal()},
+detectCams:()=>detectCams(),
+plClose:()=>closePlayer(),
+plPlay:()=>{const v=$('#plvid');v.paused?v.play():v.pause()},
+plStep:el=>{const v=$('#plvid');v.pause();v.currentTime=Math.max(0,v.currentTime+(+el.dataset.d)/15)},
+plRate:el=>{PL.rate=+el.dataset.r;const v=$('#plvid');v.defaultPlaybackRate=PL.rate;v.playbackRate=PL.rate;document.querySelectorAll('.plr').forEach(b=>b.classList.toggle('gold',+b.dataset.r===PL.rate));plInfo(v)},
+plReset:()=>{PL.zoom=1;PL.x=PL.y=0;const z=$('#pl [data-i="plzoom"]');if(z)z.value=1;applyZoom()},
+plDl:()=>{const b=PL.list[0];if(b)dl('pool61-replay.webm',b,b.type||'video/webm')},
+radioPlay:el=>radioPlay(el.dataset.id),
+radioToggle:()=>{const a=AUD();a.paused?a.play().catch(()=>{}):a.pause()},
+radioStop:()=>{const a=AUD();a.pause();a.removeAttribute('src');a.load();RAD.id=null;RAD.playing=false;miniSync();radSync()},
+radioAdd:()=>{const n=$('#rn').value.trim(),u=$('#ru').value.trim();if(!n||!/^https?:\/\//i.test(u))return;S.settings.radios=(S.settings.radios||[]).concat([{id:uid(),name:n,url:u}]);save();rv()},
+radioDel:el=>{if(RAD.id===el.dataset.id)A.radioStop();S.settings.radios=(S.settings.radios||[]).filter(x=>x.id!==el.dataset.id);save();rv()},
+tvGrid:el=>{tvGrid=el.dataset.g==='1';rv()},
+tvSel:el=>{tvSel=+el.dataset.n;tvGrid=false;rv()},
+tvAdd:()=>{const n=$('#tn').value.trim();let u=$('#tu').value.trim();const mm=u.match(/src\s*=\s*['"]([^'"]+)['"]/i);if(mm)u=mm[1];if(!/^https?:\/\//i.test(u))return;S.settings.tvs=(S.settings.tvs||[]).concat([{id:uid(),name:n||u.replace(/^https?:\/\/(www\.)?/,'').slice(0,24),url:u}]);tvSel=S.settings.tvs.length-1;save();rv()},
+tvDel:el=>{S.settings.tvs=(S.settings.tvs||[]).filter(x=>x.id!==el.dataset.id);tvSel=0;save();rv()},
+admTab:el=>{adm=el.dataset.v;SND.click();render()},
+plOpen:()=>openM({type:'pl'}),
+detectCC:()=>{const cc=guessCC();if(cc){applyCountry(cc);render()}else toast(t('noData'))},
+prodEdit:el=>openM({type:'prod',p:S.products.find(x=>x.id===el.dataset.id)}),
+prodSave:el=>{const n=$('#pf_n').value.trim();if(!n)return;const track=$('#pf_t').checked,mn=$('#pf_m').value;const d={name:n,cat:$('#pf_c').value.trim(),price:Math.max(0,num($('#pf_p').value)),cost:Math.max(0,num($('#pf_k').value)),track,min:mn===''?null:Math.max(0,num(mn))};
+let p=S.products.find(x=>x.id===el.dataset.id);if(p)Object.assign(p,d);else{p=Object.assign({id:uid()},d);S.products.push(p);const q=num(($('#pf_s')||{}).value);if(track&&q>0)S.moves.push({id:uid(),ts:Date.now(),pid:p.id,pname:p.name,qty:q,type:'initial',cost:p.cost,note:''})}
+save();closeM();render();toast(t('saved'))},
+prodDel:el=>{if(!confirm(t('sure')))return;const p=S.products.find(x=>x.id===el.dataset.id);p.del=true;save();render()},
+stockIn:el=>openM({type:'stockin',pid:el.dataset.id||''}),
+stockInSave:()=>{const p=S.products.find(x=>x.id===$('#si_p').value),q=num($('#si_q').value),uc=Math.max(0,num($('#si_c').value));if(!p||q<=0)return;const cur=Math.max(0,stockMap()[p.id]||0);
+if(uc>0)p.cost=(p.track&&cur>0)?Math.round((cur*(p.cost||0)+q*uc)/(cur+q)*10000)/10000:uc;p.track=true;
+const mid=uid(),ts=Date.now();S.moves.push({id:mid,ts,pid:p.id,pname:p.name,qty:q,type:'purchase',cost:uc||p.cost||0,note:$('#si_n').value.trim()});
+if($('#si_e').checked&&uc>0){const sh=curShift();S.ledger.push({id:uid(),ts,type:'expense',cat:'other',ecat:'purchase',desc:`${t('mv_purchase')} · ${p.name} ×${q}`,amount:r2(q*uc),method:$('#si_m').value,shift:sh?sh.id:null,mv:mid})}
+save();closeM();render();toast(t('saved'))},
+stockOut:el=>openM({type:'stockout',pid:el.dataset.id}),
+stockOutSave:el=>{const p=S.products.find(x=>x.id===el.dataset.id),q=num($('#so_q').value);if(!p||q<=0)return;S.moves.push({id:uid(),ts:Date.now(),pid:p.id,pname:p.name,qty:-q,type:'waste',cost:p.cost||0,note:$('#so_n').value.trim()});save();closeM();render();toast(t('saved'))},
+countOpen:()=>openM({type:'count'}),
+countSave:()=>{const map=stockMap(),ts=Date.now();document.querySelectorAll('[data-cnt]').forEach(i=>{if(i.value==='')return;const p=S.products.find(x=>x.id===i.dataset.cnt);if(!p)return;const d=Math.round(num(i.value))-(map[p.id]||0);if(d!==0)S.moves.push({id:uid(),ts,pid:p.id,pname:p.name,qty:d,type:'adjust',cost:p.cost||0,note:t('count')})});save();closeM();render();toast(t('saved'))},
+kardex:el=>openM({type:'kardex',pid:el.dataset.id}),
+shiftOpen:()=>openM({type:'shopen'}),
+shiftOpenSave:()=>{if(curShift())return;S.shifts.push({id:uid(),open:Date.now(),close:null,cashier:$('#so_n').value.trim(),openCash:Math.max(0,num($('#so_c').value))});save();closeM();render()},
+shiftClose:()=>openM({type:'shclose'}),
+shiftCloseSave:()=>{const sh=curShift();if(!sh)return;const sc=shiftCash(sh),cnt=num($('#sc_c').value);sh.close=Date.now();sh.expected=sc.expected;sh.counted=cnt;sh.diff=r2(cnt-sc.expected);sh.note=$('#sc_n').value.trim();save();openM({type:'zrep',sid:sh.id});render()},
+zrep:el=>openM({type:'zrep',sid:el.dataset.id}),
+payCredit:el=>openM({type:'paycred',id:el.dataset.id}),
+payCreditSave:()=>{const c=S.credits.find(x=>x.id===M.id);if(!c)return;const out=r2(c.amount-creditPaid(c)),a=Math.min(out,r2(num($('#pc_a').value)));if(a<=0)return;const m=$('#pc_m').value,ts=Date.now(),sh=curShift(),pid=uid();c.pays.push({id:pid,ts,amount:a,method:m});S.ledger.push({id:uid(),ts,type:'income',cat:'collect',desc:`${t('collected')} · ${c.customer}`,amount:a,tax:0,method:m,cust:c.customer,credit:c.id,payId:pid,shift:sh?sh.id:null});save();closeM();render();toast(t('saved'))},
+entry:el=>openM({type:'entry',ty:el.dataset.ty}),
+entrySave:el=>{const a=num($('#ef_a').value);if(a<=0)return;const ty=el.dataset.ty,c=$('#ef_c').value,ds=$('#ef_t').value,today=!ds||ds===todayStr();const ts=today?Date.now():+new Date(ds+'T12:00:00'),sh=curShift();
+const e={id:uid(),ts,type:ty,cat:'other',desc:$('#ef_d').value.trim()||t('cat_'+c),amount:r2(a),tax:0,method:$('#ef_m').value,shift:(sh&&today)?sh.id:null};if(ty==='income')e.icat=c;else e.ecat=c;S.ledger.push(e);save();closeM();render()},
+ledDel:el=>{const e=S.ledger.find(x=>x.id===el.dataset.id);if(!e)return;
+if(e.sid){if(!confirm(t('voidAsk')))return;S.ledger.forEach(x=>{if(x.sid===e.sid)x.del=true});S.moves.forEach(m=>{if(m.ref===e.sid)m.del=true});S.credits.forEach(c=>{if(c.sid===e.sid){c.del=true;S.ledger.forEach(x=>{if(x.credit===c.id)x.del=true})}})}
+else{if(!confirm(t('sure')))return;e.del=true;if(e.mv){const m=S.moves.find(x=>x.id===e.mv);if(m)m.del=true}if(e.credit){const c=S.credits.find(x=>x.id===e.credit);if(c)c.pays=c.pays.filter(p=>p.id!==e.payId)}}
+save();render()},
+csv:()=>csvDl('pool61-ledger.csv',[['date','type','category','description','net','tax','total','discount','cost','table','method','customer']].concat(L().filter(inRange).map(e=>[new Date(e.ts).toISOString(),e.type,e.type==='expense'?(e.ecat||'other'):(e.cat==='other'?(e.icat||'other'):e.cat),e.desc,e.amount,e.tax||0,gross(e),e.disc||0,e.cost||0,e.tableId||'',e.method||'',e.cust||'']))),
+csvInv:()=>{const m=stockMap();csvDl('pool61-inventory.csv',[['product','category','price','cost','tracked','stock','min','value_cost']].concat(P().map(p=>[p.name,p.cat||'',p.price,p.cost||0,p.track?1:0,p.track?(m[p.id]||0):'',p.min==null?'':p.min,p.track?r2((m[p.id]||0)*(p.cost||0)):''])))},
+csvProd:()=>{const c=calc();csvDl('pool61-products.csv',[['product','units','revenue','cost','profit','margin_pct']].concat(Object.keys(c.byProd).map(k=>{const o=c.byProd[k];return[k,o.q,o.a,o.c,o.a-o.c,o.a?((o.a-o.c)/o.a*100).toFixed(1):0]})))},
+applyRate:()=>{const v=num($('#allRate').value);S.tables.forEach(x=>x.rate=v);save();render();toast(t('fromLast'))},
+pclear:el=>{const p=TB(+el.dataset.t).players[+el.dataset.p];p.photo=p.logo=p.flag='';save();renderModal()},
+rmLogo:()=>{S.settings.logo='';save();render()},
+exportJson:()=>dl('pool61-backup.json',JSON.stringify(S),'application/json'),
+resetAll:()=>{if(!confirm(t('sure'))||!confirm(t('sure')))return;LISTS.forEach(k=>S[k].forEach(x=>x.del=true));const d=defState(),sfx=Date.now().toString(36);S.tables=d.tables;S.tables.forEach(x=>x._v=Date.now());defProducts(sfx).forEach(p=>{const q=p.stock;delete p.stock;S.products.push(p);S.moves.push({id:'init-'+p.id,ts:Date.now(),pid:p.id,pname:p.name,qty:q,type:'initial',cost:p.cost,note:''})});S.settings.pin='6538';save();render()},
+pinOk:el=>{if($('#pinIn').value===S.settings.pin){unlocked=true;lastAct=Date.now();closeM();view=el.dataset.v;render()}else{SND.err();toast(t('wrongPin'))}}
+};
+function dl(name,txt,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;ac();const f=A[el.dataset.a];if(f)f(el,e)});
+const I={
+barName:el=>{const b=BR(el.dataset.b);if(b){b.name=el.value;save()}},
+barSeats:el=>{const b=BR(el.dataset.b);if(b){b.seats=Math.max(1,Math.round(num(el.value))||1);save()}},
+billDisc:el=>{M.disc.v=Math.max(0,num(el.value));billTotUpd()},
+billCust:el=>{M.cust=el.value},
+invQ:el=>{invQ=el.value;const x=$('#invTbl');if(x)x.innerHTML=invTableHTML()},
+bizTaxId:el=>{S.settings.biz.taxId=el.value;saveSoon()},bizAddr:el=>{S.settings.biz.address=el.value;saveSoon()},bizPhone:el=>{S.settings.biz.phone=el.value;saveSoon()},bizFoot:el=>{S.settings.biz.footer=el.value;saveSoon()},
+taxName:el=>{S.settings.tax.name=el.value;saveSoon()},
+taxRate:el=>{S.settings.tax.rate=Math.max(0,Math.min(100,num(el.value)));saveSoon()},
+tcamUrl:el=>{const tb=TB(+el.dataset.t);tb.cam.url=el.value.trim();saveSoon()},
+plseek:el=>{const v=$('#plvid');if(v&&isFinite(v.duration))v.currentTime=el.value/1000*v.duration},
+plzoom:el=>{PL.zoom=+el.value;applyZoom()},
+rvol:el=>{DEV.rvol=+el.value;saveDev();AUD().volume=DEV.rvol},
+clipDays:el=>{DEV.clipDays=Math.max(1,+el.value||7);saveDev()},
+tname:el=>{TB(+el.dataset.t).name=el.value;saveSoon()},
+trate:el=>{TB(+el.dataset.t).rate=Math.max(0,num(el.value));saveSoon()},
+tsets:el=>{TB(+el.dataset.t).setsToWin=Math.max(1,Math.min(15,Math.round(num(el.value))||1));saveSoon()},
+ttarget:el=>{TB(+el.dataset.t).target=Math.max(1,Math.round(num(el.value))||61);saveSoon()},
+pname:el=>{TB(+el.dataset.t).players[+el.dataset.p].name=el.value;saveSoon()},
+club:el=>{S.settings.club=el.value;saveSoon()},
+curCode:el=>{S.settings.cur.code=el.value.toUpperCase();saveSoon()},
+curSym:el=>{S.settings.cur.symbol=el.value;saveSoon()},
+pin:el=>{S.settings.pin=el.value.trim();saveSoon()},
+vol:el=>{DEV.vol=+el.value;saveDev();SND.click()}
+};
+document.addEventListener('input',e=>{const el=e.target.closest('[data-i]');if(el&&I[el.dataset.i])I[el.dataset.i](el)});
+const C={
+billDiscMode:el=>{M.disc.mode=el.value;billTotUpd()},
+billMethod:el=>{M.method=el.value;const r=$('#custRow');if(r)r.hidden=M.method!=='credit'},
+ledF:el=>{ledF=el.value;render()},
+pFrom:el=>{pFrom=el.value;render()},
+pTo:el=>{pTo=el.value;render()},
+country:el=>{if(el.value)applyCountry(el.value);render()},
+curCode:el=>{const code=el.value.toUpperCase().trim();if(/^[A-Z]{3}$/.test(code)){S.settings.cur=curInfo(code,S.settings.country);S.settings.curSet=true;save();render()}},
+taxMode:el=>{S.settings.tax.mode=el.value;save()},
+bgOn:el=>{DEV.bg=el.checked;saveDev();bgSetup()},
+tmode:el=>{const tb=TB(+el.dataset.t),v=el.value,mm=MODES[v];tb.mode=v;tb.nPlayers=Math.min(mm.max,Math.max(mm.min,tb.nPlayers));save();renderModal()},
+tcamType:el=>{const tb=TB(+el.dataset.t);tb.cam=Object.assign({type:'none',url:'',proxy:true,auto:true},tb.cam,{type:el.value});save();renderModal()},
+tcamAuto:el=>{TB(+el.dataset.t).cam.auto=el.checked;save()},
+tcamProxy:el=>{TB(+el.dataset.t).cam.proxy=el.checked;save()},
+camrs:el=>{DEV.replaySec=+el.value;saveDev()},
+plloop:el=>{PL.loop=el.checked},
+camDev:el=>{DEV.camDevice=el.value;saveDev()},
+lang:el=>{DEV.lang=el.value;saveDev();render()},
+sndOn:el=>{DEV.sound=el.checked;saveDev()},voiceOn:el=>{DEV.voice=el.checked;saveDev()},
+period:el=>{period=el.value;render()},
+ten:el=>{TB(+el.dataset.t).enabled=el.checked;save()},
+barEn:el=>{const b=BR(el.dataset.b);if(b){b.enabled=el.checked;save()}},
+activeN:el=>{const n=Math.max(0,Math.min(30,Math.round(num(el.value))));S.tables.forEach((x,i)=>x.enabled=i<n);save();render()},
+tnp:el=>{TB(+el.dataset.t).nPlayers=+el.value;save();renderModal()},
+pflag:el=>{TB(+el.dataset.t).players[+el.dataset.p].flag=el.value;save();renderModal()},
+pphoto:async el=>{const f=el.files[0];if(!f)return;try{TB(+el.dataset.t).players[+el.dataset.p].photo=await readImg(f,160,false);save();renderModal()}catch(e){}},
+plogo:async el=>{const f=el.files[0];if(!f)return;try{TB(+el.dataset.t).players[+el.dataset.p].logo=await readImg(f,96,true);save();renderModal()}catch(e){}},
+clubLogo:async el=>{const f=el.files[0];if(!f)return;try{S.settings.logo=await readImg(f,128,true);save();render()}catch(e){}},
+curPreset:el=>{const c=CURRENCIES.find(x=>x[0]===el.value);if(c){Object.assign(S.settings.cur,{code:c[0],symbol:c[1],decimals:c[2]});save();render()}},
+curDec:el=>{S.settings.cur.decimals=+el.value;save();render()},
+curPos:el=>{S.settings.cur.pos=el.value;save();render()},
+round:el=>{S.settings.round=+el.value;save()},
+importJson:el=>{const f=el.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const s=normalize(JSON.parse(fr.result));const now=Date.now();s.settings._v=now;s.tables.forEach(x=>x._v=now);LISTS.forEach(k=>s[k].forEach(x=>x._v=now));S=s;snap={};stamp(true);save();render();toast(t('saved'))}catch(e){toast('JSON ✗')}};fr.readAsText(f)}
+};
+document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(el&&C[el.dataset.c])C[el.dataset.c](el)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&M&&M.type==='pin')A.pinOk({dataset:{v:M.v}});if(e.key==='Escape'&&M&&M.type!=='tcfg'){closeM()}});
+
+/* ============ boot ============ */
+function parseHash(){const m=location.hash.match(/t=(\d+)/);kiosk=m&&TB(+m[1])?+m[1]:null}
+window.addEventListener('hashchange',()=>{parseHash();render()});
+bgSetup();applyTheme();audInit();parseHash();stamp();render();netInit().then(autoCurrency);clipPrune();
+</script>
+</body>
+</html>
